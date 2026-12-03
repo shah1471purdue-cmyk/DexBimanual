@@ -1,0 +1,66 @@
+# CAD temporary and lock files
+~$*.sldprt
+~$*.sldasm
+~$*.slddrw
+*.bak
+*.dwl
+*.dwl2
+*.tmp
+*.err
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Simulation & Large Datasets
+*.zarr/
+*.bag
+*.h5
+*.hdf5
+outputs/
+logs/
+wandb/
+.pytest_cache/
+
+# Operating System Files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# Installers & Large Archives (>50MB GitHub limit protection)
+*.exe
+*.msi
+SolidWorksSetup.exe
+SIMULATION/videos.zip
+*.7z
+
+# Large binary duplicates already extracted
+hand adapter.zip
+
+# Temporary extract folders
+temp_pptx.zip
+pptx_extracted/
+manual_print.pdf

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DexBimanual Web Hub & Outline | MARS Lab — Purdue University</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            purdue: { gold: '#CFB991', rush: '#DAAA00', dark: '#06080D', card: '#0D121F' }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background: #06080D; color: #E2E8F0; font-family: 'Plus Jakarta Sans', sans-serif; }
+    .gold-gradient { background: linear-gradient(135deg, #CFB991 0%, #FFF3D6 50%, #B39255 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .glass { background: rgba(13, 18, 31, 0.85); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.08); }
+    .bg-grid { background-size: 48px 48px; background-image: linear-gradient(to right, rgba(207,185,145,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(207,185,145,0.04) 1px, transparent 1px); }
+  </style>
+</head>
+<body class="bg-[#06080D] min-h-screen bg-grid">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 glass border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 h-18 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purdue-gold to-purdue-rush text-black font-black text-lg flex items-center justify-center">M</div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-white tracking-tight">MARS LAB • DEXBIMANUAL</span>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-purdue-gold/15 text-purdue-gold border border-purdue-gold/30">WEB OUTLINE HUB</span>
+          </div>
+          <p class="text-xs font-mono text-gray-400">Purdue University • Dual-Website Presentation Portal</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5 font-mono text-xs">
+        <a href="project.html" class="px-3.5 py-2 rounded-xl bg-sky-500/15 text-sky-300 border border-sky-400/30 hover:bg-sky-500/25 transition font-semibold">1. Full Project Site</a>
+        <a href="website/index.html" class="px-3.5 py-2 rounded-xl bg-purdue-gold text-black hover:opacity-90 transition font-extrabold">2. Hardware Platform Site</a>
+        <a href="docs/manual_print.html" target="_blank" class="px-3.5 py-2 rounded-xl bg-white/5 text-gray-200 border border-white/15 hover:border-purdue-gold/40 transition">Illustrated Manual</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-6 py-14 space-y-14">
+
+    <!-- Intro Banner -->
+    <section class="text-center max-w-4xl mx-auto space-y-5">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purdue-gold/10 border border-purdue-gold/30 text-xs font-mono text-purdue-gold">
+        PRE-FINALS ARCHITECTURE &amp; OUTLINE CHECKPOINT
+      </div>
+      <h1 class="text-4xl sm:text-5xl font-extrabold text-white leading-tight">
+        Two-Track Web Architecture: <br>
+        <span class="gold-gradient">Full Research Project &amp; Hardware Platform</span>
+      </h1>
+      <p class="text-gray-300 text-base leading-relaxed">
+        Central GitHub portal presenting the structural outline, live interactive prototypes, and engineering deliverables for the MARS Lab Bimanual Dexterous Platform — organized into two dedicated sites for clean review and post-finals expansion.
+      </p>
+    </section>
+
+    <!-- Two Main Cards -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+      <!-- Track 1: Full Project -->
+      <div class="glass rounded-3xl p-7 border border-sky-400/25 flex flex-col justify-between space-y-6">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30 font-mono text-xs font-bold">SITE 01 • FULL PROJECT</span>
+            <span class="font-mono text-xs text-emerald-400">Outline + Paper Ready</span>
+          </div>
+          <h2 class="text-2xl font-extrabold text-white">DexBimanual Research &amp; Policy Learning Website</h2>
+          <p class="text-sm text-gray-300 leading-relaxed">
+            Covers the end-to-end robotics research story: Apple Vision Pro spatial teleoperation, Pinocchio SLSQP retargeting, Isaac Sim digital twin, Zarr multi-modal dataset, and Diffusion Policy vs. ACT evaluation.
+          </p>
+
+          <div class="rounded-2xl overflow-hidden border border-white/10 bg-black/50 h-48 flex items-center justify-center">
+            <img src="website/assets/images/isaacsim_articulation.png" alt="Isaac Sim Research Environment" class="w-full h-full object-contain p-2" />
+          </div>
+
+          <div class="space-y-2 text-xs font-mono pt-2">
+            <div class="text-sky-300 font-bold uppercase tracking-wider">Planned Sections &amp; Status:</div>
+            <ul class="space-y-1.5 text-gray-300">
+              <li><span class="text-emerald-400">[READY]</span> 1. Hero, Authors &amp; System Pipeline Overview</li>
+              <li><span class="text-emerald-400">[READY]</span> 2. Teleoperation &amp; SLSQP Retargeting Math</li>
+              <li><span class="text-emerald-400">[READY]</span> 3. Isaac Sim 200 Hz Digital Twin &amp; V-HACD</li>
+              <li><span class="text-amber-300">[PLACEHOLDER]</span> 4. Real-World Rollout Videos (Packaging, Peg, Bottle)</li>
+              <li><span class="text-amber-300">[PLACEHOLDER]</span> 5. Diffusion Policy vs. ACT Final Benchmark Plots</li>
+              <li><span class="text-emerald-400">[READY]</span> 6. 6–8 Page IEEE Paper (<code class="text-sky-300">paper/main.tex</code>) &amp; BibTeX</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-4 flex flex-wrap gap-3">
+          <a href="project.html" class="flex-1 text-center px-5 py-3.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-black font-extrabold text-xs uppercase tracking-wider transition">
+            Open Full Project Outline →
+          </a>
+          <a href="paper/paper_structure_and_outline.md" class="px-4 py-3.5 rounded-xl bg-white/5 border border-white/15 hover:border-sky-400/50 text-xs font-mono text-gray-200 transition">
+            Paper Plan
+          </a>
+        </div>
+      </div>
+
+      <!-- Track 2: Hardware Platform -->
+      <div class="glass rounded-3xl p-7 border border-purdue-gold/35 flex flex-col justify-between space-y-6">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-purdue-gold/15 text-purdue-gold border border-purdue-gold/30 font-mono text-xs font-bold">SITE 02 • HARDWARE PLATFORM</span>
+            <span class="font-mono text-xs text-emerald-400">Interactive Prototype Live</span>
+          </div>
+          <h2 class="text-2xl font-extrabold text-white">Bimanual Humanoid Platform &amp; Fabrication Portal</h2>
+          <p class="text-sm text-gray-300 leading-relaxed">
+            Dedicated engineering showcase for reproducing the entire robot from scratch: Mic-6 baseplate, torso column, 600 mm shoulder gantry, active D415 head, dual UR5e arms, 15° D405 camera cradles, and DG-5F-S hands (aligned with Duc's hardware track).
+          </p>
+
+          <div class="rounded-2xl overflow-hidden border border-white/10 bg-black/50 h-48 flex items-center justify-center">
+            <img src="website/assets/images/wrist_adapter_assembly.png" alt="Hardware Platform CAD Assembly" class="w-full h-full object-contain p-2" />
+          </div>
+
+          <div class="space-y-2 text-xs font-mono pt-2">
+            <div class="text-purdue-gold font-bold uppercase tracking-wider">Implemented Modules &amp; Deliverables:</div>
+            <ul class="space-y-1.5 text-gray-300">
+              <li><span class="text-emerald-400">[LIVE]</span> 1. Three.js Interactive 3D Full-Body Robot Simulator</li>
+              <li><span class="text-emerald-400">[LIVE]</span> 2. 8-Subsystem Explorer (Base, Column, Head, Arms, Wrists)</li>
+              <li><span class="text-emerald-400">[LIVE]</span> 3. 0° / 10° / 15° / 20° Wrist Camera Co-Design Matrix</li>
+              <li><span class="text-emerald-400">[LIVE]</span> 4. Electrical Bus, DIP Switch LEDs &amp; 3-Pedal Audio Sim</li>
+              <li><span class="text-emerald-400">[LIVE]</span> 5. Illustrated Manufacturing Manual + STL/STEP Manifest</li>
+              <li><span class="text-amber-300">[POST-FINALS]</span> 6. Swap CAD previews with physical assembly photos (with Duc)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-4 flex flex-wrap gap-3">
+          <a href="website/index.html" class="flex-1 text-center px-5 py-3.5 rounded-xl bg-gradient-to-r from-purdue-gold to-purdue-rush hover:opacity-95 text-black font-extrabold text-xs uppercase tracking-wider transition">
+            Open Hardware Platform Site →
+          </a>
+          <a href="docs/manual_print.html" target="_blank" class="px-4 py-3.5 rounded-xl bg-white/5 border border-purdue-gold/30 hover:bg-purdue-gold/10 text-xs font-mono text-purdue-gold transition">
+            Print SOP
+          </a>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Documentation & CAD Inventory Quick Grid -->
+    <section class="glass rounded-3xl p-7 border border-white/10 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-4">
+        <div>
+          <h3 class="text-xl font-bold text-white">Repository Outline &amp; Ready Deliverables</h3>
+          <p class="text-xs font-mono text-gray-400">Everything staged inside GitHub for immediate team review</p>
+        </div>
+        <a href="WEBSITE_OUTLINE.md" class="text-xs font-mono text-purdue-gold hover:underline">View Markdown Outline (WEBSITE_OUTLINE.md) →</a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 font-mono text-xs">
+        <a href="docs/manual_print.html" target="_blank" class="p-4 rounded-2xl bg-white/5 hover:border-purdue-gold/50 border border-white/10 transition block">
+          <span class="text-purdue-gold font-bold block mb-1">ILLUSTRATED MANUAL</span>
+          <span class="text-white font-sans font-semibold block">Print-to-PDF SOP</span>
+          <span class="text-gray-400 font-sans text-[11px]">Vector flowcharts, CAD specs, wiring &amp; 10-phase assembly.</span>
+        </a>
+        <a href="docs/CAD_AND_FABRICATION_MANIFEST.md" class="p-4 rounded-2xl bg-white/5 hover:border-purdue-gold/50 border border-white/10 transition block">
+          <span class="text-purdue-gold font-bold block mb-1">CAD &amp; STL INDEX</span>
+          <span class="text-white font-sans font-semibold block">Fabrication Manifest</span>
+          <span class="text-gray-400 font-sans text-[11px]">Parts 1–5 STLs, SolidWorks assemblies, STEP files &amp; PA12-CF print SOP.</span>
+        </a>
+        <a href="docs/HARDWARE_MANUAL.md" class="p-4 rounded-2xl bg-white/5 hover:border-purdue-gold/50 border border-white/10 transition block">
+          <span class="text-purdue-gold font-bold block mb-1">SYSTEM DOCS (01–08)</span>
+          <span class="text-white font-sans font-semibold block">Modular Docs Suite</span>
+          <span class="text-gray-400 font-sans text-[11px]">BOM, Pinouts (USB-C Fast Ethernet warning), Isaac Sim &amp; Safety.</span>
+        </a>
+        <a href="paper/main.tex" class="p-4 rounded-2xl bg-white/5 hover:border-sky-400/50 border border-white/10 transition block">
+          <span class="text-sky-300 font-bold block mb-1">IEEE PAPER DRAFT</span>
+          <span class="text-white font-sans font-semibold block">6–8 Page LaTeX Source</span>
+          <span class="text-gray-400 font-sans text-[11px]">Complete IEEEtran template, math formulations &amp; BibTeX references.</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-white/10 py-8 px-6 text-center font-mono text-xs text-gray-500">
+    Multi-Agent Robotic Systems (MARS) Laboratory • Purdue University • Pre-Finals Web Outline
+  </footer>
+</body>
+</html>

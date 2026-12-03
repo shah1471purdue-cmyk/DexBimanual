@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MARS Lab — DexBimanual Complete Manufacturing & Assembly Manual</title>
+<style>
+  @page {
+    size: letter;
+    margin: 18mm 15mm 20mm 15mm;
+    @bottom-right {
+      content: "Page " counter(page);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 8.5pt;
+      color: #718096;
+    }
+    @bottom-left {
+      content: "Purdue University • MARS Lab • DexBimanual Platform SOP";
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 8.5pt;
+      color: #a0aec0;
+    }
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #1a202c;
+    background-color: #ffffff;
+    line-height: 1.6;
+    font-size: 10pt;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Document Header Banner */
+  .doc-header {
+    border-bottom: 3.5px solid #CFB991;
+    padding-bottom: 14px;
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .purdue-title {
+    font-size: 13pt;
+    font-weight: 800;
+    color: #000000;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .purdue-sub {
+    font-size: 9.5pt;
+    font-weight: 700;
+    color: #9E7E38;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .doc-metadata {
+    text-align: right;
+    font-family: "SF Mono", "Segoe UI Mono", Menlo, Consolas, monospace;
+    font-size: 8pt;
+    color: #4a5568;
+    line-height: 1.4;
+  }
+
+  .doc-metadata strong {
+    color: #1a202c;
+  }
+
+  /* Titles */
+  h1.manual-title {
+    font-size: 22pt;
+    font-weight: 900;
+    color: #0d1117;
+    margin: 10px 0 6px 0;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+  }
+
+  .manual-subtitle {
+    font-size: 11pt;
+    font-weight: 500;
+    color: #4a5568;
+    margin: 0 0 18px 0;
+    line-height: 1.4;
+  }
+
+  h2.sec-heading {
+    font-size: 13.5pt;
+    font-weight: 800;
+    color: #0d1117;
+    margin: 28px 0 10px 0;
+    padding-bottom: 5px;
+    border-bottom: 1.5px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    page-break-after: avoid;
+  }
+
+  h2.sec-heading span.sec-badge {
+    background-color: #CFB991;
+    color: #000;
+    font-size: 8.5pt;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-family: monospace;
+  }
+
+  h3.sub-heading {
+    font-size: 11pt;
+    font-weight: 700;
+    color: #2d3748;
+    margin: 18px 0 6px 0;
+    page-break-after: avoid;
+  }
+
+  h4.subsub-heading {
+    font-size: 10pt;
+    font-weight: 700;
+    color: #4a5568;
+    margin: 12px 0 4px 0;
+    page-break-after: avoid;
+  }
+
+  p {
+    margin: 6px 0 10px 0;
+    text-align: justify;
+  }
+
+  /* Callout Boxes */
+  .callout-box {
+    margin: 14px 0;
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-size: 9.5pt;
+    line-height: 1.5;
+    page-break-inside: avoid;
+  }
+
+  .callout-gold {
+    background-color: #faf7f0;
+    border-left: 4.5px solid #CFB991;
+    border-right: 1px solid #f0e6d2;
+    border-top: 1px solid #f0e6d2;
+    border-bottom: 1px solid #f0e6d2;
+  }
+
+  .callout-danger {
+    background-color: #fff5f5;
+    border-left: 4.5px solid #e53e3e;
+    border-right: 1px solid #fed7d7;
+    border-top: 1px solid #fed7d7;
+    border-bottom: 1px solid #fed7d7;
+    color: #742a2a;
+  }
+
+  .callout-tip {
+    background-color: #f0fff4;
+    border-left: 4.5px solid #38a169;
+    border-right: 1px solid #c6f6d5;
+    border-top: 1px solid #c6f6d5;
+    border-bottom: 1px solid #c6f6d5;
+    color: #22543d;
+  }
+
+  .callout-box h4 {
+    margin: 0 0 4px 0;
+    font-size: 10pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* Figures & Captions */
+  figure.figure-container {
+    margin: 18px 0 22px 0;
+    padding: 12px;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    text-align: center;
+    page-break-inside: avoid;
+  }
+
+  figure.figure-container img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    display: inline-block;
+  }
+
+  figcaption.figure-caption {
+    margin-top: 10px;
+    font-size: 8.5pt;
+    color: #4a5568;
+    line-height: 1.45;
+    text-align: left;
+    padding: 0 4px;
+  }
+
+  figcaption.figure-caption strong {
+    color: #1a202c;
+  }
+
+  .two-fig-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 14px 0;
+    page-break-inside: avoid;
+  }
+
+  /* Tables */
+  .table-wrap {
+    margin: 14px 0 18px 0;
+    overflow-x: auto;
+    page-break-inside: avoid;
+  }
+
+  table.eng-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.5pt;
+    line-height: 1.4;
+  }
+
+  table.eng-table th {
+    background-color: #1a202c;
+    color: #ffffff;
+    font-weight: 700;
+    text-align: left;
+    padding: 7px 10px;
+    border: 1px solid #1a202c;
+    text-transform: uppercase;
+    font-size: 7.5pt;
+    letter-spacing: 0.5px;
+  }
+
+  table.eng-table td {
+    padding: 6px 10px;
+    border: 1px solid #cbd5e1;
+    vertical-align: top;
+  }
+
+  table.eng-table tr:nth-child(even) td {
+    background-color: #f8fafc;
+  }
+
+  table.eng-table tr:hover td {
+    background-color: #f1f5f9;
+  }
+
+  /* SVG Flowcharts */
+  .svg-diagram-card {
+    margin: 18px 0;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 14px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    page-break-inside: avoid;
+  }
+
+  .svg-diagram-card svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Step-by-Step SOP Badges */
+  .sop-step-card {
+    margin: 14px 0;
+    padding: 12px 14px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #9E7E38;
+    border-radius: 0 6px 6px 0;
+    page-break-inside: avoid;
+  }
+
+  .sop-step-card .step-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+
+  .sop-step-card .step-title {
+    font-size: 10.5pt;
+    font-weight: 800;
+    color: #0d1117;
+  }
+
+  .sop-step-card .step-tools {
+    font-size: 8pt;
+    font-family: monospace;
+    background-color: #edf2f7;
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: #4a5568;
+  }
+
+  /* Code & Terminal */
+  code {
+    font-family: "SF Mono", "Segoe UI Mono", Menlo, Consolas, monospace;
+    font-size: 8.5pt;
+    background-color: #edf2f7;
+    color: #b83280;
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+
+  pre.code-block {
+    background-color: #0f141c;
+    color: #e2e8f0;
+    font-family: "SF Mono", "Segoe UI Mono", Menlo, Consolas, monospace;
+    font-size: 8pt;
+    line-height: 1.45;
+    padding: 10px 14px;
+    border-radius: 6px;
+    overflow-x: auto;
+    margin: 10px 0 14px 0;
+    page-break-inside: avoid;
+    border-left: 3px solid #CFB991;
+  }
+
+  pre.code-block code {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+  }
+
+  ul, ol {
+    margin: 4px 0 10px 20px;
+    padding: 0;
+  }
+
+  li {
+    margin-bottom: 4px;
+  }
+
+  .footer-sig {
+    margin-top: 35px;
+    padding-top: 14px;
+    border-top: 1.5px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    font-size: 8pt;
+    color: #718096;
+    font-family: monospace;
+  }
+</style>
+</head>
+<body>
+
+<!-- Header Banner -->
+<div class="doc-header">
+  <div>
+    <div class="purdue-title">Multi-Agent Robotic Systems (MARS) Laboratory</div>
+    <div class="purdue-sub">Purdue University • School of Mechanical Engineering</div>
+  </div>
+  <div class="doc-metadata">
+    <strong>DOCUMENT ID:</strong> MARS-SOP-2026-DEX-01<br>
+    <strong>REVISION:</strong> v3.2 (Production Release)<br>
+    <strong>DATE:</strong> Fall 2026<br>
+    <strong>CLASSIFICATION:</strong> Standard Operating Procedure (SOP)
+  </div>
+</div>
+
+<h1 class="manual-title">DexBimanual Robot Platform: Complete Engineering &amp; Manufacturing Manual</h1>
+<p class="manual-subtitle">
+  Definitive workshop guide for machining, 3D printing, electrical distribution, sensor mounting, and 10-phase physical assembly of the dual-arm anthropomorphic bimanual testbed.
+</p>
+
+<!-- Hero Banner Image -->
+<figure class="figure-container" style="padding: 6px; margin-bottom: 20px;">
+  <img src="../assets/images/hand_banner.jpg" alt="Tesollo DG-5F-S Anthropomorphic Hand" style="width: 100%; max-height: 240px; object-fit: cover;">
+  <figcaption class="figure-caption">
+    <strong>Lead Subsystem:</strong> Tesollo DG-5F-S 20-DoF anthropomorphic dexterous end-effector integrated with Universal Robots UR5e arm, wrist-mounted Intel RealSense D405 macro depth camera, and high-speed Fast Ethernet communication.
+  </figcaption>
+</figure>
+
+<!-- Purpose Callout -->
+<div class="callout-box callout-gold">
+  <h4>🎯 Engineering Completeness Standard</h4>
+  <p>
+    This manual provides exhaustive instructions to replicate the entire Purdue MARS Lab bimanual robot from raw stock. It specifies the <strong>$800 \times 800\text{ mm}$ mobile baseplate</strong>, the <strong>$160\text{ mm}$ extruded vertical mast</strong>, the <strong>$600\text{ mm}$ anthropomorphic shoulder gantry</strong>, the <strong>active pan/tilt RealSense D415 head unit</strong>, the <strong>dual UR5e arms</strong>, the <strong>$15^\circ$ wrist camera adapters</strong>, the <strong>dual 20-DoF DG-5F-S hands</strong>, and the <strong>isolated $24\text{V}$ power bus</strong>.
+  </p>
+</div>
+
+<!-- ========================================== -->
+<!-- SECTION 1: SYSTEM ARCHITECTURE & TOPOLOGY  -->
+<!-- ========================================== -->
+<h2 class="sec-heading"><span class="sec-badge">01</span> System Architecture &amp; Physical Interconnect</h2>
+
+<p>
+  The DexBimanual platform is organized as a modular, rigid kinematic tree designed to withstand dual-arm dynamic reactions (overturning moments $>350\,\text{N}\cdot\text{m}$) while preserving human anthropometry. The following vector schematic illustrates the structural and electrical interconnect of all eight core subsystems:
+</p>
+
+<!-- SVG FLOWCHART 1: Full System Topology -->
+<div class="svg-diagram-card">
+  <svg viewBox="0 0 900 480" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#E2D4B7"/>
+        <stop offset="100%" stop-color="#CFB991"/>
+      </linearGradient>
+      <linearGradient id="darkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#242933"/>
+        <stop offset="100%" stop-color="#1A1E24"/>
+      </linearGradient>
+      <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+        <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.12"/>
+      </filter>
+    </defs>
+
+    <!-- Top: Active Head Unit -->
+    <g filter="url(#shadow)">
+      <rect x="330" y="15" width="240" height="60" rx="8" fill="url(#goldGrad)" stroke="#9E7E38" stroke-width="1.5"/>
+      <text x="450" y="40" font-family="-apple-system, sans-serif" font-size="12" font-weight="bold" fill="#000" text-anchor="middle">ACTIVE HEAD &amp; VISION UNIT</text>
+      <text x="450" y="58" font-family="monospace" font-size="9.5" fill="#333" text-anchor="middle">RealSense D415 + 2-DoF Pan/Tilt + Cowl</text>
+    </g>
+
+    <!-- Line to Chest -->
+    <line x1="450" y1="75" x2="450" y2="105" stroke="#4a5568" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- Middle: Upper Torso Chest Box -->
+    <g filter="url(#shadow)">
+      <rect x="270" y="105" width="360" height="65" rx="8" fill="url(#darkGrad)" stroke="#CFB991" stroke-width="2"/>
+      <text x="450" y="132" font-family="-apple-system, sans-serif" font-size="12" font-weight="bold" fill="#CFB991" text-anchor="middle">UPPER TORSO CHEST GANTRY</text>
+      <text x="450" y="150" font-family="-apple-system, sans-serif" font-size="9.5" fill="#E2E8F0" text-anchor="middle">240×240×280 mm Welded Box • 600 mm Shoulder Span (15° Yaw)</text>
+    </g>
+
+    <!-- Left Arm Branch -->
+    <path d="M 330 170 L 330 200 L 190 200 L 190 220" fill="none" stroke="#4a5568" stroke-width="2"/>
+    <g filter="url(#shadow)">
+      <rect x="70" y="220" width="240" height="60" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+      <text x="190" y="244" font-family="-apple-system, sans-serif" font-size="11" font-weight="bold" fill="#1A202C" text-anchor="middle">LEFT UR5e MANIPULATOR</text>
+      <text x="190" y="262" font-family="monospace" font-size="9" fill="#4A5568" text-anchor="middle">6-DoF • 850 mm Reach • 500 Hz RTDE</text>
+    </g>
+
+    <!-- Right Arm Branch -->
+    <path d="M 570 170 L 570 200 L 710 200 L 710 220" fill="none" stroke="#4a5568" stroke-width="2"/>
+    <g filter="url(#shadow)">
+      <rect x="590" y="220" width="240" height="60" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+      <text x="710" y="244" font-family="-apple-system, sans-serif" font-size="11" font-weight="bold" fill="#1A202C" text-anchor="middle">RIGHT UR5e MANIPULATOR</text>
+      <text x="710" y="262" font-family="monospace" font-size="9" fill="#4A5568" text-anchor="middle">6-DoF • 850 mm Reach • 500 Hz RTDE</text>
+    </g>
+
+    <!-- Left Wrist & Hand -->
+    <line x1="190" y1="280" x2="190" y2="310" stroke="#4a5568" stroke-width="2"/>
+    <g filter="url(#shadow)">
+      <rect x="70" y="310" width="240" height="60" rx="6" fill="#FFFDF8" stroke="#CFB991" stroke-width="1.5"/>
+      <text x="190" y="333" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="bold" fill="#9E7E38" text-anchor="middle">LEFT WRIST &amp; DG-5F-S HAND</text>
+      <text x="190" y="352" font-family="monospace" font-size="8.5" fill="#4A5568" text-anchor="middle">15° RealSense D405 • 20-DoF • 500 Hz TCP</text>
+    </g>
+
+    <!-- Right Wrist & Hand -->
+    <line x1="710" y1="280" x2="710" y2="310" stroke="#4a5568" stroke-width="2"/>
+    <g filter="url(#shadow)">
+      <rect x="590" y="310" width="240" height="60" rx="6" fill="#FFFDF8" stroke="#CFB991" stroke-width="1.5"/>
+      <text x="710" y="333" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="bold" fill="#9E7E38" text-anchor="middle">RIGHT WRIST &amp; DG-5F-S HAND</text>
+      <text x="710" y="352" font-family="monospace" font-size="8.5" fill="#4A5568" text-anchor="middle">15° RealSense D405 • 20-DoF • 500 Hz TCP</text>
+    </g>
+
+    <!-- Center Line down to Mast -->
+    <line x1="450" y1="170" x2="450" y2="240" stroke="#4a5568" stroke-width="2"/>
+
+    <!-- Vertical Torso Column -->
+    <g filter="url(#shadow)">
+      <rect x="350" y="240" width="200" height="60" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+      <text x="450" y="264" font-family="-apple-system, sans-serif" font-size="11" font-weight="bold" fill="#1A202C" text-anchor="middle">TORSO COLUMN MAST</text>
+      <text x="450" y="282" font-family="monospace" font-size="9" fill="#4A5568" text-anchor="middle">160×160×900 mm • 8× Gussets</text>
+    </g>
+
+    <!-- Line to Mobile Base -->
+    <line x1="450" y1="300" x2="450" y2="340" stroke="#4a5568" stroke-width="2"/>
+
+    <!-- Mobile Baseplate -->
+    <g filter="url(#shadow)">
+      <rect x="250" y="340" width="400" height="65" rx="8" fill="url(#darkGrad)" stroke="#4A5568" stroke-width="1.5"/>
+      <text x="450" y="365" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">MOBILE GROUND CHASSIS BASEPLATE</text>
+      <text x="450" y="384" font-family="-apple-system, sans-serif" font-size="9" fill="#CBD5E1" text-anchor="middle">800×800×25.4 mm Mic-6 Plate • 4× Footmaster GD-80F Leveling Casters</text>
+    </g>
+
+    <!-- Bottom Electronics Bay Box -->
+    <g filter="url(#shadow)">
+      <rect x="150" y="425" width="600" height="42" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-dasharray="4,4"/>
+      <text x="450" y="451" font-family="monospace" font-size="9" fill="#334155" text-anchor="middle">ELECTRONICS BAY: Dual 24V/16.7A SMPS (Isolated) • UR5e E-Boxes • Dedicated Gigabit NIC</text>
+    </g>
+  </svg>
+</div>
+
+<!-- ========================================== -->
+<!-- SECTION 2: MECHANICAL FABRICATION & CAD   -->
+<!-- ========================================== -->
+<h2 class="sec-heading"><span class="sec-badge">02</span> Mechanical Design, Machining &amp; 3D Printing</h2>
+
+<p>
+  Every mechanical interface in the platform was optimized in SolidWorks and validated through physical metrology. Below are the actual CAD inspection drawings and 3D exploded assemblies utilized in the lab:
+</p>
+
+<!-- Figure 1 & 2 Grid: CAD Inspection & Wrist Adapter Assembly -->
+<div class="two-fig-grid">
+  <figure class="figure-container">
+    <img src="../assets/images/wrist_adapter_assembly.png" alt="Wrist Adapter Assembly">
+    <figcaption class="figure-caption">
+      <strong>Figure 1: Wrist Adapter &amp; Camera Cradle Assembly.</strong> Exploded SolidWorks render showing the ISO 9409-1-50-4-M6 tool flange bracket, the $15^\circ$ downward inclined RealSense D405 cradle (`Part 5`), M3 heat-set inserts, and the DG-5F-S baseplate mount.
+    </figcaption>
+  </figure>
+
+  <figure class="figure-container">
+    <img src="../assets/images/fixture_inspection.png" alt="Fixture Inspection Drawing">
+    <figcaption class="figure-caption">
+      <strong>Figure 2: Machined Fixture Quality Inspection.</strong> SolidWorks 2D inspection model verifying the $\varnothing 50\,\text{mm}$ bolt circle, $\varnothing 6\,\text{mm H7}$ locating dowel pin, and face flatness ($\le 0.03\,\text{mm}$).
+    </figcaption>
+  </figure>
+</div>
+
+
+
+<!-- Bill of Materials Table -->
+<h3 class="sub-heading">Primary Bill of Materials (BOM) &amp; Fabrication Method</h3>
+<div class="table-wrap">
+  <table class="eng-table">
+    <thead>
+      <tr>
+        <th>Part Name</th>
+        <th>Qty</th>
+        <th>Material / Stock</th>
+        <th>Fabrication Process</th>
+        <th>Tolerance / Critical Spec</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Mobile Baseplate</strong></td>
+        <td>1</td>
+        <td>Mic-6 Cast Aluminum ($800\times800\times25.4\text{ mm}$)</td>
+        <td>3-Axis CNC Gantry Mill</td>
+        <td>Flatness $\le 0.1\text{ mm}$, M6 $\times 25\text{ mm}$ grid</td>
+      </tr>
+      <tr>
+        <td><strong>Torso Column Mast</strong></td>
+        <td>1</td>
+        <td>6061-T6 Extrusion ($160\times160\times900\text{ mm}$)</td>
+        <td>Precision Bandsaw + Mill Face</td>
+        <td>End squareness $\le 0.05\text{ mm}$</td>
+      </tr>
+      <tr>
+        <td><strong>Mast Gussets</strong></td>
+        <td>8</td>
+        <td>6061-T6 Plate ($150\times150\times12\text{ mm}$)</td>
+        <td>Abrasive Waterjet + CNC Countersink</td>
+        <td>$\pm 0.1\text{ mm}$, M8 clearance holes</td>
+      </tr>
+      <tr>
+        <td><strong>Upper Chest Box</strong></td>
+        <td>1</td>
+        <td>6061-T6 Fabricated Box ($240\times240\times280\text{ mm}$)</td>
+        <td>TIG Weld + CNC Face Post-Machining</td>
+        <td>Perpendicularity $\le 0.08\text{ mm}$</td>
+      </tr>
+      <tr>
+        <td><strong>Shoulder Flanges</strong></td>
+        <td>2</td>
+        <td>6061-T6 Billet ($\varnothing 120\times15\text{ mm}$)</td>
+        <td>CNC Lathe + 3-Axis Mill</td>
+        <td>$15^\circ$ forward angle, ISO bolt circle</td>
+      </tr>
+      <tr>
+        <td><strong>$15^\circ$ Camera Cradle (`Part 5`)</strong></td>
+        <td>2</td>
+        <td>Polymaker PolyMide PA12-CF</td>
+        <td>FDM / 100% Infill / Annealed $80^\circ\text{C}$</td>
+        <td>Threaded brass inserts M3, $28\text{ mm}$ clearance</td>
+      </tr>
+      <tr>
+        <td><strong>Active Head Mounter</strong></td>
+        <td>1</td>
+        <td>Bambu PAHT-CF Carbon Fiber</td>
+        <td>FDM / 6-Perimeter / 60% Gyroid</td>
+        <td>Lightweight cowl, RealSense D415 fit</td>
+      </tr>
+      <tr>
+        <td><strong>Leveling Casters</strong></td>
+        <td>4</td>
+        <td>Footmaster GD-80F Cast Iron/Nylon</td>
+        <td>Commercial Off-the-Shelf (COTS)</td>
+        <td>Combined static rating $2000\text{ kg}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ========================================== -->
+<!-- SECTION 3: ELECTRICAL & SIGNAL HAZARD     -->
+<!-- ========================================== -->
+<h2 class="sec-heading"><span class="sec-badge">03</span> Electrical Distribution &amp; Pinout Protection</h2>
+
+<div class="callout-box callout-danger">
+  <h4>⚠️ CRITICAL HARDWARE HAZARD: PROPRIETARY USB-C ETHERNET PINOUT</h4>
+  <p>
+    The physical connector on the Tesollo DG-5F-S hand is a standard USB Type-C receptacle, but <strong>IT IS NOT USB</strong>. Electrically, it routes raw <strong>100BASE-TX Fast Ethernet (T568B) and 24V DC power</strong>. Connecting a standard USB-C laptop charger, PC motherboard port, or commercial USB hub will <strong>immediately incinerate the hand's internal Ethernet PHY transceiver</strong>. Always verify pin continuity using the diagram below prior to applying power!
+  </p>
+</div>
+
+<!-- SVG FLOWCHART 2: Electrical Architecture & Pinout -->
+<div class="svg-diagram-card">
+  <svg viewBox="0 0 900 360" xmlns="http://www.w3.org/2000/svg">
+    <!-- AC Mains to SMPS -->
+    <rect x="30" y="30" width="160" height="90" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
+    <text x="110" y="60" font-family="-apple-system, sans-serif" font-size="11" font-weight="bold" fill="#1E293B" text-anchor="middle">AC MAINS (120V)</text>
+    <text x="110" y="80" font-family="monospace" font-size="9" fill="#64748B" text-anchor="middle">20A Dedicated Circuit</text>
+    <text x="110" y="98" font-family="monospace" font-size="9" fill="#64748B" text-anchor="middle">Industrial E-Stop Loop</text>
+
+    <!-- Arrow to Dual SMPS -->
+    <path d="M 190 75 L 250 75" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- Left SMPS -->
+    <rect x="250" y="20" width="180" height="55" rx="6" fill="#FFFDF8" stroke="#CFB991" stroke-width="1.5"/>
+    <text x="340" y="44" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="bold" fill="#9E7E38" text-anchor="middle">Mean Well LRS-400-24 #1</text>
+    <text x="340" y="62" font-family="monospace" font-size="8.5" fill="#64748B" text-anchor="middle">24V / 16.7A (Left Hand Isolated)</text>
+
+    <!-- Right SMPS -->
+    <rect x="250" y="85" width="180" height="55" rx="6" fill="#FFFDF8" stroke="#CFB991" stroke-width="1.5"/>
+    <text x="340" y="109" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="bold" fill="#9E7E38" text-anchor="middle">Mean Well LRS-400-24 #2</text>
+    <text x="340" y="127" font-family="monospace" font-size="8.5" fill="#64748B" text-anchor="middle">24V / 16.7A (Right Hand Isolated)</text>
+
+    <!-- XT30 Power lines -->
+    <path d="M 430 47 L 490 47" fill="none" stroke="#E53E3E" stroke-width="2"/>
+    <text x="460" y="42" font-family="monospace" font-size="8" fill="#E53E3E" text-anchor="middle">XT30 +24V</text>
+    <path d="M 430 112 L 490 112" fill="none" stroke="#E53E3E" stroke-width="2"/>
+    <text x="460" y="107" font-family="monospace" font-size="8" fill="#E53E3E" text-anchor="middle">XT30 +24V</text>
+
+    <!-- Pinout Mapping Card -->
+    <rect x="490" y="20" width="380" height="310" rx="8" fill="#0F141C" stroke="#E53E3E" stroke-width="2"/>
+    <text x="680" y="48" font-family="-apple-system, sans-serif" font-size="12" font-weight="bold" fill="#F87171" text-anchor="middle">PROPRIETARY USB-C TO RJ45 WIRING</text>
+    
+    <!-- Table of Pins inside card -->
+    <rect x="510" y="65" width="340" height="25" fill="#1E293B"/>
+    <text x="525" y="82" font-family="monospace" font-size="9" font-weight="bold" fill="#94A3B8">TESOLLO USB-C PIN</text>
+    <text x="670" y="82" font-family="monospace" font-size="9" font-weight="bold" fill="#94A3B8">SIGNAL</text>
+    <text x="750" y="82" font-family="monospace" font-size="9" font-weight="bold" fill="#94A3B8">RJ45 / T568B</text>
+
+    <text x="525" y="112" font-family="monospace" font-size="9" fill="#E2E8F0">Pins A2, B2</text>
+    <text x="670" y="112" font-family="monospace" font-size="9" fill="#4ADE80">TX+ (Transmit +)</text>
+    <text x="750" y="112" font-family="monospace" font-size="9" fill="#E2E8F0">Pin 1 (Wht/Or)</text>
+
+    <text x="525" y="140" font-family="monospace" font-size="9" fill="#E2E8F0">Pins A3, B3</text>
+    <text x="670" y="140" font-family="monospace" font-size="9" fill="#4ADE80">TX- (Transmit -)</text>
+    <text x="750" y="140" font-family="monospace" font-size="9" fill="#E2E8F0">Pin 2 (Orange)</text>
+
+    <text x="525" y="168" font-family="monospace" font-size="9" fill="#E2E8F0">Pins A10, B10</text>
+    <text x="670" y="168" font-family="monospace" font-size="9" fill="#60A5FA">RX+ (Receive +)</text>
+    <text x="750" y="168" font-family="monospace" font-size="9" fill="#E2E8F0">Pin 3 (Wht/Grn)</text>
+
+    <text x="525" y="196" font-family="monospace" font-size="9" fill="#E2E8F0">Pins A11, B11</text>
+    <text x="670" y="196" font-family="monospace" font-size="9" fill="#60A5FA">RX- (Receive -)</text>
+    <text x="750" y="196" font-family="monospace" font-size="9" fill="#E2E8F0">Pin 6 (Green)</text>
+
+    <line x1="510" y1="215" x2="850" y2="215" stroke="#334155" stroke-width="1"/>
+
+    <text x="525" y="240" font-family="monospace" font-size="9" fill="#F87171">XT30U-F Pin 1 (White)</text>
+    <text x="670" y="240" font-family="monospace" font-size="9" fill="#F87171">+24V DC Input</text>
+    <text x="750" y="240" font-family="monospace" font-size="9" fill="#F87171">SMPS +V Out</text>
+
+    <text x="525" y="265" font-family="monospace" font-size="9" fill="#CBD5E1">XT30U-F Pin 2 (Black)</text>
+    <text x="670" y="265" font-family="monospace" font-size="9" fill="#CBD5E1">DC Ground</text>
+    <text x="750" y="265" font-family="monospace" font-size="9" fill="#CBD5E1">SMPS -V Out</text>
+
+    <rect x="510" y="285" width="340" height="30" fill="#1E293B" rx="4"/>
+    <text x="680" y="304" font-family="monospace" font-size="8.5" fill="#FBBF24" text-anchor="middle">DIP Switch 2 ON = Dev Mode (500 Hz Socket, 2 White Flashes)</text>
+
+    <!-- Workstation Ethernet Card -->
+    <rect x="30" y="180" width="380" height="150" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="220" y="208" font-family="-apple-system, sans-serif" font-size="11" font-weight="bold" fill="#1E293B" text-anchor="middle">HOST WORKSTATION SUBNET CONFIGURATION</text>
+    <text x="50" y="235" font-family="monospace" font-size="8.5" fill="#334155">• Left Hand IP: 192.168.1.10 (Static) — Port: 5001</text>
+    <text x="50" y="255" font-family="monospace" font-size="8.5" fill="#334155">• Right Hand IP: 192.168.1.11 (Static) — Port: 5001</text>
+    <text x="50" y="275" font-family="monospace" font-size="8.5" fill="#334155">• UR5e Left RTDE: 192.168.1.20:30003</text>
+    <text x="50" y="295" font-family="monospace" font-size="8.5" fill="#334155">• UR5e Right RTDE: 192.168.1.21:30003</text>
+    <text x="50" y="315" font-family="monospace" font-size="8.5" fill="#9E7E38">• Workstation NIC: 192.168.1.100 (Jumbo Frames 9000 MTU)</text>
+  </svg>
+</div>
+
+<!-- ========================================== -->
+<!-- SECTION 4: TELEOPERATION & FOOT PEDAL      -->
+<!-- ========================================== -->
+<h2 class="sec-heading"><span class="sec-badge">04</span> Teleoperation Pipeline &amp; Foot Switch State Machine</h2>
+
+<p>
+  Solo operator teleoperation requires hands-free control of data collection recording gates. The system incorporates an industrial 3-pedal USB foot switch operating as a deterministic finite-state machine (FSM):
+</p>
+
+<!-- SVG FLOWCHART 3: Foot Switch State Machine & Teleop Pipeline -->
+<div class="svg-diagram-card">
+  <svg viewBox="0 0 900 320" xmlns="http://www.w3.org/2000/svg">
+    <!-- State 1: IDLE -->
+    <rect x="50" y="50" width="180" height="90" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2"/>
+    <text x="140" y="85" font-family="-apple-system, sans-serif" font-size="13" font-weight="bold" fill="#1E293B" text-anchor="middle">STATE 0: IDLE</text>
+    <text x="140" y="108" font-family="-apple-system, sans-serif" font-size="9" fill="#64748B" text-anchor="middle">Arms Locked (Gravity Comp)</text>
+    <text x="140" y="124" font-family="-apple-system, sans-serif" font-size="9" fill="#64748B" text-anchor="middle">Hands in Open Nominal Pose</text>
+
+    <!-- Transition to TELEOP -->
+    <path d="M 230 80 L 350 80" fill="none" stroke="#CFB991" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <text x="290" y="72" font-family="monospace" font-size="8.5" font-weight="bold" fill="#9E7E38" text-anchor="middle">PRESS PEDAL 2</text>
+    <text x="290" y="96" font-family="monospace" font-size="7.5" fill="#64748B" text-anchor="middle">(Center Clutch)</text>
+
+    <!-- State 2: TELEOP ACTIVE -->
+    <rect x="350" y="40" width="220" height="110" rx="8" fill="#FFFDF8" stroke="#CFB991" stroke-width="2.5"/>
+    <text x="460" y="75" font-family="-apple-system, sans-serif" font-size="13" font-weight="bold" fill="#9E7E38" text-anchor="middle">STATE 1: TELEOP</text>
+    <text x="460" y="98" font-family="-apple-system, sans-serif" font-size="9" fill="#1E293B" text-anchor="middle">AVP Keypoints Retargeted @ 90Hz</text>
+    <text x="460" y="115" font-family="-apple-system, sans-serif" font-size="9" fill="#1E293B" text-anchor="middle">UR5e + DG-5F-S Tracking @ 500Hz</text>
+    <text x="460" y="132" font-family="monospace" font-size="8" fill="#E53E3E" text-anchor="middle">🔴 Zarr Buffer Streaming</text>
+
+    <!-- Transition Release Pedal 2 -->
+    <path d="M 350 115 L 230 115" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,4"/>
+    <text x="290" y="132" font-family="monospace" font-size="7.5" fill="#64748B" text-anchor="middle">RELEASE PEDAL 2 (Freeze)</text>
+
+    <!-- Transition to SAVE -->
+    <path d="M 570 80 L 690 80" fill="none" stroke="#16A34A" stroke-width="2.5"/>
+    <text x="630" y="72" font-family="monospace" font-size="8.5" font-weight="bold" fill="#16A34A" text-anchor="middle">PRESS PEDAL 3</text>
+    <text x="630" y="96" font-family="monospace" font-size="7.5" fill="#64748B" text-anchor="middle">(Right Commit)</text>
+
+    <!-- State 3: SAVING / SUCCESS -->
+    <rect x="690" y="50" width="170" height="90" rx="8" fill="#F0FDF4" stroke="#16A34A" stroke-width="2"/>
+    <text x="775" y="85" font-family="-apple-system, sans-serif" font-size="13" font-weight="bold" fill="#15803D" text-anchor="middle">STATE 2: SAVE</text>
+    <text x="775" y="108" font-family="-apple-system, sans-serif" font-size="9" fill="#166534" text-anchor="middle">Episode Serialized to Zarr</text>
+    <text x="775" y="124" font-family="monospace" font-size="8.5" fill="#15803D" text-anchor="middle">🔊 880Hz Audio Chime</text>
+
+    <!-- Discard Branch from State 1 -->
+    <path d="M 460 150 L 460 220" fill="none" stroke="#DC2626" stroke-width="2"/>
+    <rect x="350" y="220" width="220" height="75" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+    <text x="460" y="248" font-family="-apple-system, sans-serif" font-size="12" font-weight="bold" fill="#991B1B" text-anchor="middle">STATE 3: DISCARD / ABORT</text>
+    <text x="460" y="268" font-family="-apple-system, sans-serif" font-size="8.5" fill="#B91C1C" text-anchor="middle">PEDAL 1 (Left): Buffer Purged • Episode Rejected</text>
+
+    <!-- Return paths -->
+    <path d="M 350 260 L 140 260 L 140 140" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="3,3"/>
+    <path d="M 775 140 L 775 285 L 140 285 L 140 140" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="3,3"/>
+  </svg>
+</div>
+
+<!-- ========================================== -->
+<!-- SECTION 5: SIMULATION & REAL DATA         -->
+<!-- ========================================== -->
+<h2 class="sec-heading"><span class="sec-badge">05</span> Simulation Digital Twin &amp; Teleoperation Rollouts</h2>
+
+<p>
+  To facilitate zero-shot sim-to-real transfer and algorithmic verification, a high-fidelity digital twin was modeled in NVIDIA Isaac Sim using PhysX 5 contact dynamics. Below are simulation articulation meshes and physical teleoperation rollouts captured during contact-rich peg insertion:
+</p>
+
+<div class="two-fig-grid">
+  <figure class="figure-container">
+    <img src="../assets/images/cad_collision_mesh.png" alt="Isaac Sim Collision Decomposition">
+    <figcaption class="figure-caption">
+      <strong>Figure 3: Isaac Sim Convex Decomposition.</strong> V-HACD volumetric decomposition of the 20-DoF Tesollo hand phalanges and wrist adapters, ensuring stable penalty-based contact calculation at $200\,\text{Hz}$.
+    </figcaption>
+  </figure>
+
+  <figure class="figure-container">
+    <img src="../assets/images/isaacsim_articulation.png" alt="Isaac Sim Articulation View">
+    <figcaption class="figure-caption">
+      <strong>Figure 4: Full-Body Isaac Sim Articulation.</strong> Multi-rigid-body simulation matching real-world joint limits, velocity saturation, and wrist camera viewpoints.
+    </figcaption>
+  </figure>
+</div>
+
+<figure class="figure-container">
+  <img src="../assets/images/teleop_demo.gif" alt="Physical Teleoperation Rollout" style="max-height: 320px;">
+  <figcaption class="figure-caption">
+    <strong>Figure 5: Live Bimanual Teleoperation Rollout.</strong> Physical execution of bimanual shape insertion and object reorientation using the Apple Vision Pro and 3-pedal switch station ($<22\,\text{ms}$ loop latency).
+  </figcaption>
+</figure>
+
+<!-- ========================================== -->
+<!-- SECTION 6: 10-PHASE WORKSHOP ASSEMBLY SOP  -->
+<!-- ========================================== -->
+<h2 class="sec-heading"><span class="sec-badge">06</span> 10-Phase Workshop Assembly &amp; Commissioning SOP</h2>
+
+<p>
+  Follow these chronological assembly phases precisely. Do not skip or reorder steps:
+</p>
+
+<div class="sop-step-card">
+  <div class="step-header">
+    <span class="step-title">Phase 1: Baseplate &amp; Leveling Casters Setup</span>
+    <span class="step-tools">Tools: 19mm Wrench, Bubble Level, Loctite 243</span>
+  </div>
+  <p>
+    Lay the $800\times800\times25.4\text{ mm}$ Mic-6 plate on a clean workbench. Thread four Footmaster GD-80F leveling casters into corner tapped holes. Torque to $45\,\text{N}\cdot\text{m}$. Lower the ratchet pads until wheels lift slightly, leveling the plate to within $\le 0.5\,\text{mm}$ across diagonals.
+  </p>
+</div>
+
+<div class="sop-step-card">
+  <div class="step-header">
+    <span class="step-title">Phase 2: Torso Extrusion Mast &amp; Gusset Mounting</span>
+    <span class="step-tools">Tools: 6mm Allen Hex, Torque Wrench, 8x M8x35mm Class 10.9</span>
+  </div>
+  <p>
+    Erect the $160\times160\times900\text{ mm}$ aluminum profile mast vertically on center. Position eight triangular gusset plates ($150\times150\times12\text{ mm}$) around all four faces. Apply medium-strength Loctite 243 to all M8 bolts and tighten evenly in a star pattern to $24.5\,\text{N}\cdot\text{m}$.
+  </p>
+</div>
+
+<div class="sop-step-card">
+  <div class="step-header">
+    <span class="step-title">Phase 3: Upper Torso Chest Box &amp; Shoulder Gantry</span>
+    <span class="step-tools">Tools: 8mm Hex, 4x M10 Class 10.9 Bolts</span>
+  </div>
+  <p>
+    Lower the $240\times240\times280\text{ mm}$ welded chest box onto the mast top plate. Secure with four M10 cap screws ($48\,\text{N}\cdot\text{m}$). Verify that the two lateral $\varnothing 120\text{ mm}$ shoulder tubes angle forward at precisely $15.0^\circ \pm 0.2^\circ$, establishing the $600\text{ mm}$ shoulder centerline span.
+  </p>
+</div>
+
+<div class="sop-step-card">
+  <div class="step-header">
+    <span class="step-title">Phase 4: Active Head Unit &amp; RealSense D415</span>
+    <span class="step-tools">Tools: 2.5mm Hex, Servo Calibration Jig</span>
+  </div>
+  <p>
+    Install the 2-DoF smart servo neck bracket atop the chest box. Connect the Intel RealSense D415 camera with its USB-C locking screw. Slip the 3D-printed aerodynamic `Head Cover` cowl over the optics and secure with two M3 screws. Zero the pan and tilt servos using the hardware test script.
+  </p>
+</div>
+
+<div class="sop-step-card">
+  <div class="step-header">
+    <span class="step-title">Phase 5: UR5e Arm Mounting &amp; Mechanical Pinning</span>
+    <span class="step-tools">Tools: 6mm Hex, Hoist/Two Technicians, 8x M8x25mm Class 12.9</span>
+  </div>
+  <p>
+    <strong>Two-person lift required:</strong> Hoist the Left UR5e arm. Seat its base onto the left shoulder flange, aligning with the $\varnothing 8\text{ mm}$ dowel pin. Thread four M8 Class 12.9 low-head bolts and torque to $30.0\,\text{N}\cdot\text{m}$. Repeat procedure for Right UR5e arm.
+  </p>
+</div>
+
+<div class="sop-step-card">
+  <div class="step-header">
+    <span class="step-title">Phase 6: Wrist Adapter &amp; $15^\circ$ D405 Cradle Assembly</span>
+    <span class="step-tools">Tools: Soldering Iron @ 280°C, 2.5mm &amp; 5mm Hex Keys</span>
+  </div>
+  <p>
+    Heat-set six M3 brass knurled inserts into the PA12-CF printed $15^\circ$ cradle (`Part 5`) using a soldering iron set to $280^\circ\text{C}$. Press the $\varnothing 6\text{ mm m6}$ hardened dowel pin into the UR5e flange adapter plate. Bolt the adapter to the UR5e tool flange using four M6x12mm bolts torqued to $8.0\,\text{N}\cdot\text{m}$. Mount the RealSense D405 camera with its clamp bracket.
+  </p>
+</div>
+
+<div class="sop-step-card">
+  <div class="step-header">
+    <span class="step-title">Phase 7: DG-5F-S Hand Mating &amp; Alignment</span>
+    <span class="step-tools">Tools: 2.5mm Hex Key, 4x M3x10mm Socket Screws</span>
+  </div>
+  <p>
+    Align the Tesollo DG-5F-S base circular boss into the wrist adapter recess. Route the hand's proprietary USB-C and XT30 cables through the internal wiring conduit. Fasten with four M3 screws torqued to $1.2\,\text{N}\cdot\text{m}$. Verify hand axial runout with a dial indicator ($\le 0.03\,\text{mm}$).
+  </p>
+</div>
+
+<div class="sop-step-card">
+  <div class="step-header">
+    <span class="step-title">Phase 8: Isolated Electrical Wiring &amp; Harness Routing</span>
+    <span class="step-tools">Tools: Digital Multimeter, Wire Strippers, Spiral Cable Wrap</span>
+  </div>
+  <p>
+    Mount the two Mean Well LRS-400-24 power supplies in the base chassis. Connect AC mains through the emergency stop contactor. Route isolated $2.5\,\text{mm}^2$ silicone wire to the XT30 connectors. <strong>Perform continuity and polarity check with DMM before connecting to hands: White = +24V, Black = GND.</strong> Route the proprietary USB-C Ethernet cables through spiral wrap to the workstation PCIe NIC.
+  </p>
+</div>
+
+<div class="sop-step-card">
+  <div class="step-header">
+    <span class="step-title">Phase 9: DIP Switch &amp; Network Configuration</span>
+    <span class="step-tools">Tools: Plastic Tweezers, Host Terminal</span>
+  </div>
+  <p>
+    Using plastic tweezers, toggle <strong>DIP Switch 2 to ON</strong> on both DG-5F-S hands (enabling Developer Mode at $500\,\text{Hz}$). On the workstation, assign static IPs `192.168.1.100/24` with `MTU=9000`. Power up the system: confirm two white LED flashes on each hand, followed by steady green status LEDs.
+  </p>
+</div>
+
+<div class="sop-step-card">
+  <div class="step-header">
+    <span class="step-title">Phase 10: First Motion Checkout &amp; Safety Verification</span>
+    <span class="step-tools">Tools: UR5e Teach Pendant, Python CLI</span>
+  </div>
+  <p>
+    Set UR5e safety limits to "Restricted Mode" ($250\,\text{mm/s}$ maximum TCP speed). Execute the open-palm nominal joint checkout script. Verify individual finger flexion from thumb to pinky. Test emergency stop depression; verify immediate motor dynamic braking across arms and hands within $<50\,\text{ms}$.
+  </p>
+</div>
+
+<!-- Footer Signature Block -->
+<div class="footer-sig">
+  <div>
+    <strong>APPROVED BY:</strong> Multi-Agent Robotic Systems (MARS) Laboratory<br>
+    Purdue University School of Mechanical Engineering
+  </div>
+  <div style="text-align: right;">
+    <strong>CHIEF HARDWARE ENGINEER:</strong> Vishva Shah<br>
+    <strong>DATE OF ISSUE:</strong> Fall Semester 2026
+  </div>
+</div>
+
+</body>
+</html>
