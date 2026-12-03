@@ -3,155 +3,301 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DexBimanual: Full Project Outline | MARS Lab Purdue</title>
+  <title>DexBimanual — Full Research Project | MARS Lab Purdue</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          colors: { purdue: { gold: '#CFB991', rush: '#DAAA00' } },
-          fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'], mono: ['"JetBrains Mono"', 'monospace'] }
+          colors: { purdue: { gold: '#CFB991', rush: '#EAB308' } },
+          fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['"JetBrains Mono"', 'monospace'] }
         }
       }
     }
   </script>
   <style>
-    body { background: #06080D; color: #E2E8F0; font-family: 'Plus Jakarta Sans', sans-serif; }
-    .glass { background: rgba(13, 18, 31, 0.85); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.08); }
-    .gold-gradient { background: linear-gradient(135deg, #CFB991 0%, #FFF3D6 50%, #B39255 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    body { background: #05070B; color: #E2E8F0; font-family: 'Inter', sans-serif; }
+    .glass { background: rgba(12, 16, 26, 0.78); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.08); }
+    .gold-text { background: linear-gradient(120deg, #F5E6C8 0%, #CFB991 55%, #A38246 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
   </style>
 </head>
-<body class="bg-[#06080D] min-h-screen">
+<body class="min-h-screen antialiased selection:bg-purdue-gold selection:text-black">
 
+  <!-- Nav -->
   <header class="sticky top-0 z-50 glass border-b border-white/10">
-    <div class="max-w-6xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <a href="index.html" class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/15 font-mono text-xs text-gray-300 hover:border-purdue-gold/50 transition">← Web Hub</a>
-        <span class="font-bold text-white">Site 01: <span class="text-sky-300">Full Research Project</span></span>
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3 text-sm">
+        <a href="index.html" class="px-3 py-1 rounded-full bg-white/5 hover:bg-white/10 text-gray-300 text-xs transition">← Hub</a>
+        <span class="font-semibold text-white">DexBimanual <span class="text-sky-400 font-mono text-xs ml-1.5">SITE 01 • PROJECT</span></span>
       </div>
-      <nav class="flex items-center gap-4 font-mono text-xs text-gray-300">
-        <a href="#pipeline" class="hover:text-sky-300">Pipeline</a>
-        <a href="#simulation" class="hover:text-sky-300">Digital Twin</a>
-        <a href="#benchmarks" class="hover:text-sky-300">Benchmarks</a>
-        <a href="#paper" class="hover:text-sky-300">Paper</a>
-        <a href="website/index.html" class="px-3.5 py-2 rounded-xl bg-purdue-gold text-black font-extrabold">Hardware Platform Site ↗</a>
+      <nav class="hidden md:flex items-center gap-6 text-xs text-gray-400">
+        <a href="#pipeline" class="hover:text-white transition">Interactive Pipeline</a>
+        <a href="#sim-real" class="hover:text-white transition">Sim &amp; Real</a>
+        <a href="#tasks" class="hover:text-white transition">Benchmarks</a>
+        <a href="#cite" class="hover:text-white transition">Citation</a>
       </nav>
+      <a href="website/index.html" class="px-4 py-1.5 rounded-full bg-purdue-gold text-black text-xs font-semibold hover:opacity-90 transition">
+        Hardware Platform ↗
+      </a>
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-6 py-14 space-y-16">
+  <main class="max-w-6xl mx-auto px-6 py-14 space-y-24">
 
-    <!-- Hero -->
-    <section class="text-center max-w-4xl mx-auto space-y-5">
-      <span class="inline-block px-3 py-1 rounded-full bg-sky-500/10 border border-sky-400/30 font-mono text-xs text-sky-300">
-        WEBSITE OUTLINE • TRACK 1 (RESEARCH &amp; LEARNING)
-      </span>
-      <h1 class="text-3xl sm:text-5xl font-extrabold text-white leading-tight">
-        DexBimanual: A Teleoperated Anthropomorphic Dual-Arm Platform for <span class="gold-gradient">Contact-Rich Manipulation</span>
-      </h1>
-      <p class="text-sm font-mono text-gray-400">
-        Vishva Shah, Chanyoung Ahn, Mahmoud, Pengyuan &amp; MARS Lab Team • Purdue University
-      </p>
-      <div class="flex flex-wrap justify-center gap-3 pt-2 font-mono text-xs">
-        <a href="paper/main.tex" class="px-4 py-2.5 rounded-xl bg-sky-400 text-black font-bold">IEEE LaTeX (main.tex)</a>
-        <a href="paper/paper_structure_and_outline.md" class="px-4 py-2.5 rounded-xl glass text-white hover:border-sky-400/50">Paper Outline</a>
-        <a href="website/index.html" class="px-4 py-2.5 rounded-xl glass text-purdue-gold border-purdue-gold/30 hover:bg-purdue-gold/10">Hardware Platform Site</a>
-      </div>
-    </section>
+    <!-- Cinematic Video Hero -->
+    <section class="relative rounded-3xl overflow-hidden border border-white/10 min-h-[440px] flex items-end p-8 sm:p-12">
+      <video autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover opacity-45">
+        <source src="website/assets/videos/teleop_session_ep0.mp4" type="video/mp4" />
+      </video>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#05070B] via-[#05070B]/70 to-transparent"></div>
 
-    <!-- Abstract & System Pipeline -->
-    <section id="pipeline" class="glass rounded-3xl p-8 space-y-6">
-      <div class="flex items-center justify-between border-b border-white/10 pb-3">
-        <h2 class="text-xl font-bold text-white">Section 1: Abstract &amp; End-to-End Teleop-to-Policy Pipeline</h2>
-        <span class="font-mono text-xs text-emerald-400">OUTLINE READY</span>
-      </div>
-      <p class="text-sm text-gray-300 leading-relaxed">
-        We present an integrated 52-DoF anthropomorphic dual-arm manipulation system combining dual 6-DoF UR5e manipulators, dual 20-DoF Tesollo DG-5F-S hands, an active pan/tilt RealSense D415 head, and $15^\circ$ wrist-mounted D405 macro cameras. Human demonstrations captured via Apple Vision Pro ($90\text{ Hz}$) are mapped through real-time Pinocchio + NLopt SLSQP kinematic retargeting with EMA temporal smoothing ($\alpha = 0.82$) and a hands-free 3-pedal foot switch FSM into synchronized Zarr datasets for Diffusion Policy and ACT training.
-      </p>
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 font-mono text-xs">
-        <div class="p-4 rounded-xl bg-black/50 border border-white/10">
-          <span class="text-sky-300 font-bold block mb-1">1. CAPTURE (90 Hz)</span>
-          <span class="text-gray-300 font-sans">Apple Vision Pro 25-keypoint hand tracking + 3-Pedal Foot Switch</span>
-        </div>
-        <div class="p-4 rounded-xl bg-black/50 border border-white/10">
-          <span class="text-sky-300 font-bold block mb-1">2. RETARGET (&lt;22 ms)</span>
-          <span class="text-gray-300 font-sans">Pinocchio FK + NLopt SLSQP + EMA ($\alpha = 0.82$)</span>
-        </div>
-        <div class="p-4 rounded-xl bg-black/50 border border-white/10">
-          <span class="text-sky-300 font-bold block mb-1">3. EXECUTE (500 Hz)</span>
-          <span class="text-gray-300 font-sans">UR5e RTDE + DG-5F-S Ethernet + Isaac Sim 200 Hz Digital Twin</span>
-        </div>
-        <div class="p-4 rounded-xl bg-black/50 border border-white/10">
-          <span class="text-sky-300 font-bold block mb-1">4. LEARN (Zarr)</span>
-          <span class="text-gray-300 font-sans">Diffusion Policy (CNN DDPM) &amp; ACT Transformer Training</span>
+      <div class="relative z-10 max-w-3xl space-y-5">
+        <span class="inline-block px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 font-mono text-[11px] text-sky-300">
+          MARS LABORATORY • PURDUE UNIVERSITY
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-extrabold text-white leading-[1.08] tracking-tight">
+          Anthropomorphic Bimanual Manipulation via <span class="gold-text">Imitation Learning</span>
+        </h1>
+        <p class="text-sm sm:text-base text-gray-300 leading-relaxed">
+          Combining 52-DoF dual-arm teleoperation (dual UR5e + 20-DoF Tesollo DG-5F-S hands), 15° wrist-camera co-design, and GPU-accelerated NVIDIA Isaac Sim digital twins for Diffusion Policy and ACT learning.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-1 text-xs font-medium">
+          <a href="#pipeline" class="px-5 py-2.5 rounded-full bg-white text-black font-semibold hover:bg-gray-200 transition">Explore System Pipeline</a>
+          <a href="paper/paper_structure_and_outline.md" class="px-5 py-2.5 rounded-full glass text-gray-200 hover:border-purdue-gold/50 transition">Conference Paper Outline</a>
         </div>
       </div>
     </section>
 
-    <!-- Simulation & Teleop Media -->
-    <section id="simulation" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <div class="glass rounded-3xl p-6 space-y-3">
-        <div class="flex items-center justify-between">
-          <h3 class="font-bold text-white">Section 2: Isaac Sim Digital Twin</h3>
-          <span class="font-mono text-[11px] text-emerald-400">MEDIA STAGED</span>
-        </div>
-        <p class="text-xs text-gray-400">PhysX 5 TGS @ 200 Hz, V-HACD convex decomposition, and implicit joint PD gains.</p>
-        <img src="website/assets/images/isaacsim_articulation.png" alt="Isaac Sim Articulation" class="w-full h-64 object-contain rounded-xl bg-black/60 border border-white/10 p-2" />
+    <!-- Interactive 4-Stage Pipeline Explorer (No Static Box Flowchart) -->
+    <section id="pipeline" class="space-y-8">
+      <div class="space-y-2">
+        <span class="font-mono text-xs text-sky-400 uppercase tracking-widest">System Architecture</span>
+        <h2 class="text-3xl font-bold text-white">Interactive Teleoperation-to-Policy Pipeline</h2>
+        <p class="text-sm text-gray-400">Select any stage below to inspect live data rates, coordinate transformations, and hardware bindings.</p>
       </div>
-      <div class="glass rounded-3xl p-6 space-y-3">
-        <div class="flex items-center justify-between">
-          <h3 class="font-bold text-white">Section 3: Teleoperation Rollout</h3>
-          <span class="font-mono text-[11px] text-emerald-400">DEMO STAGED</span>
+
+      <!-- Clickable Stage Pills -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <button onclick="selectStage(0)" id="stage-btn-0" class="text-left p-4 rounded-2xl glass border-purdue-gold/60 bg-purdue-gold/10 transition">
+          <span class="font-mono text-[11px] text-purdue-gold block">STAGE 01 • 90 Hz</span>
+          <span class="font-semibold text-white text-sm">Spatial Capture</span>
+        </button>
+        <button onclick="selectStage(1)" id="stage-btn-1" class="text-left p-4 rounded-2xl glass hover:border-white/25 transition">
+          <span class="font-mono text-[11px] text-gray-400 block">STAGE 02 • &lt;22 ms</span>
+          <span class="font-semibold text-white text-sm">SLSQP Retargeting</span>
+        </button>
+        <button onclick="selectStage(2)" id="stage-btn-2" class="text-left p-4 rounded-2xl glass hover:border-white/25 transition">
+          <span class="font-mono text-[11px] text-gray-400 block">STAGE 03 • 200–500 Hz</span>
+          <span class="font-semibold text-white text-sm">Twin &amp; Testbed</span>
+        </button>
+        <button onclick="selectStage(3)" id="stage-btn-3" class="text-left p-4 rounded-2xl glass hover:border-white/25 transition">
+          <span class="font-mono text-[11px] text-gray-400 block">STAGE 04 • ZARR</span>
+          <span class="font-semibold text-white text-sm">Policy Learning</span>
+        </button>
+      </div>
+
+      <!-- Dynamic Stage Inspector Panel -->
+      <div class="glass rounded-3xl p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="flex items-center gap-3">
+            <span id="stage-tag" class="px-2.5 py-1 rounded-md bg-purdue-gold/20 text-purdue-gold font-mono text-xs font-semibold">90 Hz Streaming</span>
+            <span id="stage-sub" class="font-mono text-xs text-gray-400">VisionOS → Workstation</span>
+          </div>
+          <h3 id="stage-title" class="text-2xl font-bold text-white">Apple Vision Pro + 3-Pedal Hands-Free Gate</h3>
+          <p id="stage-desc" class="text-sm text-gray-300 leading-relaxed">
+            Streams 25 skeletal hand transforms and head pose at 90 Hz over low-latency UDP/WebRTC. An industrial 3-pedal USB foot switch lets a single operator clutch motion (Center), discard failed attempts (Left), or commit synchronized Zarr episodes (Right).
+          </p>
+          <div id="stage-specs" class="grid grid-cols-3 gap-3 pt-2 font-mono text-xs">
+            <div class="p-3 rounded-xl bg-black/50 border border-white/10"><span class="text-gray-400 block text-[10px]">LANDMARKS</span>25 Joints / Hand</div>
+            <div class="p-3 rounded-xl bg-black/50 border border-white/10"><span class="text-gray-400 block text-[10px]">DEBOUNCE</span>30 ms Hardware</div>
+            <div class="p-3 rounded-xl bg-black/50 border border-white/10"><span class="text-gray-400 block text-[10px]">AUDIO CUE</span>880 Hz Confirm</div>
+          </div>
         </div>
-        <p class="text-xs text-gray-400">Real-time teleoperated bimanual shape insertion recorded directly at 50 Hz.</p>
-        <video class="w-full h-64 rounded-xl bg-black/60 border border-white/10 object-contain" controls muted loop playsinline poster="website/assets/images/teleop_demo.gif">
-          <source src="website/assets/videos/teleop_session_ep0.mp4" type="video/mp4" />
-        </video>
+        <div class="lg:col-span-5 rounded-2xl overflow-hidden bg-black/60 border border-white/10 h-60 flex items-center justify-center">
+          <img id="stage-img" src="website/assets/images/teleop_demo.gif" alt="Stage Visual" class="w-full h-full object-contain p-2" />
+        </div>
       </div>
     </section>
 
-    <!-- Benchmark Outline -->
-    <section id="benchmarks" class="glass rounded-3xl p-8 space-y-5">
-      <div class="flex items-center justify-between border-b border-white/10 pb-3">
-        <h2 class="text-xl font-bold text-white">Section 4: Experimental Benchmarks (Post-Finals Physical Rollouts Slot)</h2>
-        <span class="font-mono text-xs text-amber-300">LAYOUT READY • FINAL DATA POST-FINALS</span>
+    <!-- Interactive Sim vs Real Viewer -->
+    <section id="sim-real" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="font-mono text-xs text-sky-400 uppercase tracking-widest">Digital Twin &amp; Validation</span>
+          <h2 class="text-3xl font-bold text-white mt-1">Simulation &amp; Physical Rollouts</h2>
+        </div>
+        <div class="inline-flex p-1 rounded-xl bg-white/5 border border-white/10 font-mono text-xs">
+          <button onclick="setMediaMode('real')" id="media-btn-real" class="px-4 py-1.5 rounded-lg bg-white text-black font-semibold transition">Physical Teleop</button>
+          <button onclick="setMediaMode('sim')" id="media-btn-sim" class="px-4 py-1.5 rounded-lg text-gray-300 hover:text-white transition">Isaac Sim Twin</button>
+          <button onclick="setMediaMode('mesh')" id="media-btn-mesh" class="px-4 py-1.5 rounded-lg text-gray-300 hover:text-white transition">V-HACD Collision</button>
+        </div>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-        <div class="p-5 rounded-2xl bg-black/50 border border-white/10 space-y-2">
-          <span class="font-mono text-xs text-purdue-gold font-bold">TASK 01</span>
-          <h4 class="font-bold text-white">Bimanual Box Packaging</h4>
-          <p class="text-xs text-gray-400">Left hand opens &amp; stabilizes compliant flaps; right hand inserts cylindrical payload.</p>
+
+      <div class="glass rounded-3xl p-4 sm:p-6">
+        <div id="media-real" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-8">
+            <video controls muted loop playsinline class="w-full h-[380px] rounded-2xl bg-black object-contain">
+              <source src="website/assets/videos/teleop_session_ep0.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="lg:col-span-4 space-y-3 text-sm">
+            <span class="font-mono text-xs text-emerald-400">PHYSICAL RECORDING • 50 Hz</span>
+            <h3 class="text-xl font-bold text-white">Synchronized Multi-View Capture</h3>
+            <p class="text-gray-400 leading-relaxed">Records head RealSense D415 (640×480), dual 15° wrist D405 cameras (320×240), and full 52-DoF joint telemetry simultaneously.</p>
+          </div>
         </div>
-        <div class="p-5 rounded-2xl bg-black/50 border border-white/10 space-y-2">
-          <span class="font-mono text-xs text-purdue-gold font-bold">TASK 02</span>
-          <h4 class="font-bold text-white">Precision Peg-in-Hole</h4>
-          <p class="text-xs text-gray-400">Dual-hand fixture stabilization with in-hand finger pivoting (0.5 mm clearance).</p>
+
+        <div id="media-sim" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-8">
+            <img src="website/assets/images/isaacsim_articulation.png" alt="Isaac Sim" class="w-full h-[380px] rounded-2xl bg-black object-contain p-4" />
+          </div>
+          <div class="lg:col-span-4 space-y-3 text-sm">
+            <span class="font-mono text-xs text-sky-400">NVIDIA ISAAC LAB • 200 Hz</span>
+            <h3 class="text-xl font-bold text-white">PhysX 5 Digital Twin</h3>
+            <p class="text-gray-400 leading-relaxed">Matched URDF/USD kinematics with implicit joint-space PD gains (Kp = 14.5 N·m/rad, Kd = 0.42 N·m·s/rad) and synthetic wrist camera optics.</p>
+          </div>
         </div>
-        <div class="p-5 rounded-2xl bg-black/50 border border-white/10 space-y-2">
-          <span class="font-mono text-xs text-purdue-gold font-bold">TASK 03</span>
-          <h4 class="font-bold text-white">Bottle Cap Unscrewing</h4>
-          <p class="text-xs text-gray-400">Firm bimanual torque clamping paired with cyclic multi-finger re-grasping.</p>
+
+        <div id="media-mesh" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-8">
+            <img src="website/assets/images/cad_collision_mesh.png" alt="V-HACD Mesh" class="w-full h-[380px] rounded-2xl bg-black object-contain p-4" />
+          </div>
+          <div class="lg:col-span-4 space-y-3 text-sm">
+            <span class="font-mono text-xs text-purdue-gold">CONTACT GEOMETRY</span>
+            <h3 class="text-xl font-bold text-white">V-HACD Convex Decomposition</h3>
+            <p class="text-gray-400 leading-relaxed">Decomposes all 40 hand phalanges and wrist adapters into bounded convex hulls for stable multi-finger contact physics.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Paper & BibTeX -->
-    <section id="paper" class="glass rounded-3xl p-8 space-y-4">
-      <div class="flex items-center justify-between border-b border-white/10 pb-3">
-        <h2 class="text-xl font-bold text-white">Section 5: Publication Blueprint &amp; Citation</h2>
-        <a href="paper/references.bib" class="font-mono text-xs text-sky-300 hover:underline">references.bib →</a>
+    <!-- Benchmark Tasks (Post-Finals Results Slot) -->
+    <section id="tasks" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="font-mono text-xs text-sky-400 uppercase tracking-widest">Evaluation Suite</span>
+          <h2 class="text-3xl font-bold text-white mt-1">Bimanual Benchmark Tasks</h2>
+        </div>
+        <span class="font-mono text-xs text-amber-300">Physical rollout metrics scheduled post-finals</span>
       </div>
-      <pre class="p-4 rounded-xl bg-black/80 border border-white/10 font-mono text-xs text-gray-300 overflow-x-auto">@article{shah2026dexbimanual,
-  title={DexBimanual: A High-Dexterity Anthropomorphic Dual-Arm Robotic Platform for Complex Bimanual Manipulation via Imitation Learning},
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="glass rounded-3xl p-6 space-y-3">
+          <span class="font-mono text-xs text-purdue-gold">TASK 01</span>
+          <h3 class="text-lg font-bold text-white">Bimanual Box Packaging</h3>
+          <p class="text-xs text-gray-400 leading-relaxed">Coordinated compliant flap opening with the left hand paired with cylindrical object grasping and insertion by the right hand.</p>
+        </div>
+        <div class="glass rounded-3xl p-6 space-y-3">
+          <span class="font-mono text-xs text-purdue-gold">TASK 02</span>
+          <h3 class="text-lg font-bold text-white">Precision Peg-in-Hole</h3>
+          <p class="text-xs text-gray-400 leading-relaxed">Dual-hand socket stabilization with tight-tolerance (0.5 mm clearance) in-hand finger pivoting and visual servoing.</p>
+        </div>
+        <div class="glass rounded-3xl p-6 space-y-3">
+          <span class="font-mono text-xs text-purdue-gold">TASK 03</span>
+          <h3 class="text-lg font-bold text-white">Bottle Cap Unscrewing</h3>
+          <p class="text-xs text-gray-400 leading-relaxed">High-torque left-hand bottle clamping coordinated with multi-finger cyclic gait re-grasping of the threaded cap.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Citation -->
+    <section id="cite" class="glass rounded-3xl p-8 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-bold text-white">BibTeX Citation</h2>
+        <button onclick="navigator.clipboard.writeText(document.getElementById('bib').innerText)" class="px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-purdue-gold hover:text-black text-xs font-mono transition">Copy</button>
+      </div>
+      <pre id="bib" class="p-4 rounded-2xl bg-black/70 border border-white/10 font-mono text-xs text-gray-300 overflow-x-auto">@article{shah2026dexbimanual,
+  title={DexBimanual: A Teleoperated Anthropomorphic Dual-Arm Robotic Platform for Complex Contact-Rich Manipulation via Imitation Learning},
   author={Shah, Vishva and Ahn, Chanyoung and Mahmoud and Pengyuan and MARS Lab Team},
-  journal={MARS Laboratory, Purdue University (Target: IEEE ICRA / IROS / CoRL)},
+  journal={MARS Laboratory, Purdue University},
   year={2026}
 }</pre>
     </section>
 
   </main>
+
+  <script>
+    const stages = [
+      {
+        tag: '90 Hz Streaming',
+        sub: 'VisionOS → Workstation',
+        title: 'Apple Vision Pro + 3-Pedal Hands-Free Gate',
+        desc: 'Streams 25 skeletal hand transforms and head pose at 90 Hz over low-latency UDP/WebRTC. An industrial 3-pedal USB foot switch lets a single operator clutch motion (Center), discard failed attempts (Left), or commit synchronized Zarr episodes (Right).',
+        specs: [
+          ['LANDMARKS', '25 Joints / Hand'],
+          ['DEBOUNCE', '30 ms Hardware'],
+          ['AUDIO CUE', '880 Hz Confirm']
+        ],
+        img: 'website/assets/images/teleop_demo.gif'
+      },
+      {
+        tag: '< 22 ms Loop',
+        sub: 'Pinocchio + NLopt SLSQP',
+        title: 'Constrained Optimization & Temporal Smoothing',
+        desc: 'Solves nonlinear kinematic retargeting across 20 hand DoFs in real time with joint-velocity limits and null-space regularization, followed by first-order exponential moving average filtering (α = 0.82) to remove keypoint jitter below 0.4 mm.',
+        specs: [
+          ['SOLVER', 'NLopt SLSQP'],
+          ['EMA FILTER', 'α = 0.82'],
+          ['RESIDUAL JITTER', '< 0.4 mm']
+        ],
+        img: 'website/assets/images/wrist_adapter_assembly.png'
+      },
+      {
+        tag: '200–500 Hz Control',
+        sub: 'Isaac Sim + Dual UR5e / DG-5F-S',
+        title: 'Synchronized Sim Twin & Physical Execution',
+        desc: 'Executes commands identically on the 200 Hz PhysX 5 digital twin and the physical testbed over isolated 500 Hz UR5e RTDE and 100BASE-TX Fast Ethernet hand sockets.',
+        specs: [
+          ['PHYSX SOLVER', '200 Hz TGS'],
+          ['HAND SOCKET', '500 Hz TCP/IP'],
+          ['WRIST OPTICS', '15° D405 Tilt']
+        ],
+        img: 'website/assets/images/isaacsim_articulation.png'
+      },
+      {
+        tag: '50 Hz Recording',
+        sub: 'Zarr Schema → DDPM / ACT',
+        title: 'Diffusion Policy & Action Chunking',
+        desc: 'Compiles multi-view RGB-D streams (Head D415 + Dual Wrist D405) paired with 52-DoF robot proprioception into chunked Zarr datasets for Diffusion Policy and ACT transformer training.',
+        specs: [
+          ['STATE / ACTION', '52-DoF (Arm+Hand)'],
+          ['DIFFUSION HORIZON', 'T_obs=2, T_act=16'],
+          ['ACT CHUNK', 'k = 32 Steps']
+        ],
+        img: 'website/assets/images/cad_collision_mesh.png'
+      }
+    ];
+
+    function selectStage(idx) {
+      const s = stages[idx];
+      for (let i = 0; i < 4; i++) {
+        const b = document.getElementById(`stage-btn-${i}`);
+        b.className = i === idx
+          ? 'text-left p-4 rounded-2xl glass border-purdue-gold/60 bg-purdue-gold/10 transition'
+          : 'text-left p-4 rounded-2xl glass hover:border-white/25 transition';
+      }
+      document.getElementById('stage-tag').innerText = s.tag;
+      document.getElementById('stage-sub').innerText = s.sub;
+      document.getElementById('stage-title').innerText = s.title;
+      document.getElementById('stage-desc').innerText = s.desc;
+      document.getElementById('stage-img').src = s.img;
+      document.getElementById('stage-specs').innerHTML = s.specs
+        .map(([k, v]) => `<div class="p-3 rounded-xl bg-black/50 border border-white/10"><span class="text-gray-400 block text-[10px]">${k}</span>${v}</div>`)
+        .join('');
+    }
+
+    function setMediaMode(mode) {
+      ['real', 'sim', 'mesh'].forEach(m => {
+        document.getElementById(`media-${m}`).classList.toggle('hidden', m !== mode);
+        const btn = document.getElementById(`media-btn-${m}`);
+        btn.className = m === mode
+          ? 'px-4 py-1.5 rounded-lg bg-white text-black font-semibold transition'
+          : 'px-4 py-1.5 rounded-lg text-gray-300 hover:text-white transition';
+      });
+    }
+  </script>
 </body>
 </html>

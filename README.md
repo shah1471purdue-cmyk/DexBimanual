@@ -16,50 +16,24 @@
 
 > **See [`WEBSITE_OUTLINE.md`](WEBSITE_OUTLINE.md) for the complete presentation outline.**
 
-The project web portal uses a **Dual-Site Architecture** deployable directly via GitHub Pages from `main` (`/ root`):
-1. **Landing Hub (`index.html`)** — Unified direction overview linking both tracks + ready vs. post-finals checklists.
-2. **Site 1: Full Research Project (`project.html`)** — Teleoperation pipeline, Pinocchio retargeting, Isaac Sim digital twin, Diffusion Policy / ACT benchmarks, and IEEE paper blueprint.
-3. **Site 2: Hardware Platform (`website/index.html`)** — Full robot hardware (Base, Torso Column, Shoulders, Active D415 Head, Dual UR5e + 15° D405 Cradles + DG-5F-S Hands), interactive 3D simulator, wiring pinouts, and [Illustrated Print Manual](docs/manual_print.html).
+The project web portal uses a **Dual-Site Architecture** deployed via GitHub Pages (`https://shah1471purdue-cmyk.github.io/DexBimanual/`):
+1. **Landing Hub (`index.html`)** — Unified direction overview linking both tracks with an interactive mode switcher & post-finals roadmap.
+2. **Site 1: Full Research Project (`project.html`)** — Interactive 4-stage pipeline explorer, Sim-vs-Real viewer, benchmark tasks, and BibTeX.
+3. **Site 2: Hardware Platform (`website/index.html`)** — Interactive Three.js 3D robot workstation, all 8 mechanical subsystems, 15° wrist camera study, and hardware diagnostics.
 
 ---
 
 ## 📖 Overview
 
-The **DexBimanual Platform** is an open-architecture research testbed developed at the **MARS Lab at Purdue University** for contact-rich dual-arm dexterous manipulation. 
+The **DexBimanual Platform** is an open-architecture research testbed developed at the **MARS Lab at Purdue University** for contact-rich dual-arm dexterous manipulation, integrating dual **Universal Robots UR5e 6-DoF manipulators**, dual **Tesollo DG-5F-S 20-DoF hands**, **Apple Vision Pro spatial teleoperation**, and an **NVIDIA Isaac Sim digital twin**.
 
-By integrating **dual Universal Robots UR5e 6-DoF manipulators** with **Tesollo Delto Gripper DG-5F-S 20-DoF anthropomorphic hands**, **Apple Vision Pro spatial teleoperation**, and an **NVIDIA Isaac Sim digital twin**, the platform enables sub-millimeter demonstration capture, real-time imitation learning (Diffusion Policy, ACT, OpenPI), and zero-shot sim-to-real policy transfer.
-
-```
-                           +-------------------------------+
-                           |       Apple Vision Pro        |
-                           |   (60-90 Hz Hand Tracking)    |
-                           +---------------+---------------+
-                                           |
-                                           v
-                           +---------------+---------------+
-                           |        RetargetCore           |
-                           | (Pinocchio + NLopt SLSQP)     |
-                           +---------------+---------------+
-                                           |
-                    +----------------------+----------------------+
-                    |                                             |
-                    v                                             v
-    +---------------+---------------+             +---------------+---------------+
-    |    Isaac Sim Digital Twin     |             |    Physical MARS Lab Testbed  |
-    |  • PhysX 5 Dynamics @ 200 Hz  |             |  • Dual UR5e Manipulators     |
-    |  • Synthetic D405 Wrist RGB-D |             |  • Dual Tesollo DG-5F-S Hands |
-    |  • Gym API Simulation Rollout |             |  • RealSense D405 & D415 Cams |
-    +---------------+---------------+             +---------------+---------------+
-                    |                                             |
-                    +----------------------+----------------------+
-                                           |
-                                           v
-                           +---------------+---------------+
-                           |      Dataset & Learning       |
-                           |  • Zarr Demonstration Logger  |
-                           |  • Diffusion Policy / ACT     |
-                           |  • WandB Performance Tracking |
-                           +-------------------------------+
+```mermaid
+flowchart LR
+    AVP["Apple Vision Pro<br/>90 Hz Hand Tracking"] --> RC["RetargetCore<br/>Pinocchio + SLSQP"]
+    RC --> SIM["Isaac Sim Digital Twin<br/>PhysX 200 Hz"]
+    RC --> REAL["Physical Testbed<br/>Dual UR5e + DG-5F-S"]
+    SIM --> DATA["Zarr Dataset<br/>Diffusion Policy & ACT"]
+    REAL --> DATA
 ```
 
 ---
