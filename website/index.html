@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DexBimanual Platform | MARS Lab — Purdue University</title>
+  <title>DexBimanual Robot Platform | MARS Lab — Purdue University</title>
 
   <!-- Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -65,40 +65,12 @@
       overflow-x: hidden;
     }
 
-    .container-main {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    .section-band {
-      padding: 72px 0;
-      background: var(--bg);
-    }
-    .section-band.alt {
-      background: var(--bg-alt);
-    }
-
-    .spectrum-strip {
-      height: 3px;
-      width: 100%;
-      background: var(--spectrum);
-      opacity: 0.9;
-    }
-
-    .spectrum-bar {
-      height: 4px;
-      width: 120px;
-      margin: 14px auto 0;
-      border-radius: 99px;
-      background: var(--spectrum);
-    }
-
-    .spectrum-text {
-      background: var(--spectrum);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
+    .container-main { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+    .section-band { padding: 72px 0; background: var(--bg); }
+    .section-band.alt { background: var(--bg-alt); }
+    .spectrum-strip { height: 3px; width: 100%; background: var(--spectrum); opacity: 0.9; }
+    .spectrum-bar { height: 4px; width: 120px; margin: 14px auto 0; border-radius: 99px; background: var(--spectrum); }
+    .spectrum-text { background: var(--spectrum); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 
     .eyebrow {
       font-family: 'JetBrains Mono', monospace;
@@ -110,14 +82,14 @@
     }
 
     .display-h1 {
-      font-size: clamp(44px, 6.2vw, 72px);
+      font-size: clamp(42px, 6vw, 70px);
       font-weight: 900;
       letter-spacing: -2px;
       line-height: 1.03;
     }
 
     .section-h2 {
-      font-size: clamp(28px, 3.6vw, 36px);
+      font-size: clamp(26px, 3.5vw, 36px);
       font-weight: 900;
       letter-spacing: -0.6px;
       line-height: 1.15;
@@ -134,11 +106,7 @@
       border-radius: 18px;
       padding: 1.5px;
       background: linear-gradient(135deg, rgba(207,185,145,0.65), rgba(56,189,248,0.45), rgba(48,209,88,0.4));
-      box-shadow: 0 18px 50px -18px rgba(207,185,145,0.22);
-      transition: transform 0.35s cubic-bezier(.22,1,.36,1), box-shadow 0.35s ease;
-    }
-    .corona-frame:hover {
-      box-shadow: 0 24px 65px -16px rgba(56,189,248,0.28);
+      box-shadow: 0 18px 50px -18px rgba(207,185,145,0.2);
     }
     .corona-inner {
       background: #101013;
@@ -154,10 +122,7 @@
       border-radius: 14px;
       transition: transform 0.25s ease, background 0.25s ease;
     }
-    .highlight-card:hover {
-      transform: translateY(-3px);
-      background: #202024;
-    }
+    .highlight-card:hover { transform: translateY(-3px); background: #202024; }
 
     .pill-btn {
       display: inline-flex;
@@ -170,48 +135,21 @@
       transition: all 0.2s ease;
       cursor: pointer;
     }
-    .pill-primary {
-      background: #f2f2f2;
-      color: #0b0b0c;
-    }
-    .pill-primary:hover {
-      background: #ffffff;
-      transform: translateY(-1px);
-    }
+    .pill-primary { background: #f2f2f2; color: #0b0b0c; }
+    .pill-primary:hover { background: #ffffff; transform: translateY(-1px); }
     .pill-accent {
       background: linear-gradient(90deg, #F5E6C8, #CFB991, #38BDF8);
       color: #0b0b0c;
-      box-shadow: 0 6px 24px -6px rgba(207, 185, 145, 0.5);
+      box-shadow: 0 6px 24px -6px rgba(207, 185, 145, 0.45);
     }
-    .pill-accent:hover {
-      filter: brightness(1.06);
-      transform: translateY(-1px);
-    }
-    .pill-outline {
-      background: rgba(255,255,255,0.04);
-      border: 1px solid #35353b;
-      color: #f2f2f2;
-    }
-    .pill-outline:hover {
-      border-color: #CFB991;
-      color: #CFB991;
-    }
+    .pill-accent:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .pill-outline { background: rgba(255,255,255,0.04); border: 1px solid #35353b; color: #f2f2f2; }
+    .pill-outline:hover { border-color: #CFB991; color: #CFB991; }
 
-    .reveal {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(.22,1,.36,1);
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.55s ease, transform 0.55s cubic-bezier(.22,1,.36,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    input[type="range"] {
-      accent-color: #CFB991;
-      cursor: pointer;
-    }
-
+    input[type="range"] { accent-color: #CFB991; cursor: pointer; }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #0b0b0c; }
     ::-webkit-scrollbar-thumb { background: #2a2a2e; border-radius: 3px; }
@@ -220,7 +158,7 @@
 </head>
 <body class="antialiased selection:bg-[#CFB991] selection:text-black">
 
-  <!-- Sticky Navigation (LuxTac Frosted Bar) -->
+  <!-- Sticky Navigation -->
   <nav class="sticky top-0 z-50 h-14 bg-[#0b0b0c]/92 backdrop-blur-md border-b border-[#222226]">
     <div class="container-main h-full flex items-center justify-between gap-4">
       <div class="flex items-center gap-3">
@@ -231,14 +169,14 @@
         </a>
       </div>
 
-      <div class="hidden md:flex items-center gap-6 text-[13px] font-semibold text-[#a8a8ad]">
-        <a href="#highlights" class="hover:text-white transition">Overview</a>
-        <a href="#principles" class="hover:text-white transition">Co-Design</a>
-        <a href="#cad-explorer" class="hover:text-white transition">3D CAD</a>
-        <a href="#workstation" class="hover:text-white transition">Full Workstation</a>
+      <div class="hidden md:flex items-center gap-5 text-[13px] font-semibold text-[#a8a8ad]">
+        <a href="#workstation" class="hover:text-white transition">3D Robot</a>
+        <a href="#head-design" class="hover:text-white transition">Head &amp; DoF</a>
+        <a href="#vision-pro" class="hover:text-white transition">Vision Pro</a>
+        <a href="#sim2real" class="hover:text-white transition">Sim-to-Real</a>
+        <a href="#cad-explorer" class="hover:text-white transition">1:1 CAD</a>
         <a href="#subsystems" class="hover:text-white transition">Specs</a>
         <a href="#electrical" class="hover:text-white transition">Electrical</a>
-        <a href="#media" class="hover:text-white transition">Gallery</a>
         <a href="../project.html" class="text-[#38BDF8] hover:text-white transition">Full Project ↗</a>
       </div>
     </div>
@@ -246,77 +184,68 @@
   <div class="spectrum-strip"></div>
 
   <!-- ========================================================= -->
-  <!-- HERO WITH INTERACTIVE KINEMATIC CANVAS                    -->
+  <!-- HERO: FULL BIMANUAL HUMANOID SYSTEM                       -->
   <!-- ========================================================= -->
-  <header class="relative overflow-hidden py-16 sm:py-20 bg-[#0b0b0c]">
+  <header class="relative overflow-hidden py-14 sm:py-18 bg-[#0b0b0c]">
     <canvas id="hero-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-65"></canvas>
     <div class="container-main relative z-10 text-center space-y-6">
 
-      <div class="eyebrow">Anthropomorphic Dual-Arm Hardware Platform • Purdue MARS Lab</div>
+      <div class="eyebrow">52-DoF Bimanual Humanoid Robot Platform • Purdue MARS Lab</div>
 
       <h1 class="display-h1 text-white">
-        <span class="spectrum-text">Dex</span>Bimanual Platform
+        <span class="spectrum-text">Dex</span>Bimanual Robot
       </h1>
 
       <p class="max-w-3xl mx-auto text-base sm:text-lg text-[#a8a8ad] leading-relaxed">
-        An open, reproducible <strong>52-DoF bimanual humanoid workstation</strong> uniting an 800×800 mm Mic-6 optical ground plate, 900 mm structural torso mast, 600 mm anthropomorphic shoulder gantry, active RealSense D415 vision head, dual UR5e manipulators, 15° D405 wrist cradles, and dual 20-DoF Tesollo DG-5F-S hands.
+        A complete anthropomorphic manipulation system integrating a <strong>mobile optical ground chassis</strong>, <strong>900 mm structural torso mast</strong>, <strong>600 mm shoulder gantry</strong>, <strong>active 2-DoF pan/tilt RealSense D415 head</strong>, <strong>dual UR5e arms</strong>, <strong>dual 20-DoF Tesollo DG-5F-S hands</strong>, <strong>Apple Vision Pro spatial teleoperation</strong>, and an <strong>Isaac Sim digital twin</strong>.
       </p>
 
-      <!-- Action Pills -->
       <div class="flex flex-wrap justify-center gap-3 pt-1">
-        <a href="#workstation" class="pill-btn pill-accent">Interactive 3D Robot (Click Parts)</a>
-        <a href="#cad-explorer" class="pill-btn pill-primary">5-Step SolidWorks STL Stack</a>
-        <a href="#principles" class="pill-btn pill-outline">Interactive 15° Optics</a>
-        <a href="#electrical" class="pill-btn pill-outline">Power &amp; USB-C Pinout</a>
+        <a href="#workstation" class="pill-btn pill-accent">Interactive 3D Full Robot</a>
+        <a href="#head-design" class="pill-btn pill-primary">Active Head &amp; DoF Design</a>
+        <a href="#vision-pro" class="pill-btn pill-outline">Apple Vision Pro Teleop</a>
+        <a href="#sim2real" class="pill-btn pill-outline">Isaac Sim Sim-to-Real</a>
         <a href="../project.html" class="pill-btn pill-outline">Site 01: Full Project ↗</a>
       </div>
 
-      <!-- Lab Identity Strip -->
-      <div class="pt-3 flex flex-wrap justify-center items-center gap-4 text-xs font-mono text-[#6e6e73]">
-        <span>Multi-Agent Robotic Systems (MARS) Laboratory</span>
-        <span>•</span>
-        <span>Purdue University — School of Mechanical Engineering</span>
-        <span>•</span>
-        <span>Platform Hardware Track</span>
-      </div>
-
-      <!-- Hero Grid (LuxTac Visual + 2x2 Key Metrics) -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-8 items-stretch text-left">
+      <!-- Hero Visual Switcher + 2x2 Full-System Metrics -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-6 items-stretch text-left">
         <div class="lg:col-span-6 corona-frame">
           <div class="corona-inner h-full flex flex-col justify-between p-4">
             <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-mono text-[#CFB991] font-semibold">DIGITAL TWIN &amp; WRIST CO-DESIGN</span>
+              <span class="text-xs font-mono text-[#CFB991] font-semibold">SYSTEM OVERVIEW • SIM TO REAL</span>
               <div class="flex gap-1.5 font-mono text-[11px]">
-                <button onclick="switchHeroPreview('twin')" id="hero-btn-twin" class="px-2.5 py-1 rounded bg-white text-black font-bold">Full Robot</button>
-                <button onclick="switchHeroPreview('wrist')" id="hero-btn-wrist" class="px-2.5 py-1 rounded bg-[#1a1a1d] text-[#a8a8ad] hover:text-white">Wrist CAD</button>
+                <button onclick="switchHeroPreview('twin')" id="hero-btn-twin" class="px-2.5 py-1 rounded bg-white text-black font-bold">Isaac Sim</button>
+                <button onclick="switchHeroPreview('teleop')" id="hero-btn-teleop" class="px-2.5 py-1 rounded bg-[#1a1a1d] text-[#a8a8ad] hover:text-white">Vision Pro Teleop</button>
+                <button onclick="switchHeroPreview('vhacd')" id="hero-btn-vhacd" class="px-2.5 py-1 rounded bg-[#1a1a1d] text-[#a8a8ad] hover:text-white">Collision</button>
               </div>
             </div>
             <div class="h-64 sm:h-72 flex items-center justify-center bg-[#09090b] rounded-xl overflow-hidden">
-              <img id="hero-preview-img" src="assets/images/isaacsim_articulation.png" alt="DexBimanual Platform View" class="w-full h-full object-contain p-2 transition duration-300" />
+              <img id="hero-preview-img" src="assets/images/isaacsim_articulation.png" alt="DexBimanual Robot Digital Twin" class="w-full h-full object-contain p-2 transition duration-300" />
             </div>
           </div>
         </div>
 
         <div class="lg:col-span-6 grid grid-cols-2 gap-4">
-          <div class="card-surface p-6 flex flex-col justify-center">
-            <span class="font-mono text-3xl sm:text-4xl font-black text-white">52-DoF</span>
-            <span class="text-xs font-mono text-[#CFB991] mt-1 uppercase tracking-wider">Dual Arms + Hands</span>
-            <p class="text-xs text-[#a8a8ad] mt-2">Two 6-DoF UR5e manipulators paired with dual 20-DoF DG-5F-S hands.</p>
+          <div class="card-surface p-5 flex flex-col justify-center">
+            <span class="font-mono text-3xl sm:text-4xl font-black text-white">54-DoF</span>
+            <span class="text-xs font-mono text-[#CFB991] mt-1 uppercase tracking-wider">Full Humanoid Body</span>
+            <p class="text-xs text-[#a8a8ad] mt-2">2-DoF active neck/head + dual 6-DoF UR5e arms + dual 20-DoF DG-5F-S hands.</p>
           </div>
-          <div class="card-surface p-6 flex flex-col justify-center">
-            <span class="font-mono text-3xl sm:text-4xl font-black text-[#38BDF8]">600 mm</span>
-            <span class="text-xs font-mono text-[#38BDF8] mt-1 uppercase tracking-wider">Shoulder Span</span>
-            <p class="text-xs text-[#a8a8ad] mt-2">Cantilevered 15° yaw tubes sized for natural bimanual workspace overlap.</p>
+          <div class="card-surface p-5 flex flex-col justify-center">
+            <span class="font-mono text-3xl sm:text-4xl font-black text-[#38BDF8]">90 → 500 Hz</span>
+            <span class="text-xs font-mono text-[#38BDF8] mt-1 uppercase tracking-wider">Vision Pro Retargeting</span>
+            <p class="text-xs text-[#a8a8ad] mt-2">Apple Vision Pro landmarks solved via Pinocchio + NLopt SLSQP with EMA smoothing.</p>
           </div>
-          <div class="card-surface p-6 flex flex-col justify-center">
-            <span class="font-mono text-3xl sm:text-4xl font-black text-[#30D158]">98.2%</span>
-            <span class="text-xs font-mono text-[#30D158] mt-1 uppercase tracking-wider">Contact Visibility</span>
-            <p class="text-xs text-[#a8a8ad] mt-2">15° wrist D405 cradle eliminates palm occlusion with 28 mm table clearance.</p>
+          <div class="card-surface p-5 flex flex-col justify-center">
+            <span class="font-mono text-3xl sm:text-4xl font-black text-[#30D158]">200 Hz</span>
+            <span class="text-xs font-mono text-[#30D158] mt-1 uppercase tracking-wider">Isaac Sim Digital Twin</span>
+            <p class="text-xs text-[#a8a8ad] mt-2">PhysX 5 implicit PD joint control + V-HACD hulls + optical D415/D405 camera parity.</p>
           </div>
-          <div class="card-surface p-6 flex flex-col justify-center">
-            <span class="font-mono text-3xl sm:text-4xl font-black text-[#F59E0B]">500 Hz</span>
-            <span class="text-xs font-mono text-[#F59E0B] mt-1 uppercase tracking-wider">Control Bandwidth</span>
-            <p class="text-xs text-[#a8a8ad] mt-2">Isolated 100BASE-TX Fast Ethernet hands + UR5e RTDE real-time bus.</p>
+          <div class="card-surface p-5 flex flex-col justify-center">
+            <span class="font-mono text-3xl sm:text-4xl font-black text-[#F59E0B]">600 mm</span>
+            <span class="text-xs font-mono text-[#F59E0B] mt-1 uppercase tracking-wider">Anthropomorphic Torso</span>
+            <p class="text-xs text-[#a8a8ad] mt-2">800×800 Mic-6 base, 900 mm column mast, 15° yaw shoulder tubes &amp; active head.</p>
           </div>
         </div>
       </div>
@@ -326,237 +255,402 @@
   <div class="spectrum-strip"></div>
 
   <!-- ========================================================= -->
-  <!-- SECTION 1: KEY HIGHLIGHTS (3x2 BENTO GRID)               -->
+  <!-- SECTION 1: CLICKABLE FULL-BODY 3D ROBOT WORKSTATION       -->
   <!-- ========================================================= -->
-  <section id="highlights" class="section-band alt">
+  <section id="workstation" class="section-band alt">
     <div class="container-main">
-      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
-        <div class="eyebrow mb-2">Platform Engineering</div>
-        <h2 class="section-h2 text-white">Hardware Architecture Highlights</h2>
-        <div class="spectrum-bar"></div>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 reveal">
+        <div>
+          <div class="eyebrow mb-2">Interactive Full-Robot Explorer</div>
+          <h2 class="section-h2 text-white">Click Any Robot Part to Inspect</h2>
+          <p class="text-sm text-[#a8a8ad] mt-1">Proportionally scaled full humanoid assembly — click directly on the Base, Column, Shoulders, Head Unit, UR5e Arms, Wrists, Hands, or Power Bay.</p>
+        </div>
+        <div class="flex flex-wrap gap-2 font-mono text-xs">
+          <button onclick="setRobotPreset('ready')" class="px-3.5 py-2 rounded-lg card-surface hover:border-[#CFB991] text-white">Bimanual Ready</button>
+          <button onclick="setRobotPreset('packaging')" class="px-3.5 py-2 rounded-lg card-surface hover:border-[#CFB991] text-white">Table Work</button>
+          <button onclick="setRobotPreset('wave')" class="px-3.5 py-2 rounded-lg card-surface hover:border-[#CFB991] text-white">Wide Reach</button>
+          <button onclick="setRobotPreset('zero')" class="px-3.5 py-2 rounded-lg card-surface hover:border-[#CFB991] text-white">Stow</button>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 reveal">
-        <div class="highlight-card p-6">
-          <span class="font-mono text-xs text-[#CFB991] font-bold">01 • GROUND CHASSIS</span>
-          <h3 class="text-lg font-bold text-white mt-1 mb-2">Mic-6 Optical Ground Base</h3>
-          <p class="text-sm text-[#a8a8ad]">800 × 800 × 25.4 mm precision cast aluminum plate with M6 optical grid (25 mm pitch) and 4× Footmaster GD-80F casters (2,000 kg static load).</p>
+      <!-- 8-Part Selector Chips -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 mb-5 font-mono text-[11px] reveal">
+        <button onclick="selectRobotPart('base')" id="part-chip-base" class="py-2 px-2.5 rounded-xl card-surface hover:border-[#CFB991] text-[#a8a8ad] hover:text-white transition truncate">01 Baseplate</button>
+        <button onclick="selectRobotPart('column')" id="part-chip-column" class="py-2 px-2.5 rounded-xl card-surface hover:border-[#CFB991] text-[#a8a8ad] hover:text-white transition truncate">02 Column</button>
+        <button onclick="selectRobotPart('torso')" id="part-chip-torso" class="py-2 px-2.5 rounded-xl card-surface hover:border-[#CFB991] text-[#a8a8ad] hover:text-white transition truncate">03 Shoulders</button>
+        <button onclick="selectRobotPart('head')" id="part-chip-head" class="py-2 px-2.5 rounded-xl border border-[#CFB991] bg-[#CFB991]/15 text-[#CFB991] font-bold transition truncate">04 Head DoF</button>
+        <button onclick="selectRobotPart('arms')" id="part-chip-arms" class="py-2 px-2.5 rounded-xl card-surface hover:border-[#CFB991] text-[#a8a8ad] hover:text-white transition truncate">05 UR5e Arms</button>
+        <button onclick="selectRobotPart('wrist')" id="part-chip-wrist" class="py-2 px-2.5 rounded-xl card-surface hover:border-[#CFB991] text-[#a8a8ad] hover:text-white transition truncate">06 Wrist Cam</button>
+        <button onclick="selectRobotPart('hands')" id="part-chip-hands" class="py-2 px-2.5 rounded-xl card-surface hover:border-[#CFB991] text-[#a8a8ad] hover:text-white transition truncate">07 DG-5F-S</button>
+        <button onclick="selectRobotPart('power')" id="part-chip-power" class="py-2 px-2.5 rounded-xl card-surface hover:border-[#CFB991] text-[#a8a8ad] hover:text-white transition truncate">08 Power Bay</button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start reveal">
+        <div class="lg:col-span-8 corona-frame">
+          <div class="corona-inner relative">
+            <div id="full-robot-canvas" class="w-full h-[540px] cursor-grab active:cursor-grabbing bg-[#08080a]"></div>
+
+            <div id="hover-tooltip" class="hidden pointer-events-none absolute px-3 py-1.5 rounded-lg bg-black/90 border border-[#CFB991]/60 font-mono text-[11px] text-white shadow-xl z-20">
+              Click to inspect
+            </div>
+
+            <div class="absolute top-4 left-4 flex flex-wrap gap-1.5 font-mono text-[11px]">
+              <button onclick="selectRobotPart('full')" class="px-2.5 py-1 rounded bg-black/80 border border-white/15 text-[#CFB991] hover:border-[#CFB991]">Full Robot</button>
+              <button onclick="toggleRobotExplode()" id="btn-robot-explode" class="px-2.5 py-1 rounded bg-black/80 border border-white/15 text-white hover:border-[#38BDF8]">Explode View</button>
+            </div>
+
+            <div class="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+              <span class="px-3 py-1 rounded-lg bg-black/75 border border-white/10 font-mono text-[10px] text-[#a8a8ad]">
+                Click Part: Zoom &amp; Specs • Drag: Orbit • Right-Drag: Pan • Scroll: Zoom
+              </span>
+              <div class="flex gap-2 font-mono text-[11px] pointer-events-auto">
+                <button onclick="toggleRobotWireframe()" id="btn-wire" class="px-3 py-1.5 rounded-lg bg-black/80 border border-white/15 text-[#a8a8ad] hover:text-white">Wireframe</button>
+                <button onclick="selectRobotPart('full')" class="px-3 py-1.5 rounded-lg bg-black/80 border border-white/15 text-[#a8a8ad] hover:text-white">Reset Camera</button>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="highlight-card p-6">
-          <span class="font-mono text-xs text-[#CFB991] font-bold">02 • TORSO &amp; SHOULDERS</span>
-          <h3 class="text-lg font-bold text-white mt-1 mb-2">160 mm Mast &amp; 600 mm Gantry</h3>
-          <p class="text-sm text-[#a8a8ad]">900 mm heavy-wall aluminum mast reinforced with 8× triangular gussets and a 240 × 240 × 280 mm chest box angled at 15° forward shoulder yaw.</p>
-        </div>
-        <div class="highlight-card p-6">
-          <span class="font-mono text-xs text-[#38BDF8] font-bold">03 • ACTIVE VISION HEAD</span>
-          <h3 class="text-lg font-bold text-white mt-1 mb-2">2-DoF Pan/Tilt RealSense D415</h3>
-          <p class="text-sm text-[#a8a8ad]">Smart servo neck assembly (±60° pan, −45° tilt) housed in an aerodynamic PA12-CF protective cowl for unobstructed workspace RGB-D capture.</p>
-        </div>
-        <div class="highlight-card p-6">
-          <span class="font-mono text-xs text-[#30D158] font-bold">04 • WRIST CO-DESIGN</span>
-          <h3 class="text-lg font-bold text-white mt-1 mb-2">15° D405 Macro Camera Cradle</h3>
-          <p class="text-sm text-[#a8a8ad]">PA12-CF annealed bracket (Part 5) with M3 brass heat-set inserts, ISO 9409-1-50-4-M6 alignment dowel, and recessed 2 mm lens shroud.</p>
-        </div>
-        <div class="highlight-card p-6">
-          <span class="font-mono text-xs text-[#F59E0B] font-bold">05 • DEXTEROUS HANDS</span>
-          <h3 class="text-lg font-bold text-white mt-1 mb-2">Dual Tesollo DG-5F-S (20-DoF)</h3>
-          <p class="text-sm text-[#a8a8ad]">19.4 N peak fingertip force, 14-bit magnetic absolute encoders (0.1° repeatability), 880 g envelope, and 500 Hz raw socket Developer Mode.</p>
-        </div>
-        <div class="highlight-card p-6">
-          <span class="font-mono text-xs text-rose-400 font-bold">06 • ISOLATED POWER BUS</span>
-          <h3 class="text-lg font-bold text-white mt-1 mb-2">Dual 400 W SMPS &amp; E-Stop</h3>
-          <p class="text-sm text-[#a8a8ad]">Dedicated Mean Well LRS-400-24 supply per hand via XT30U-F, keeping 10 A stall transients isolated from UR5e controllers and PC hosts.</p>
+
+        <!-- Inspector + Joint Sliders -->
+        <div class="lg:col-span-4 space-y-4">
+          <div id="part-inspector-card" class="card-surface p-6 space-y-4 border-t-4 border-[#CFB991]">
+            <div class="flex items-center justify-between">
+              <span id="insp-badge" class="px-2.5 py-1 rounded-md bg-[#CFB991]/15 text-[#CFB991] font-mono text-[11px] font-bold">SUBSYSTEM 04 • HEAD UNIT</span>
+              <span id="insp-cad-tag" class="font-mono text-[10px] text-[#30D158]">2-DoF ACTIVE NECK</span>
+            </div>
+            <div>
+              <h3 id="insp-title" class="text-xl font-bold text-white leading-snug">Active 2-DoF Head &amp; RealSense D415</h3>
+              <p id="insp-desc" class="text-xs sm:text-sm text-[#a8a8ad] mt-1.5 leading-relaxed">
+                Pan/tilt smart-servo neck unit (±60° pan, −45°/+10° tilt) holding an Intel RealSense D415 stereo camera inside an aerodynamic protective cowl for global workspace tracking.
+              </p>
+            </div>
+            <div id="insp-specs" class="grid grid-cols-2 gap-2 font-mono text-[11px]"></div>
+            <div id="insp-actions" class="flex flex-wrap gap-2 pt-1 font-mono text-xs"></div>
+          </div>
+
+          <!-- Joint Sliders -->
+          <div class="card-surface p-5 space-y-3 font-mono text-xs">
+            <div class="flex justify-between items-center pb-1.5 border-b border-[#2a2a2e]">
+              <span class="text-white font-bold text-sm font-sans">Whole-Body Kinematics</span>
+              <span class="text-[#38BDF8]">54-DoF</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <div class="flex justify-between mb-1 text-[11px]"><span class="text-[#a8a8ad]">Head Tilt</span><span id="val-ht">-35°</span></div>
+                <input type="range" id="sl-ht" min="-60" max="20" value="-35" oninput="updateFullRobot()" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between mb-1 text-[11px]"><span class="text-[#a8a8ad]">Head Pan</span><span id="val-hp">0°</span></div>
+                <input type="range" id="sl-hp" min="-60" max="60" value="0" oninput="updateFullRobot()" class="w-full" />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3 pt-1 border-t border-[#2a2a2e]">
+              <div>
+                <div class="flex justify-between mb-1 text-[11px]"><span class="text-[#38BDF8]">L Shoulder</span><span id="val-ls">-25°</span></div>
+                <input type="range" id="sl-ls" min="-90" max="45" value="-25" oninput="updateFullRobot()" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between mb-1 text-[11px]"><span class="text-[#38BDF8]">L Elbow</span><span id="val-le">70°</span></div>
+                <input type="range" id="sl-le" min="0" max="140" value="70" oninput="updateFullRobot()" class="w-full" />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3 pt-1 border-t border-[#2a2a2e]">
+              <div>
+                <div class="flex justify-between mb-1 text-[11px]"><span class="text-[#CFB991]">R Shoulder</span><span id="val-rs">-25°</span></div>
+                <input type="range" id="sl-rs" min="-90" max="45" value="-25" oninput="updateFullRobot()" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between mb-1 text-[11px]"><span class="text-[#CFB991]">R Elbow</span><span id="val-re">70°</span></div>
+                <input type="range" id="sl-re" min="0" max="140" value="70" oninput="updateFullRobot()" class="w-full" />
+              </div>
+            </div>
+            <div class="pt-1 border-t border-[#2a2a2e]">
+              <div class="flex justify-between mb-1 text-[11px]"><span class="text-[#30D158]">Dual 20-DoF Hand Grip</span><span id="val-hg">20%</span></div>
+              <input type="range" id="sl-hg" min="0" max="100" value="20" oninput="updateFullRobot()" class="w-full" />
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ========================================================= -->
-  <!-- SECTION 2: INTERACTIVE CO-DESIGN PRINCIPLES (LUXTAC STYLE)-->
+  <!-- SECTION 2: ACTIVE HEAD DESIGN, DOF & WORKSPACE GAZE       -->
   <!-- ========================================================= -->
-  <section id="principles" class="section-band">
+  <section id="head-design" class="section-band">
     <div class="container-main">
       <div class="text-center max-w-3xl mx-auto mb-12 reveal">
-        <div class="eyebrow mb-2">Interactive Mechanical Trade-Offs</div>
-        <h2 class="section-h2 text-white">Why 15° Wrist Tilt &amp; 600 mm Shoulder Span?</h2>
-        <p class="text-sm text-[#a8a8ad] mt-3">
-          Drag the sliders below to inspect the geometric trade-offs solved before machining and 3D printing the physical hardware.
+        <div class="eyebrow mb-2">Subsystem Deep Dive • Active Head &amp; Neck</div>
+        <h2 class="section-h2 text-white">Active Head Unit, Neck DoF &amp; Workspace Gaze</h2>
+        <p class="text-sm text-[#a8a8ad] mt-2">
+          Unlike static overhead mounts, our 2-DoF pan/tilt neck dynamically centers the RealSense D415 global stereo camera across wide bimanual reach zones while protecting optics inside an aerodynamic cowl.
         </p>
         <div class="spectrum-bar"></div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 reveal">
-
-        <!-- Widget A: Wrist Camera Tilt Co-Design SVG -->
-        <div class="card-surface p-6 space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch reveal">
+        <!-- Interactive Head Pan/Tilt Workspace Gaze Simulator -->
+        <div class="lg:col-span-7 card-surface p-6 space-y-4">
           <div class="flex items-center justify-between">
             <div>
-              <span class="font-mono text-xs text-[#30D158] font-bold">(A) WRIST CAMERA CO-DESIGN</span>
-              <h3 class="text-lg font-bold text-white">D405 Depression Angle vs. Occlusion</h3>
+              <span class="font-mono text-xs text-[#38BDF8] font-bold">INTERACTIVE HEAD GAZE &amp; FOV COVERAGE</span>
+              <h3 class="text-lg font-bold text-white">2-DoF Pan/Tilt RealSense D415 Projection</h3>
             </div>
-            <span id="tilt-badge" class="px-3 py-1 rounded-full bg-[#30D158]/15 text-[#30D158] font-mono text-xs font-bold">15° Optimal</span>
+            <span id="head-cov-badge" class="px-3 py-1 rounded-full bg-[#30D158]/15 text-[#30D158] font-mono text-xs font-bold">96% Workspace Lock</span>
           </div>
 
-          <!-- Interactive Side-View SVG -->
           <div class="bg-[#0e0e11] border border-[#2a2a2e] rounded-xl p-3">
-            <svg viewBox="0 0 460 220" class="w-full h-52">
-              <!-- Tabletop line -->
-              <line x1="20" y1="195" x2="440" y2="195" stroke="#3a3a42" stroke-width="2" stroke-dasharray="5,5" />
-              <text x="28" y="212" fill="#6e6e73" font-size="10" font-family="monospace">WORKBENCH SURFACE (Z = 0 mm)</text>
+            <svg viewBox="0 0 520 240" class="w-full h-56">
+              <!-- Table Zone -->
+              <rect x="110" y="135" width="300" height="82" rx="10" fill="#18181c" stroke="#2f2f37" stroke-width="1.5" />
+              <text x="260" y="206" fill="#6e6e73" font-size="10" font-family="monospace" text-anchor="middle">BIMANUAL MANIPULATION TABLETOP (800 × 600 mm)</text>
 
-              <!-- Target Grasp Object & Fingertip Contact Zone -->
-              <circle cx="330" cy="175" r="16" fill="#25252b" stroke="#CFB991" stroke-width="2" />
-              <circle id="svg-contact-dot" cx="322" cy="166" r="5" fill="#30D158" />
-              <text x="354" y="179" fill="#CFB991" font-size="10" font-family="monospace">Contact Patch</text>
+              <!-- Target Objects -->
+              <circle cx="195" cy="170" r="10" fill="#26262e" stroke="#CFB991" stroke-width="1.5" />
+              <rect x="252" y="160" width="18" height="18" rx="3" fill="#26262e" stroke="#38BDF8" stroke-width="1.5" />
+              <circle cx="325" cy="172" r="9" fill="#26262e" stroke="#30D158" stroke-width="1.5" />
 
-              <!-- Wrist Adapter + DG-5F-S Palm Silhouette -->
-              <rect x="65" y="102" width="46" height="44" rx="4" fill="#2a2a2e" stroke="#6e6e73" stroke-width="1.5" />
-              <text x="88" y="128" fill="#a8a8ad" font-size="9" font-family="monospace" text-anchor="middle">UR5e</text>
-              <rect x="115" y="96" width="95" height="56" rx="8" fill="#1e293b" stroke="#38BDF8" stroke-width="1.5" />
-              <text x="162" y="128" fill="#e2e8f0" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">DG-5F-S Palm</text>
+              <!-- Dual Shoulders behind table -->
+              <circle cx="155" cy="60" r="16" fill="#26262e" stroke="#6e6e73" />
+              <text x="155" y="64" fill="#a8a8ad" font-size="9" font-family="monospace" text-anchor="middle">L-UR5</text>
+              <circle cx="365" cy="60" r="16" fill="#26262e" stroke="#6e6e73" />
+              <text x="365" y="64" fill="#a8a8ad" font-size="9" font-family="monospace" text-anchor="middle">R-UR5</text>
 
-              <!-- Curved Finger Silhouette -->
-              <path d="M 210 112 Q 275 108 320 158" fill="none" stroke="#94a3b8" stroke-width="9" stroke-linecap="round" />
-              <path d="M 210 132 Q 258 148 310 174" fill="none" stroke="#64748b" stroke-width="8" stroke-linecap="round" />
+              <!-- Dynamic D415 Depth Cone Projected onto Table -->
+              <ellipse id="head-fov-ellipse" cx="260" cy="172" rx="115" ry="34" fill="rgba(56, 189, 248, 0.14)" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="5,3" />
+              <line id="head-ray-left" x1="260" y1="54" x2="145" y2="172" stroke="rgba(56,189,248,0.45)" stroke-width="1.2" />
+              <line id="head-ray-right" x1="260" y1="54" x2="375" y2="172" stroke="rgba(56,189,248,0.45)" stroke-width="1.2" />
 
-              <!-- Rotating Camera Group around mount pivot (135, 78) -->
-              <g id="svg-cam-group" transform="translate(135, 76) rotate(15)">
-                <!-- Shroud & RealSense D405 -->
-                <rect x="-18" y="-12" width="42" height="24" rx="4" fill="#CFB991" stroke="#000" stroke-width="1.5" />
-                <circle cx="20" cy="0" r="4" fill="#38BDF8" />
-                <!-- Camera FOV Frustum Rays -->
-                <polygon id="svg-fov-cone" points="24,-4 250,-55 250,65 24,4" fill="rgba(56, 189, 248, 0.14)" stroke="rgba(56, 189, 248, 0.45)" stroke-width="1" />
-                <line x1="24" y1="0" x2="255" y2="0" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="4,3" />
+              <!-- Head Servo Group -->
+              <g id="svg-head-unit" transform="translate(260, 48) rotate(0)">
+                <rect x="-24" y="-12" width="48" height="20" rx="5" fill="#CFB991" stroke="#000" stroke-width="1.5" />
+                <rect x="-16" y="4" width="32" height="5" rx="2" fill="#38BDF8" />
+                <text x="0" y="-18" fill="#CFB991" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">D415 HEAD</text>
               </g>
             </svg>
           </div>
 
-          <!-- Slider + Presets -->
-          <div class="space-y-3">
-            <div class="flex items-center justify-between text-xs font-mono">
-              <span class="text-[#a8a8ad]">Camera Tilt Angle: <strong id="tilt-val" class="text-white">15°</strong></span>
-              <div class="flex gap-1.5">
-                <button onclick="setTiltAngle(0)" class="px-2 py-0.5 rounded bg-[#25252a] hover:text-white text-[#a8a8ad]">0° (c0)</button>
-                <button onclick="setTiltAngle(10)" class="px-2 py-0.5 rounded bg-[#25252a] hover:text-white text-[#a8a8ad]">10° (c10)</button>
-                <button onclick="setTiltAngle(15)" class="px-2 py-0.5 rounded bg-[#CFB991] text-black font-bold">15° (Part 5)</button>
-                <button onclick="setTiltAngle(20)" class="px-2 py-0.5 rounded bg-[#25252a] hover:text-white text-[#a8a8ad]">20° (c20)</button>
-              </div>
-            </div>
-            <input id="tilt-slider" type="range" min="0" max="22" step="1" value="15" oninput="updateTiltWidget(this.value)" class="w-full" />
-
-            <!-- Live Percentage Readout Bars -->
-            <div class="grid grid-cols-2 gap-4 pt-1 text-xs font-mono">
-              <div>
-                <div class="flex justify-between mb-1">
-                  <span class="text-[#a8a8ad]">Contact Visibility</span>
-                  <span id="vis-pct" class="text-[#30D158] font-bold">98.2%</span>
-                </div>
-                <div class="h-2 rounded-full bg-[#26262c] overflow-hidden">
-                  <div id="vis-bar" class="h-full bg-[#30D158] transition-all duration-150" style="width: 98.2%"></div>
-                </div>
-              </div>
-              <div>
-                <div class="flex justify-between mb-1">
-                  <span class="text-[#a8a8ad]">Table Clearance</span>
-                  <span id="clr-mm" class="text-[#38BDF8] font-bold">28 mm</span>
-                </div>
-                <div class="h-2 rounded-full bg-[#26262c] overflow-hidden">
-                  <div id="clr-bar" class="h-full bg-[#38BDF8] transition-all duration-150" style="width: 64%"></div>
-                </div>
-              </div>
-            </div>
-            <p id="tilt-verdict" class="text-xs text-[#a8a8ad] pt-1">
-              Recommended baseline (Part 5): 98.2% fingertip contact patch coverage while preserving 28 mm clearance over flat worktables.
-            </p>
-          </div>
-        </div>
-
-        <!-- Widget B: Bimanual Shoulder Span & Workspace Overlap SVG -->
-        <div class="card-surface p-6 space-y-4">
-          <div class="flex items-center justify-between">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono text-xs">
             <div>
-              <span class="font-mono text-xs text-[#38BDF8] font-bold">(B) UPPER TORSO KINEMATICS</span>
-              <h3 class="text-lg font-bold text-white">Shoulder Span vs. Bimanual Workspace</h3>
+              <div class="flex justify-between mb-1"><span class="text-[#a8a8ad]">Neck Pan (Yaw ±60°)</span><span id="hd-pan-val" class="text-white font-bold">0°</span></div>
+              <input id="hd-pan-sl" type="range" min="-60" max="60" value="0" oninput="updateHeadGaze()" class="w-full" />
             </div>
-            <span id="span-badge" class="px-3 py-1 rounded-full bg-[#CFB991]/15 text-[#CFB991] font-mono text-xs font-bold">600 mm Design</span>
+            <div>
+              <div class="flex justify-between mb-1"><span class="text-[#a8a8ad]">Neck Tilt (Pitch −55°..−10°)</span><span id="hd-tilt-val" class="text-white font-bold">-35°</span></div>
+              <input id="hd-tilt-sl" type="range" min="-55" max="-10" value="-35" oninput="updateHeadGaze()" class="w-full" />
+            </div>
           </div>
 
-          <div class="bg-[#0e0e11] border border-[#2a2a2e] rounded-xl p-3">
-            <svg viewBox="0 0 460 220" class="w-full h-52">
-              <!-- Torso Center Box -->
-              <rect x="200" y="155" width="60" height="44" rx="6" fill="#242429" stroke="#CFB991" stroke-width="1.5" />
-              <text x="230" y="181" fill="#CFB991" font-size="9" font-family="monospace" text-anchor="middle">CHEST</text>
-
-              <!-- Dynamic Reach Circles & Shoulder Flanges -->
-              <g id="svg-left-arm">
-                <line id="svg-l-tube" x1="200" y1="175" x2="145" y2="165" stroke="#94a3b8" stroke-width="7" stroke-linecap="round" />
-                <circle id="svg-l-flange" cx="145" cy="165" r="9" fill="#CFB991" />
-                <circle id="svg-l-reach" cx="145" cy="165" r="128" fill="rgba(56,189,248,0.08)" stroke="rgba(56,189,248,0.45)" stroke-width="1.5" stroke-dasharray="4,4" />
-              </g>
-
-              <g id="svg-right-arm">
-                <line id="svg-r-tube" x1="260" y1="175" x2="315" y2="165" stroke="#94a3b8" stroke-width="7" stroke-linecap="round" />
-                <circle id="svg-r-flange" cx="315" cy="165" r="9" fill="#CFB991" />
-                <circle id="svg-r-reach" cx="315" cy="165" r="128" fill="rgba(207,185,145,0.08)" stroke="rgba(207,185,145,0.5)" stroke-width="1.5" stroke-dasharray="4,4" />
-              </g>
-
-              <!-- Target Bimanual Table Envelope -->
-              <rect x="175" y="55" width="110" height="62" rx="8" fill="rgba(48,209,88,0.12)" stroke="#30D158" stroke-width="1.5" />
-              <text x="230" y="83" fill="#30D158" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">BIMANUAL</text>
-              <text x="230" y="97" fill="#30D158" font-size="9" font-family="monospace" text-anchor="middle">OVERLAP ZONE</text>
-            </svg>
-          </div>
-
-          <div class="space-y-3">
-            <div class="flex items-center justify-between text-xs font-mono">
-              <span class="text-[#a8a8ad]">Shoulder Centerline Span: <strong id="span-val" class="text-white">600 mm</strong></span>
-              <button onclick="setSpanValue(600)" class="px-2.5 py-0.5 rounded bg-[#CFB991] text-black font-bold">Reset 600 mm</button>
-            </div>
-            <input id="span-slider" type="range" min="420" max="780" step="10" value="600" oninput="updateSpanWidget(this.value)" class="w-full" />
-
-            <div class="grid grid-cols-2 gap-4 pt-1 text-xs font-mono">
-              <div>
-                <div class="flex justify-between mb-1">
-                  <span class="text-[#a8a8ad]">Dual-Arm Overlap</span>
-                  <span id="ovl-pct" class="text-[#30D158] font-bold">89%</span>
-                </div>
-                <div class="h-2 rounded-full bg-[#26262c] overflow-hidden">
-                  <div id="ovl-bar" class="h-full bg-[#30D158] transition-all duration-150" style="width: 89%"></div>
-                </div>
-              </div>
-              <div>
-                <div class="flex justify-between mb-1">
-                  <span class="text-[#a8a8ad]">Elbow Clearance</span>
-                  <span id="elb-val" class="text-[#CFB991] font-bold">Safe (145 mm)</span>
-                </div>
-                <div class="h-2 rounded-full bg-[#26262c] overflow-hidden">
-                  <div id="elb-bar" class="h-full bg-[#CFB991] transition-all duration-150" style="width: 82%"></div>
-                </div>
-              </div>
-            </div>
-            <p id="span-verdict" class="text-xs text-[#a8a8ad] pt-1">
-              600 mm human biacromial span with 15° forward yaw prevents torso collision while maximizing tabletop bimanual reach.
-            </p>
+          <div class="grid grid-cols-3 gap-3 text-center font-mono text-xs pt-1">
+            <div class="p-3 rounded-xl bg-[#101013] border border-[#2a2a2e]"><span class="text-[#6e6e73] block text-[10px]">HEAD OFFSET</span>X:+80 / Z:+220 mm</div>
+            <div class="p-3 rounded-xl bg-[#101013] border border-[#2a2a2e]"><span class="text-[#6e6e73] block text-[10px]">D415 FOV</span>65° H × 40° V</div>
+            <div class="p-3 rounded-xl bg-[#101013] border border-[#2a2a2e]"><span class="text-[#6e6e73] block text-[10px]">STREAM</span>1280×720 RGB-D</div>
           </div>
         </div>
 
+        <!-- Real D415 Head Mounter STL + Head Architecture Cards -->
+        <div class="lg:col-span-5 flex flex-col gap-4">
+          <div class="corona-frame flex-1">
+            <div class="corona-inner p-4 flex flex-col justify-between h-full">
+              <div class="flex justify-between items-center mb-2">
+                <span class="font-mono text-xs text-[#CFB991] font-bold">HEAD MOUNTER CAD (.STL)</span>
+                <a href="../SIMULATION/Bimanual%20Platform%20Final%20Draft_D415%20Camera%20Mounter.STL" download class="font-mono text-[11px] text-[#38BDF8] hover:underline">Download STL ↓</a>
+              </div>
+              <div id="head-stl-canvas" class="w-full h-56 rounded-xl bg-[#09090b] cursor-grab active:cursor-grabbing"></div>
+              <p class="text-xs text-[#a8a8ad] mt-2">Real CAD mesh of the D415 Camera Mounter (`162 × 161 × 272 mm`) connecting the torso riser box to the pan/tilt neck bracket.</p>
+            </div>
+          </div>
+
+          <div class="card-surface p-5 space-y-2">
+            <h4 class="font-bold text-white text-sm">Head Assembly Breakdown</h4>
+            <ul class="text-xs text-[#a8a8ad] space-y-1.5 list-disc list-inside">
+              <li><strong>Actuation:</strong> Dual smart-bus servos (Dynamixel XM430 / high-torque PWM) with parallel horizon tolerance ≤ 0.05 mm.</li>
+              <li><strong>Optics:</strong> Intel RealSense D415 mounted with rear 1/4"-20 + anti-twist dowel pins, pitched nominally at −35°.</li>
+              <li><strong>Protection:</strong> Custom PA12-CF `Head Cover` shell guards stereo lenses and internal pan/tilt cabling against overhead glare.</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- ========================================================= -->
-  <!-- SECTION 3: REAL SOLIDWORKS STL CAD & STEPPER (LUXTAC!)    -->
+  <!-- SECTION 3: APPLE VISION PRO INTERACTION & RETARGETING     -->
+  <!-- ========================================================= -->
+  <section id="vision-pro" class="section-band alt">
+    <div class="container-main">
+      <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+        <div class="eyebrow mb-2">Human-to-Robot Teleoperation</div>
+        <h2 class="section-h2 text-white">Apple Vision Pro Spatial Interaction &amp; Retargeting</h2>
+        <p class="text-sm text-[#a8a8ad] mt-2">
+          How natural human hand and head motion streams at 90 Hz from visionOS through our Pinocchio + NLopt SLSQP solver into smooth 500 Hz dual-arm and finger targets.
+        </p>
+        <div class="spectrum-bar"></div>
+      </div>
+
+      <!-- 4-Step Interactive Signal Flow Bar -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8 reveal">
+        <div class="highlight-card p-5">
+          <span class="font-mono text-xs text-[#38BDF8] font-bold">01 • VISIONOS STREAM (90 Hz)</span>
+          <h3 class="font-bold text-white mt-1 mb-1.5">Wrist Pose + 21 Keypoints</h3>
+          <p class="text-xs text-[#a8a8ad]">Captures both human wrists in SE(3) plus 21 skeletal landmarks per hand via WebSocket/WebRTC in egocentric space.</p>
+        </div>
+        <div class="highlight-card p-5">
+          <span class="font-mono text-xs text-[#CFB991] font-bold">02 • START GATE CALIBRATION</span>
+          <h3 class="font-bold text-white mt-1 mb-1.5">Origin Lock &amp; Safety Check</h3>
+          <p class="text-xs text-[#a8a8ad]">Middle foot pedal latches neutral chest-level hands (spacing 0.25–0.55 m, velocity &lt; 0.05 m/s) to normalize frame offsets.</p>
+        </div>
+        <div class="highlight-card p-5">
+          <span class="font-mono text-xs text-[#30D158] font-bold">03 • PINOCCHIO + NLOPT SLSQP</span>
+          <h3 class="font-bold text-white mt-1 mb-1.5">Nonlinear IK Solver</h3>
+          <p class="text-xs text-[#a8a8ad]">Minimizes wrist pose + 5 fingertip error subject to hard joint angle and velocity bounds with rest-pose null-space bias.</p>
+        </div>
+        <div class="highlight-card p-5">
+          <span class="font-mono text-xs text-[#F59E0B] font-bold">04 • EMA JITTER FILTERING</span>
+          <h3 class="font-bold text-white mt-1 mb-1.5">α = 0.75 Arm / 0.85 Hand</h3>
+          <p class="text-xs text-[#a8a8ad]">Exponential moving average suppresses camera tracking noise under 0.4 mm before streaming 500 Hz targets to robot &amp; sim.</p>
+        </div>
+      </div>
+
+      <!-- Interactive EMA Filter & Teleop Video Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch reveal">
+        <div class="lg:col-span-7 card-surface p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="font-mono text-xs text-[#F59E0B] font-bold">LIVE RETARGETING SIGNAL PLAYGROUND</span>
+              <h3 class="text-lg font-bold text-white">EMA Temporal Filtering vs. Raw Tracking Noise</h3>
+            </div>
+            <span id="ema-badge" class="px-3 py-1 rounded-full bg-[#30D158]/15 text-[#30D158] font-mono text-xs font-bold">α = 0.85 (Hand Spec)</span>
+          </div>
+
+          <canvas id="ema-canvas" width="600" height="190" class="w-full h-48 rounded-xl bg-[#0e0e11] border border-[#2a2a2e]"></canvas>
+
+          <div class="space-y-2 font-mono text-xs">
+            <div class="flex justify-between">
+              <span class="text-[#a8a8ad]">EMA Smoothing Factor (α): <strong id="ema-val" class="text-white">0.85</strong></span>
+              <div class="flex gap-2">
+                <button onclick="setEmaAlpha(0.75)" class="px-2 py-0.5 rounded bg-[#25252a] text-[#38BDF8] hover:bg-[#323238]">Arm (0.75)</button>
+                <button onclick="setEmaAlpha(0.85)" class="px-2 py-0.5 rounded bg-[#CFB991] text-black font-bold">Hand (0.85)</button>
+              </div>
+            </div>
+            <input id="ema-slider" type="range" min="0.20" max="0.98" step="0.01" value="0.85" oninput="updateEmaAlpha(this.value)" class="w-full" />
+            <div class="grid grid-cols-2 gap-4 pt-1">
+              <div class="p-2.5 rounded-lg bg-[#101013] border border-[#2a2a2e] flex justify-between"><span class="text-[#a8a8ad]">Tracking Jitter</span><span id="ema-jitter" class="text-[#30D158] font-bold">0.35 mm</span></div>
+              <div class="p-2.5 rounded-lg bg-[#101013] border border-[#2a2a2e] flex justify-between"><span class="text-[#a8a8ad]">Filter Phase Lag</span><span id="ema-lag" class="text-[#38BDF8] font-bold">2.9 ms</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 corona-frame">
+          <div class="corona-inner p-4 flex flex-col justify-between h-full space-y-3">
+            <div class="flex justify-between items-center">
+              <span class="font-mono text-xs text-[#38BDF8] font-bold">PHYSICAL TELEOP DEMO (50 Hz ZARR)</span>
+              <button onclick="openMediaModal('video', 'assets/videos/teleop_session_ep0.mp4', 'Vision Pro Bimanual Teleoperation')" class="font-mono text-[11px] px-2 py-0.5 rounded bg-white/10 hover:bg-white hover:text-black">Enlarge</button>
+            </div>
+            <video autoplay muted loop playsinline class="w-full h-56 rounded-xl bg-black object-contain">
+              <source src="assets/videos/teleop_session_ep0.mp4" type="video/mp4" />
+            </video>
+            <p class="text-xs text-[#a8a8ad]">Solo operator controlling both UR5e arms &amp; DG-5F-S hands using Apple Vision Pro + 3-pedal foot switch (Discard / Start Gate / Save).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SECTION 4: SIM-TO-REAL DIGITAL TWIN (ISAAC SIM / LAB)     -->
+  <!-- ========================================================= -->
+  <section id="sim2real" class="section-band">
+    <div class="container-main">
+      <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+        <div class="eyebrow mb-2">NVIDIA Isaac Sim &amp; Isaac Lab</div>
+        <h2 class="section-h2 text-white">Sim-to-Real Digital Twin Architecture</h2>
+        <p class="text-sm text-[#a8a8ad] mt-2">
+          GPU-accelerated PhysX 5 simulation at 200 Hz (dt = 5 ms) bridges synthetic pre-training and physical robot deployment using matched implicit PD dynamics and optical sensor intrinsics.
+        </p>
+        <div class="spectrum-bar"></div>
+      </div>
+
+      <!-- Side-by-Side Digital Twin vs Convex Decomposition -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8 reveal">
+        <div class="corona-frame">
+          <div class="corona-inner p-5 space-y-3">
+            <div class="flex justify-between items-center font-mono text-xs">
+              <span class="text-[#30D158] font-bold">ISAAC SIM FULL ARTICULATION (200 Hz)</span>
+              <button onclick="openMediaModal('img', 'assets/images/isaacsim_articulation.png', 'Isaac Sim Full-Body Articulation')" class="px-2 py-0.5 rounded bg-white/10 hover:bg-white hover:text-black">Enlarge</button>
+            </div>
+            <img src="assets/images/isaacsim_articulation.png" alt="Isaac Sim Articulation" class="w-full h-60 rounded-xl bg-black object-contain p-2" />
+            <p class="text-xs text-[#a8a8ad]">Matched URDF/USD assembly mirroring physical shoulder offsets, wrist transforms, and synthetic RealSense D415 / D405 optical frustums.</p>
+          </div>
+        </div>
+
+        <div class="corona-frame">
+          <div class="corona-inner p-5 space-y-3">
+            <div class="flex justify-between items-center font-mono text-xs">
+              <span class="text-[#CFB991] font-bold">V-HACD CONVEX COLLISION DECOMPOSITION</span>
+              <button onclick="openMediaModal('img', 'assets/images/cad_collision_mesh.png', 'V-HACD Convex Collision Hulls')" class="px-2 py-0.5 rounded bg-white/10 hover:bg-white hover:text-black">Enlarge</button>
+            </div>
+            <img src="assets/images/cad_collision_mesh.png" alt="V-HACD Collision Mesh" class="w-full h-60 rounded-xl bg-black object-contain p-2" />
+            <p class="text-xs text-[#a8a8ad]">High-poly SolidWorks CAD is decomposed into 2–4 convex hulls per finger phalanx via V-HACD to prevent PhysX penetration artifacts during grasping.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tuned PD Gains + Sensor Parity Table -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 reveal">
+        <div class="card-surface p-6 space-y-3">
+          <h3 class="font-bold text-white">Joint-Space Implicit PD Gains (200 Hz)</h3>
+          <table class="w-full text-left text-xs font-mono">
+            <thead>
+              <tr class="border-b border-[#2a2a2e] text-[#CFB991]">
+                <th class="py-2">Joint Group</th>
+                <th class="py-2">Kp</th>
+                <th class="py-2">Kd</th>
+                <th class="py-2">Max Effort</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#252529] text-[#d4d4d8]">
+              <tr><td class="py-2 font-sans">UR5e Base / Shoulder / Elbow</td><td>800.0</td><td>40.0</td><td>150.0 N·m</td></tr>
+              <tr><td class="py-2 font-sans">UR5e Wrist 1, 2, 3</td><td>300.0</td><td>15.0</td><td>28.0 N·m</td></tr>
+              <tr><td class="py-2 font-sans">DG-5F-S Base MCP (Yaw/Pitch)</td><td>12.0</td><td>0.6</td><td>0.65 N·m</td></tr>
+              <tr><td class="py-2 font-sans">DG-5F-S Distal (PIP / DIP)</td><td>6.0</td><td>0.3</td><td>0.65 N·m</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card-surface p-6 space-y-3">
+          <h3 class="font-bold text-white">Synthetic-to-Real Camera Optical Parity</h3>
+          <table class="w-full text-left text-xs font-mono">
+            <thead>
+              <tr class="border-b border-[#2a2a2e] text-[#38BDF8]">
+                <th class="py-2">Parameter</th>
+                <th class="py-2">Overhead D415</th>
+                <th class="py-2">Wrist D405 (×2)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#252529] text-[#d4d4d8]">
+              <tr><td class="py-2 font-sans">Resolution</td><td>1280 × 720 px</td><td>848 × 480 px</td></tr>
+              <tr><td class="py-2 font-sans">Horizontal / Vertical FOV</td><td>65° × 40°</td><td>87° × 58°</td></tr>
+              <tr><td class="py-2 font-sans">Depth Clipping Range</td><td>0.20 – 3.00 m</td><td>0.05 – 1.50 m</td></tr>
+              <tr><td class="py-2 font-sans">Gymnasium Benchmark Tasks</td><td colspan="2" class="text-[#30D158]">Shape Insert • Packaging • Bottle Cap Twist</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SECTION 5: TRUE 1:1 SOLIDWORKS STL CAD ASSEMBLY VIEWER    -->
   <!-- ========================================================= -->
   <section id="cad-explorer" class="section-band alt">
-    <div class="container-main space-y-14">
-
-      <!-- Part A: 5-Step Exploded STL Assembly Stepper -->
+    <div class="container-main space-y-12">
       <div class="reveal">
         <div class="text-center max-w-3xl mx-auto mb-10">
-          <div class="eyebrow mb-2">Interactive SolidWorks CAD</div>
-          <h2 class="section-h2 text-white">5-Step Wrist &amp; Camera Cradle Assembly</h2>
+          <div class="eyebrow mb-2">Verified SolidWorks Geometry (True 1:1 Ratio)</div>
+          <h2 class="section-h2 text-white">1:1 Scaled Arm-to-Hand CAD Assembly</h2>
           <p class="text-sm text-[#a8a8ad] mt-2">
-            Step through the wrist assembly using real SolidWorks <code class="text-[#CFB991]">.STL</code> meshes — drag to orbit, scroll to zoom, or pull apart with the Explode slider.
+            Every mesh below uses a single unified SolidWorks assembly scale factor so the UR5e forearm, ISO adapter, compact 42 mm RealSense D405 camera, and 20-DoF DG-5F-S hand render in true physical proportion.
           </p>
           <div class="spectrum-bar"></div>
         </div>
@@ -564,19 +658,18 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           <div class="lg:col-span-8 corona-frame">
             <div class="corona-inner relative">
-              <div id="stl-stepper-canvas" class="w-full h-[430px] cursor-grab active:cursor-grabbing bg-[#0c0c0f]"></div>
+              <div id="stl-stepper-canvas" class="w-full h-[440px] cursor-grab active:cursor-grabbing bg-[#0c0c0f]"></div>
               <div class="absolute top-4 left-4 px-3 py-1.5 rounded-lg bg-black/80 border border-white/10 font-mono text-[11px] text-[#CFB991]">
-                <span id="stl-step-badge">STEP 5 / 5 • COMPLETE WRIST STACK</span>
+                <span id="stl-step-badge">STEP 5 / 5 • 1:1 PHYSICAL ASSEMBLY</span>
               </div>
               <div id="stl-source-note" class="absolute bottom-4 left-4 px-2.5 py-1 rounded bg-black/75 font-mono text-[10px] text-[#a8a8ad]">
-                Loading SolidWorks STL assembly...
+                Loading shared-coordinate SolidWorks STL meshes...
               </div>
             </div>
           </div>
 
           <div class="lg:col-span-4 card-surface p-6 flex flex-col justify-between space-y-5">
             <div class="space-y-4">
-              <!-- Step Pills -->
               <div class="flex items-center gap-1.5 font-mono text-xs">
                 <button onclick="setAssemblyStep(0)" id="step-pill-0" class="flex-1 py-2 rounded-lg bg-[#25252a] text-[#a8a8ad] hover:text-white font-bold">1</button>
                 <button onclick="setAssemblyStep(1)" id="step-pill-1" class="flex-1 py-2 rounded-lg bg-[#25252a] text-[#a8a8ad] hover:text-white font-bold">2</button>
@@ -592,13 +685,18 @@
                 </p>
               </div>
 
-              <!-- Explode Slider -->
               <div class="p-4 rounded-xl bg-[#111114] border border-[#2a2a2e] space-y-2">
                 <div class="flex justify-between font-mono text-xs">
-                  <span class="text-[#a8a8ad]">Exploded View Separation</span>
-                  <span id="explode-val" class="text-[#CFB991] font-bold">35%</span>
+                  <span class="text-[#a8a8ad]">Exploded Separation</span>
+                  <span id="explode-val" class="text-[#CFB991] font-bold">0%</span>
                 </div>
-                <input id="explode-slider" type="range" min="0" max="100" value="35" oninput="updateExplode(this.value)" class="w-full" />
+                <input id="explode-slider" type="range" min="0" max="100" value="0" oninput="updateExplode(this.value)" class="w-full" />
+              </div>
+
+              <!-- Wrist Tilt Context Note -->
+              <div class="p-3.5 rounded-xl bg-[#101013] border border-[#2a2a2e] text-xs text-[#a8a8ad] flex items-center justify-between gap-2">
+                <span>15° Wrist Cradle selected over 0°/10°/20° for 98.2% contact sightlines.</span>
+                <a href="../SIMULATION/PRINTS/Part5%5ECamera_adapter_assembly_1_c15.STL" download class="font-mono text-[#CFB991] shrink-0 hover:underline">Part 5 STL ↓</a>
               </div>
             </div>
 
@@ -609,216 +707,16 @@
           </div>
         </div>
       </div>
-
-      <!-- Part B: Cradle Revision Coverflow (LuxTac Board Sizes Style) -->
-      <div class="reveal">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-          <div>
-            <span class="font-mono text-xs text-[#38BDF8] font-bold uppercase tracking-widest">Printable Hardware Library</span>
-            <h3 class="text-2xl font-bold text-white mt-1">One Wrist Interface, Six CAD Modules</h3>
-          </div>
-          <div class="flex gap-2 font-mono text-xs">
-            <button onclick="prevRevision()" class="w-9 h-9 rounded-full card-surface hover:border-[#CFB991] text-white font-bold">‹</button>
-            <button onclick="nextRevision()" class="w-9 h-9 rounded-full card-surface hover:border-[#CFB991] text-white font-bold">›</button>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-5 font-mono text-xs">
-          <button onclick="selectRevision(0)" id="rev-tab-0" class="p-3 rounded-xl border border-[#CFB991] bg-[#CFB991]/15 text-white font-bold text-left transition">
-            <span class="text-[#CFB991] block text-[10px]">RECOMMENDED</span>
-            Part 5 (15°)
-          </button>
-          <button onclick="selectRevision(1)" id="rev-tab-1" class="p-3 rounded-xl card-surface hover:border-[#555] text-[#a8a8ad] text-left transition">
-            <span class="block text-[10px]">HIGH TILT</span>
-            Part 1 (20°)
-          </button>
-          <button onclick="selectRevision(2)" id="rev-tab-2" class="p-3 rounded-xl card-surface hover:border-[#555] text-[#a8a8ad] text-left transition">
-            <span class="block text-[10px]">MID TILT</span>
-            Part 2 (10°)
-          </button>
-          <button onclick="selectRevision(3)" id="rev-tab-3" class="p-3 rounded-xl card-surface hover:border-[#555] text-[#a8a8ad] text-left transition">
-            <span class="block text-[10px]">LATERAL</span>
-            Part 3 (Lc10)
-          </button>
-          <button onclick="selectRevision(4)" id="rev-tab-4" class="p-3 rounded-xl card-surface hover:border-[#555] text-[#a8a8ad] text-left transition">
-            <span class="block text-[10px]">COPLANAR</span>
-            Part 4 (0°)
-          </button>
-          <button onclick="selectRevision(5)" id="rev-tab-5" class="p-3 rounded-xl card-surface hover:border-[#555] text-[#a8a8ad] text-left transition">
-            <span class="block text-[10px]">HEAD NECK</span>
-            D415 Mount
-          </button>
-        </div>
-
-        <div class="card-surface p-6 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div class="space-y-2 max-w-2xl">
-            <div class="flex items-center gap-3">
-              <span id="rev-title" class="text-xl font-bold text-white">Part 5 — 15° Downward Wrist Cradle</span>
-              <span id="rev-tag" class="px-2.5 py-0.5 rounded-full bg-[#30D158]/20 text-[#30D158] font-mono text-[11px] font-bold">98.2% Contact Visibility</span>
-            </div>
-            <p id="rev-desc" class="text-sm text-[#a8a8ad]">
-              Production PA12-CF print (100% rectilinear infill, annealed 80°C for 6 h). Maintains 28 mm table clearance during horizontal power grasps with zero fingertip occlusion.
-            </p>
-            <div id="rev-file" class="font-mono text-xs text-[#6e6e73]">File: SIMULATION/PRINTS/Part5^Camera_adapter_assembly_1_c15.STL (279.6 KB)</div>
-          </div>
-
-          <div class="flex flex-wrap gap-3 shrink-0 font-mono text-xs">
-            <button onclick="openStlModal()" class="pill-btn pill-accent">View 3D STL</button>
-            <a id="rev-download" href="../SIMULATION/PRINTS/Part5%5ECamera_adapter_assembly_1_c15.STL" download class="pill-btn pill-outline">Download STL ↓</a>
-          </div>
-        </div>
-      </div>
-
     </div>
   </section>
 
   <!-- ========================================================= -->
-  <!-- SECTION 4: CLICKABLE FULL-BODY 3D HUMANOID WORKSTATION    -->
+  <!-- SECTION 6: 8-SUBSYSTEM SPECIFICATION TABLE                -->
   <!-- ========================================================= -->
-  <section id="workstation" class="section-band">
-    <div class="container-main">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 reveal">
-        <div>
-          <div class="eyebrow mb-2">Interactive Raycast CAD Explorer</div>
-          <h2 class="section-h2 text-white">Click Any Robot Part to Inspect in 3D</h2>
-          <p class="text-sm text-[#a8a8ad] mt-1">Click directly on the Baseplate, Torso Column, Shoulder Gantry, Active D415 Head, UR5e Arms, 15° Wrist, 20-DoF Hands, or Power Bay.</p>
-        </div>
-        <div class="flex flex-wrap gap-2 font-mono text-xs">
-          <button onclick="setRobotPreset('ready')" class="px-3.5 py-2 rounded-lg card-surface hover:border-[#CFB991] text-white">Ready Pose</button>
-          <button onclick="setRobotPreset('packaging')" class="px-3.5 py-2 rounded-lg card-surface hover:border-[#CFB991] text-white">Table Grasp</button>
-          <button onclick="setRobotPreset('wave')" class="px-3.5 py-2 rounded-lg card-surface hover:border-[#CFB991] text-white">Open Reach</button>
-          <button onclick="setRobotPreset('zero')" class="px-3.5 py-2 rounded-lg card-surface hover:border-[#CFB991] text-white">Home Stow</button>
-        </div>
-      </div>
-
-      <!-- 8-Part Quick Select Strip -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 mb-5 font-mono text-[11px] reveal">
-        <button onclick="selectRobotPart('base')" id="part-chip-base" class="py-2 px-2.5 rounded-xl card-surface hover:border-[#CFB991] text-[#a8a8ad] hover:text-white transition truncate">01 Baseplate</button>
-        <button onclick="selectRobotPart('column')" id="part-chip-column" class="py-2 px-2.5 rounded-xl card-surface hover:border-[#CFB991] text-[#a8a8ad] hover:text-white transition truncate">02 Column</button>
-        <button onclick="selectRobotPart('torso')" id="part-chip-torso" class="py-2 px-2.5 rounded-xl card-surface hover:border-[#CFB991] text-[#a8a8ad] hover:text-white transition truncate">03 Shoulders</button>
-        <button onclick="selectRobotPart('head')" id="part-chip-head" class="py-2 px-2.5 rounded-xl card-surface hover:border-[#CFB991] text-[#a8a8ad] hover:text-white transition truncate">04 Head D415</button>
-        <button onclick="selectRobotPart('arms')" id="part-chip-arms" class="py-2 px-2.5 rounded-xl card-surface hover:border-[#CFB991] text-[#a8a8ad] hover:text-white transition truncate">05 UR5e Arms</button>
-        <button onclick="selectRobotPart('wrist')" id="part-chip-wrist" class="py-2 px-2.5 rounded-xl border border-[#CFB991] bg-[#CFB991]/15 text-[#CFB991] font-bold transition truncate">06 15° Wrist</button>
-        <button onclick="selectRobotPart('hands')" id="part-chip-hands" class="py-2 px-2.5 rounded-xl card-surface hover:border-[#CFB991] text-[#a8a8ad] hover:text-white transition truncate">07 DG-5F-S</button>
-        <button onclick="selectRobotPart('power')" id="part-chip-power" class="py-2 px-2.5 rounded-xl card-surface hover:border-[#CFB991] text-[#a8a8ad] hover:text-white transition truncate">08 Power Bay</button>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start reveal">
-        <div class="lg:col-span-8 corona-frame">
-          <div class="corona-inner relative">
-            <div id="full-robot-canvas" class="w-full h-[540px] cursor-grab active:cursor-grabbing bg-[#08080a]"></div>
-
-            <!-- Hover Tooltip -->
-            <div id="hover-tooltip" class="hidden pointer-events-none absolute px-3 py-1.5 rounded-lg bg-black/90 border border-[#CFB991]/60 font-mono text-[11px] text-white shadow-xl z-20">
-              Click to inspect
-            </div>
-
-            <!-- Focus Hotspots -->
-            <div class="absolute top-4 left-4 flex flex-wrap gap-1.5 font-mono text-[11px]">
-              <button onclick="selectRobotPart('full')" class="px-2.5 py-1 rounded bg-black/80 border border-white/15 text-[#CFB991] hover:border-[#CFB991]">Full Robot View</button>
-              <button onclick="toggleRobotExplode()" id="btn-robot-explode" class="px-2.5 py-1 rounded bg-black/80 border border-white/15 text-white hover:border-[#38BDF8]">Explode Subsystems</button>
-            </div>
-
-            <div class="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
-              <span class="px-3 py-1 rounded-lg bg-black/75 border border-white/10 font-mono text-[10px] text-[#a8a8ad]">
-                Left-Click Part: Inspect • Drag: Orbit • Right-Drag: Pan • Scroll: Zoom
-              </span>
-              <div class="flex gap-2 font-mono text-[11px] pointer-events-auto">
-                <button onclick="toggleRobotWireframe()" id="btn-wire" class="px-3 py-1.5 rounded-lg bg-black/80 border border-white/15 text-[#a8a8ad] hover:text-white">Wireframe</button>
-                <button onclick="selectRobotPart('full')" class="px-3 py-1.5 rounded-lg bg-black/80 border border-white/15 text-[#a8a8ad] hover:text-white">Reset Camera</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Dynamic Part Inspector + Live Controls -->
-        <div class="lg:col-span-4 space-y-4">
-
-          <!-- Dynamic Inspector Card -->
-          <div id="part-inspector-card" class="card-surface p-6 space-y-4 border-t-4 border-[#CFB991]">
-            <div class="flex items-center justify-between">
-              <span id="insp-badge" class="px-2.5 py-1 rounded-md bg-[#CFB991]/15 text-[#CFB991] font-mono text-[11px] font-bold">SUBSYSTEM 06 • SELECTED</span>
-              <span id="insp-cad-tag" class="font-mono text-[10px] text-[#30D158]">STL CAD AVAILABLE</span>
-            </div>
-            <div>
-              <h3 id="insp-title" class="text-xl font-bold text-white leading-snug">Wrist Adapter &amp; 15° D405 Cradle</h3>
-              <p id="insp-desc" class="text-xs sm:text-sm text-[#a8a8ad] mt-1.5 leading-relaxed">
-                Custom ISO 9409-1-50-4-M6 flange bracket (`L_adapter_2.1`) paired with the PA12-CF 15° downward RealSense D405 cradle (`Part 5`) for 98.2% fingertip contact visibility.
-              </p>
-            </div>
-
-            <div id="insp-specs" class="grid grid-cols-2 gap-2 font-mono text-[11px]">
-              <div class="p-2.5 rounded-lg bg-[#101013] border border-[#2a2a2e]"><span class="text-[#6e6e73] block text-[9px]">PITCH ANGLE</span>15.0° Downward</div>
-              <div class="p-2.5 rounded-lg bg-[#101013] border border-[#2a2a2e]"><span class="text-[#6e6e73] block text-[9px]">ALIGNMENT</span>Ø 6.0 mm H7 Dowel</div>
-              <div class="p-2.5 rounded-lg bg-[#101013] border border-[#2a2a2e]"><span class="text-[#6e6e73] block text-[9px]">FASTENERS</span>4× M6 @ 8.0 N·m</div>
-              <div class="p-2.5 rounded-lg bg-[#101013] border border-[#2a2a2e]"><span class="text-[#6e6e73] block text-[9px]">CLEARANCE</span>28 mm Tabletop</div>
-            </div>
-
-            <!-- Contextual Action / STL Button -->
-            <div id="insp-actions" class="flex flex-wrap gap-2 pt-1 font-mono text-xs">
-              <button onclick="openPartStlModal('wrist')" class="flex-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#F5E6C8] to-[#CFB991] text-black font-bold hover:opacity-95 transition">Inspect Real .STL Mesh</button>
-              <a href="#cad-explorer" class="py-2.5 px-3 rounded-xl bg-[#25252a] hover:bg-[#323238] text-white transition">5-Step Stack ↓</a>
-            </div>
-          </div>
-
-          <!-- Joint Articulation Sliders -->
-          <div class="card-surface p-5 space-y-3 font-mono text-xs">
-            <div class="flex justify-between items-center pb-1.5 border-b border-[#2a2a2e]">
-              <span class="text-white font-bold text-sm font-sans">Live Kinematics Controls</span>
-              <span class="text-[#38BDF8]">52-DoF FK</span>
-            </div>
-
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <div class="flex justify-between mb-1 text-[11px]"><span class="text-[#a8a8ad]">Head Tilt</span><span id="val-ht">-35°</span></div>
-                <input type="range" id="sl-ht" min="-60" max="20" value="-35" oninput="updateFullRobot()" class="w-full" />
-              </div>
-              <div>
-                <div class="flex justify-between mb-1 text-[11px]"><span class="text-[#a8a8ad]">Head Pan</span><span id="val-hp">0°</span></div>
-                <input type="range" id="sl-hp" min="-60" max="60" value="0" oninput="updateFullRobot()" class="w-full" />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-3 pt-1 border-t border-[#2a2a2e]">
-              <div>
-                <div class="flex justify-between mb-1 text-[11px]"><span class="text-[#38BDF8]">L Shoulder</span><span id="val-ls">-25°</span></div>
-                <input type="range" id="sl-ls" min="-90" max="45" value="-25" oninput="updateFullRobot()" class="w-full" />
-              </div>
-              <div>
-                <div class="flex justify-between mb-1 text-[11px]"><span class="text-[#38BDF8]">L Elbow</span><span id="val-le">70°</span></div>
-                <input type="range" id="sl-le" min="0" max="140" value="70" oninput="updateFullRobot()" class="w-full" />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-3 pt-1 border-t border-[#2a2a2e]">
-              <div>
-                <div class="flex justify-between mb-1 text-[11px]"><span class="text-[#CFB991]">R Shoulder</span><span id="val-rs">-25°</span></div>
-                <input type="range" id="sl-rs" min="-90" max="45" value="-25" oninput="updateFullRobot()" class="w-full" />
-              </div>
-              <div>
-                <div class="flex justify-between mb-1 text-[11px]"><span class="text-[#CFB991]">R Elbow</span><span id="val-re">70°</span></div>
-                <input type="range" id="sl-re" min="0" max="140" value="70" oninput="updateFullRobot()" class="w-full" />
-              </div>
-            </div>
-
-            <div class="pt-1 border-t border-[#2a2a2e]">
-              <div class="flex justify-between mb-1 text-[11px]"><span class="text-[#30D158]">Dual 20-DoF Hand Grip</span><span id="val-hg">20%</span></div>
-              <input type="range" id="sl-hg" min="0" max="100" value="20" oninput="updateFullRobot()" class="w-full" />
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================================= -->
-  <!-- SECTION 5: SUBSYSTEM SPECIFICATION TABLE                  -->
-  <!-- ========================================================= -->
-  <section id="subsystems" class="section-band alt">
+  <section id="subsystems" class="section-band">
     <div class="container-main reveal">
       <div class="text-center max-w-3xl mx-auto mb-10">
-        <div class="eyebrow mb-2">Bill of Materials &amp; Tolerances</div>
+        <div class="eyebrow mb-2">Complete Robot Architecture</div>
         <h2 class="section-h2 text-white">8-Subsystem Hardware Matrix</h2>
         <div class="spectrum-bar"></div>
       </div>
@@ -829,8 +727,8 @@
             <tr class="border-b border-[#2a2a2e] bg-[#121215] font-mono text-xs text-[#CFB991] uppercase">
               <th class="py-3.5 px-5">Subsystem</th>
               <th class="py-3.5 px-5">Material / Model</th>
-              <th class="py-3.5 px-5">Critical Geometry</th>
-              <th class="py-3.5 px-5">Fasteners / Torque</th>
+              <th class="py-3.5 px-5">Dimensions &amp; Kinematics</th>
+              <th class="py-3.5 px-5">Fasteners / Interface</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-[#252529] text-xs sm:text-sm text-[#d4d4d8]">
@@ -855,32 +753,32 @@
             <tr>
               <td class="py-3.5 px-5 font-bold text-white">04. Active Head Unit</td>
               <td class="py-3.5 px-5">RealSense D415 + Pan/Tilt + PA12-CF</td>
-              <td class="py-3.5 px-5 font-mono">±60° Pan / −45° Tilt • Protective Cowl</td>
+              <td class="py-3.5 px-5 font-mono">2-DoF (±60° Pan / −45° Tilt)</td>
               <td class="py-3.5 px-5 font-mono">M3 Inserts + Locking USB-C</td>
             </tr>
             <tr>
               <td class="py-3.5 px-5 font-bold text-white">05. Dual Manipulators</td>
               <td class="py-3.5 px-5">2× Universal Robots UR5e</td>
-              <td class="py-3.5 px-5 font-mono">850 mm Reach • 5 kg Payload • 500 Hz</td>
-              <td class="py-3.5 px-5 font-mono">ISO 9409-1-50-4-M6 Flange</td>
+              <td class="py-3.5 px-5 font-mono">6-DoF × 2 • 850 mm Reach • 5 kg</td>
+              <td class="py-3.5 px-5 font-mono">ISO 9409-1-50-4-M6 • 500 Hz RTDE</td>
             </tr>
             <tr>
-              <td class="py-3.5 px-5 font-bold text-white">06. Wrist Adapter &amp; Cradle</td>
-              <td class="py-3.5 px-5">L_adapter_2.1 + Part 5 (PA12-CF)</td>
-              <td class="py-3.5 px-5 font-mono">15.0° Pitch • Ø 6 mm H7 Pin</td>
+              <td class="py-3.5 px-5 font-bold text-white">06. Wrist Adapter &amp; Optics</td>
+              <td class="py-3.5 px-5">L_adapter_2.1 + D405 (15°)</td>
+              <td class="py-3.5 px-5 font-mono">Ø 6 mm H7 Dowel • 28 mm Clearance</td>
               <td class="py-3.5 px-5 font-mono">4× M6 @ 8.0 N·m • 4× M3 @ 1.2 N·m</td>
             </tr>
             <tr>
               <td class="py-3.5 px-5 font-bold text-white">07. Dexterous End-Effectors</td>
               <td class="py-3.5 px-5">2× Tesollo DG-5F-S (20-DoF)</td>
               <td class="py-3.5 px-5 font-mono">880 g • 19.4 N Peak • 14-bit Encoders</td>
-              <td class="py-3.5 px-5 font-mono">0.65 N·m Stall (≤3 s) / 0.11 Rated</td>
+              <td class="py-3.5 px-5 font-mono">0.65 N·m Stall / 0.11 Rated • 500 Hz</td>
             </tr>
             <tr>
               <td class="py-3.5 px-5 font-bold text-white">08. Isolated Power Bay</td>
-              <td class="py-3.5 px-5">2× Mean Well LRS-400-24 + Gigabit</td>
+              <td class="py-3.5 px-5">2× Mean Well LRS-400-24 + Switch</td>
               <td class="py-3.5 px-5 font-mono">24 V / 16.7 A per hand • Dual E-Stop</td>
-              <td class="py-3.5 px-5 font-mono">XT30U-F (Pin 1 Wht +24V / Pin 2 Blk)</td>
+              <td class="py-3.5 px-5 font-mono">XT30U-F (Pin 1 Wht +24V / Blk GND)</td>
             </tr>
           </tbody>
         </table>
@@ -889,17 +787,16 @@
   </section>
 
   <!-- ========================================================= -->
-  <!-- SECTION 6: ELECTRICAL SAFETY & INTERACTIVE DIAGNOSTICS    -->
+  <!-- SECTION 7: ELECTRICAL ISOLATION & DIAGNOSTICS             -->
   <!-- ========================================================= -->
-  <section id="electrical" class="section-band">
+  <section id="electrical" class="section-band alt">
     <div class="container-main space-y-10 reveal">
       <div class="text-center max-w-3xl mx-auto">
         <div class="eyebrow mb-2">Power, Pinouts &amp; Hardware Diagnostics</div>
-        <h2 class="section-h2 text-white">Electrical Isolation &amp; Interactive Testbench</h2>
+        <h2 class="section-h2 text-white">Electrical Isolation &amp; Testbench</h2>
         <div class="spectrum-bar"></div>
       </div>
 
-      <!-- Critical Pinout Warning Card -->
       <div class="rounded-2xl border border-rose-500/40 bg-rose-950/20 p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
         <div class="lg:col-span-6 space-y-2">
           <span class="px-2.5 py-1 rounded bg-rose-500/20 text-rose-300 font-mono text-xs font-bold">CRITICAL WIRING RULE</span>
@@ -918,7 +815,6 @@
         </div>
       </div>
 
-      <!-- Interactive Simulators: DIP Switch + 3-Pedal Audio + Live 500 Hz Scope -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <!-- DIP Switch & Boot LEDs -->
         <div class="card-surface p-6 space-y-4">
@@ -951,11 +847,11 @@
           <div class="grid grid-cols-3 gap-2 font-mono text-xs">
             <button onclick="pressPedal('discard')" class="p-4 rounded-xl bg-[#111114] border border-rose-500/30 hover:border-rose-400 text-center transition">
               <span class="text-rose-400 font-bold block">PEDAL 1</span>
-              <span class="text-[11px] text-[#a8a8ad]">Discard</span>
+              <span class="text-[11px] text-[#a8a8ad]">Abort</span>
             </button>
             <button onclick="pressPedal('clutch')" class="p-4 rounded-xl bg-[#111114] border border-[#CFB991]/40 hover:border-[#CFB991] text-center transition">
               <span class="text-[#CFB991] font-bold block">PEDAL 2</span>
-              <span class="text-[11px] text-[#a8a8ad]">Clutch</span>
+              <span class="text-[11px] text-[#a8a8ad]">Start Gate</span>
             </button>
             <button onclick="pressPedal('save')" class="p-4 rounded-xl bg-[#111114] border border-[#30D158]/40 hover:border-[#30D158] text-center transition">
               <span class="text-[#30D158] font-bold block">PEDAL 3</span>
@@ -963,7 +859,7 @@
             </button>
           </div>
           <div id="pedal-status" class="p-3 rounded-xl bg-[#101013] border border-[#2a2a2e] font-mono text-xs text-[#a8a8ad]">
-            IDLE • Waiting for Pedal 2 clutch press (Web Audio cue enabled).
+            IDLE • Waiting for Pedal 2 Start Gate calibration press.
           </div>
         </div>
 
@@ -979,59 +875,6 @@
       </div>
     </div>
   </section>
-  <div class="spectrum-strip"></div>
-
-  <!-- ========================================================= -->
-  <!-- SECTION 7: HARDWARE GALLERY & LIGHTBOX THEATER            -->
-  <!-- ========================================================= -->
-  <section id="media" class="section-band alt">
-    <div class="container-main reveal">
-      <div class="text-center max-w-3xl mx-auto mb-10">
-        <div class="eyebrow mb-2">CAD, Inspection &amp; Hardware Captures</div>
-        <h2 class="section-h2 text-white">Platform Visual Gallery</h2>
-        <div class="spectrum-bar"></div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="corona-frame">
-          <div class="corona-inner p-3 space-y-2">
-            <div class="flex justify-between items-center text-xs font-mono">
-              <span class="text-[#CFB991]">CAD ASSEMBLY</span>
-              <button onclick="openMediaModal('video', 'assets/videos/cad_recording.mp4', 'SolidWorks Wrist Adapter Assembly')" class="px-2 py-0.5 rounded bg-white/10 hover:bg-white hover:text-black text-[11px]">Enlarge</button>
-            </div>
-            <video autoplay muted loop playsinline class="w-full h-48 rounded-lg bg-black object-contain">
-              <source src="assets/videos/cad_recording.mp4" type="video/mp4" />
-            </video>
-            <p class="text-xs text-[#a8a8ad]">ISO 9409-1-50-4-M6 adapter + 15° D405 cradle animation.</p>
-          </div>
-        </div>
-
-        <div class="corona-frame">
-          <div class="corona-inner p-3 space-y-2">
-            <div class="flex justify-between items-center text-xs font-mono">
-              <span class="text-[#38BDF8]">TELEOPERATION</span>
-              <button onclick="openMediaModal('video', 'assets/videos/teleop_session_ep0.mp4', 'Physical Teleoperation Session')" class="px-2 py-0.5 rounded bg-white/10 hover:bg-white hover:text-black text-[11px]">Enlarge</button>
-            </div>
-            <video autoplay muted loop playsinline class="w-full h-48 rounded-lg bg-black object-contain">
-              <source src="assets/videos/teleop_session_ep0.mp4" type="video/mp4" />
-            </video>
-            <p class="text-xs text-[#a8a8ad]">Real-time Apple Vision Pro hand retargeting rollout.</p>
-          </div>
-        </div>
-
-        <div class="corona-frame">
-          <div class="corona-inner p-3 space-y-2">
-            <div class="flex justify-between items-center text-xs font-mono">
-              <span class="text-[#30D158]">2D METROLOGY</span>
-              <button onclick="openMediaModal('img', 'assets/images/fixture_inspection.png', 'Machined Flange Inspection Drawing')" class="px-2 py-0.5 rounded bg-white/10 hover:bg-white hover:text-black text-[11px]">Enlarge</button>
-            </div>
-            <img src="assets/images/fixture_inspection.png" alt="Inspection Drawing" class="w-full h-48 rounded-lg bg-black object-contain p-1" />
-            <p class="text-xs text-[#a8a8ad]">Ø 50 mm bolt circle &amp; Ø 6 mm H7 dowel tolerance spec.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- Footer -->
   <footer class="py-12 bg-[#0b0b0c] border-t border-[#222226] text-center text-xs font-mono text-[#6e6e73] space-y-3">
@@ -1043,7 +886,7 @@
     </div>
   </footer>
 
-  <!-- Lightbox Modal for Enlarged Video / Image / 3D STL -->
+  <!-- Lightbox Modal -->
   <div id="lightbox-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden flex items-center justify-center p-4">
     <div class="corona-frame w-full max-w-4xl">
       <div class="corona-inner p-5 space-y-4">
@@ -1057,52 +900,37 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- JAVASCRIPT: HERO CANVAS, SVG WIDGETS, STL STEPPER, 3D SIM -->
+  <!-- JAVASCRIPT                                                -->
   <!-- ========================================================= -->
   <script>
-    // 1. Scroll Reveal
     const observer = new IntersectionObserver(entries => {
       entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
     }, { threshold: 0.08 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-    // 2. Interactive Hero Background Canvas
+    // Hero Canvas
     (function initHeroCanvas() {
       const canvas = document.getElementById('hero-canvas');
       const ctx = canvas.getContext('2d');
       let w, h, mx = -999, my = -999;
-
-      function resize() {
-        w = canvas.width = canvas.offsetWidth;
-        h = canvas.height = canvas.offsetHeight;
-      }
+      function resize() { w = canvas.width = canvas.offsetWidth; h = canvas.height = canvas.offsetHeight; }
       window.addEventListener('resize', resize);
       window.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
       resize();
-
-      function draw(t) {
+      function draw() {
         ctx.clearRect(0, 0, w, h);
         const step = 44;
         for (let x = 20; x < w; x += step) {
           for (let y = 20; y < h; y += step) {
-            const dx = mx - x, dy = my - y;
-            const dist = Math.hypot(dx, dy);
-            const active = dist < 180;
-            const glow = active ? (1 - dist / 180) : 0;
-
+            const dx = mx - x, dy = my - y, dist = Math.hypot(dx, dy);
+            const active = dist < 175, glow = active ? (1 - dist / 175) : 0;
             ctx.fillStyle = active ? `rgba(207, 185, 145, ${0.18 + glow * 0.5})` : 'rgba(255,255,255,0.06)';
-            ctx.beginPath();
-            ctx.arc(x, y, active ? 2.2 : 1.2, 0, Math.PI * 2);
-            ctx.fill();
-
+            ctx.beginPath(); ctx.arc(x, y, active ? 2.2 : 1.2, 0, Math.PI * 2); ctx.fill();
             if (active && dist > 8) {
               const ang = Math.atan2(dy, dx);
               ctx.strokeStyle = `rgba(56, 189, 248, ${glow * 0.45})`;
               ctx.lineWidth = 1.1;
-              ctx.beginPath();
-              ctx.moveTo(x, y);
-              ctx.lineTo(x + Math.cos(ang) * 14 * glow, y + Math.sin(ang) * 14 * glow);
-              ctx.stroke();
+              ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(ang) * 14 * glow, y + Math.sin(ang) * 14 * glow); ctx.stroke();
             }
           }
         }
@@ -1113,218 +941,239 @@
 
     function switchHeroPreview(mode) {
       const img = document.getElementById('hero-preview-img');
-      const bTwin = document.getElementById('hero-btn-twin');
-      const bWrist = document.getElementById('hero-btn-wrist');
-      if (mode === 'twin') {
-        img.src = 'assets/images/isaacsim_articulation.png';
-        bTwin.className = 'px-2.5 py-1 rounded bg-white text-black font-bold';
-        bWrist.className = 'px-2.5 py-1 rounded bg-[#1a1a1d] text-[#a8a8ad] hover:text-white';
-      } else {
-        img.src = 'assets/images/wrist_adapter_assembly.png';
-        bWrist.className = 'px-2.5 py-1 rounded bg-[#CFB991] text-black font-bold';
-        bTwin.className = 'px-2.5 py-1 rounded bg-[#1a1a1d] text-[#a8a8ad] hover:text-white';
+      const map = { twin: 'assets/images/isaacsim_articulation.png', teleop: 'assets/images/teleop_demo.gif', vhacd: 'assets/images/cad_collision_mesh.png' };
+      img.src = map[mode];
+      ['twin','teleop','vhacd'].forEach(k => {
+        document.getElementById(`hero-btn-${k}`).className = k === mode
+          ? 'px-2.5 py-1 rounded bg-white text-black font-bold'
+          : 'px-2.5 py-1 rounded bg-[#1a1a1d] text-[#a8a8ad] hover:text-white';
+      });
+    }
+
+    // Active Head Gaze SVG Updater
+    function updateHeadGaze() {
+      const pan = Number(document.getElementById('hd-pan-sl').value);
+      const tilt = Number(document.getElementById('hd-tilt-sl').value);
+      document.getElementById('hd-pan-val').innerText = `${pan}°`;
+      document.getElementById('hd-tilt-val').innerText = `${tilt}°`;
+      document.getElementById('svg-head-unit').setAttribute('transform', `translate(260, 48) rotate(${pan * 0.6})`);
+
+      const cx = 260 + pan * 1.9;
+      const cy = 172 + (tilt + 35) * 1.1;
+      const rx = 110 + Math.abs(tilt + 35) * 0.4;
+      const el = document.getElementById('head-fov-ellipse');
+      el.setAttribute('cx', cx);
+      el.setAttribute('cy', cy);
+      el.setAttribute('rx', rx);
+      document.getElementById('head-ray-left').setAttribute('x2', cx - rx);
+      document.getElementById('head-ray-left').setAttribute('y2', cy);
+      document.getElementById('head-ray-right').setAttribute('x2', cx + rx);
+      document.getElementById('head-ray-right').setAttribute('y2', cy);
+
+      const cov = Math.max(48, Math.round(98 - Math.abs(pan) * 0.45 - Math.abs(tilt + 35) * 0.9));
+      const badge = document.getElementById('head-cov-badge');
+      badge.innerText = `${cov}% Workspace Lock`;
+      badge.className = cov >= 85
+        ? 'px-3 py-1 rounded-full bg-[#30D158]/15 text-[#30D158] font-mono text-xs font-bold'
+        : 'px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 font-mono text-xs font-bold';
+    }
+
+    // Real Head Camera Mounter STL Viewer
+    (function initHeadStl() {
+      const container = document.getElementById('head-stl-canvas');
+      const scene = new THREE.Scene();
+      const cam = new THREE.PerspectiveCamera(44, container.clientWidth / container.clientHeight, 0.1, 1000);
+      cam.position.set(140, 110, 150);
+      const renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setClearColor(0x09090b);
+      container.appendChild(renderer.domElement);
+      const ctrl = new THREE.OrbitControls(cam, renderer.domElement);
+      ctrl.enableDamping = true;
+      scene.add(new THREE.AmbientLight(0xffffff, 0.65));
+      const d = new THREE.DirectionalLight(0xcfb991, 1.15); d.position.set(120, 160, 100); scene.add(d);
+      const d2 = new THREE.DirectionalLight(0x38bdf8, 0.6); d2.position.set(-120, 40, -100); scene.add(d2);
+
+      let headMesh;
+      new THREE.STLLoader().load(
+        encodeURI('../SIMULATION/Bimanual Platform Final Draft_D415 Camera Mounter.STL'),
+        geom => {
+          geom.center();
+          const b = new THREE.Box3().setFromBufferAttribute(geom.attributes.position);
+          const sz = new THREE.Vector3(); b.getSize(sz);
+          const sc = 95 / (Math.max(sz.x, sz.y, sz.z) || 1);
+          headMesh = new THREE.Mesh(geom, new THREE.MeshStandardMaterial({ color: 0xcfb991, metalness: 0.45, roughness: 0.35 }));
+          headMesh.scale.set(sc, sc, sc);
+          headMesh.rotation.x = -Math.PI / 2;
+          scene.add(headMesh);
+        },
+        undefined,
+        () => {
+          headMesh = new THREE.Mesh(new THREE.BoxGeometry(60, 50, 70), new THREE.MeshStandardMaterial({ color: 0xcfb991, wireframe: true }));
+          scene.add(headMesh);
+        }
+      );
+
+      (function anim() {
+        requestAnimationFrame(anim);
+        if (headMesh) headMesh.rotation.z += 0.004;
+        ctrl.update();
+        renderer.render(scene, cam);
+      })();
+      window.addEventListener('resize', () => {
+        if (!container.clientWidth) return;
+        cam.aspect = container.clientWidth / container.clientHeight;
+        cam.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+      });
+    })();
+
+    // EMA Retargeting Canvas Playground
+    let emaAlpha = 0.85;
+    function setEmaAlpha(a) {
+      document.getElementById('ema-slider').value = a;
+      updateEmaAlpha(a);
+    }
+    function updateEmaAlpha(a) {
+      emaAlpha = Number(a);
+      document.getElementById('ema-val').innerText = emaAlpha.toFixed(2);
+      document.getElementById('ema-jitter').innerText = `${(0.18 + emaAlpha * 0.25).toFixed(2)} mm`;
+      document.getElementById('ema-lag').innerText = `${(1.2 + (1 - emaAlpha) * 14.0).toFixed(1)} ms`;
+      const badge = document.getElementById('ema-badge');
+      badge.innerText = Math.abs(emaAlpha - 0.85) < 0.02 ? 'α = 0.85 (Hand Spec)' : Math.abs(emaAlpha - 0.75) < 0.02 ? 'α = 0.75 (Arm Spec)' : `α = ${emaAlpha.toFixed(2)}`;
+    }
+    (function initEmaCanvas() {
+      const c = document.getElementById('ema-canvas');
+      const ctx = c.getContext('2d');
+      let tOff = 0;
+      function draw() {
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+        ctx.lineWidth = 1;
+        for (let y = 35; y < c.height; y += 35) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(c.width, y); ctx.stroke(); }
+
+        // Raw Noisy Vision Pro Signal
+        ctx.strokeStyle = 'rgba(168,168,173,0.45)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        let prev = c.height / 2;
+        const smoothed = [];
+        for (let x = 0; x < c.width; x += 4) {
+          const base = c.height / 2 + Math.sin(x * 0.022 + tOff) * 48;
+          const noise = Math.sin(x * 0.45 + tOff * 4) * 13 + Math.cos(x * 0.8 - tOff * 3) * 8;
+          const rawY = base + noise;
+          x === 0 ? ctx.moveTo(x, rawY) : ctx.lineTo(x, rawY);
+          prev = emaAlpha * rawY + (1 - emaAlpha) * prev;
+          smoothed.push([x, prev]);
+        }
+        ctx.stroke();
+
+        // Smoothed Retargeted Output
+        ctx.strokeStyle = '#CFB991';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        smoothed.forEach(([x, y], i) => i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y));
+        ctx.stroke();
+
+        // Legend
+        ctx.font = '11px monospace';
+        ctx.fillStyle = '#a8a8ad'; ctx.fillText('— Raw Apple Vision Pro (90 Hz)', 14, 20);
+        ctx.fillStyle = '#CFB991'; ctx.fillText('— Filtered Output (Pinocchio + EMA)', 250, 20);
+
+        tOff += 0.03;
+        requestAnimationFrame(draw);
       }
-    }
+      draw();
+    })();
 
-    // 3. Interactive Principle Widget A: Camera Tilt (0 to 22 deg)
-    function setTiltAngle(deg) {
-      document.getElementById('tilt-slider').value = deg;
-      updateTiltWidget(deg);
-    }
-    function updateTiltWidget(deg) {
-      deg = Number(deg);
-      document.getElementById('tilt-val').innerText = `${deg}°`;
-      document.getElementById('svg-cam-group').setAttribute('transform', `translate(135, 76) rotate(${deg})`);
-
-      const vis = Math.min(99.5, Math.max(36, 36 + deg * 4.15 - (deg > 15 ? (deg - 15) * 3.8 : 0))).toFixed(1);
-      const clr = Math.max(8, Math.round(44 - deg * 1.15));
-
-      document.getElementById('vis-pct').innerText = `${vis}%`;
-      document.getElementById('vis-bar').style.width = `${vis}%`;
-      document.getElementById('clr-mm').innerText = `${clr} mm`;
-      document.getElementById('clr-bar').style.width = `${Math.min(100, clr * 2.2)}%`;
-
-      const dot = document.getElementById('svg-contact-dot');
-      const badge = document.getElementById('tilt-badge');
-      const verdict = document.getElementById('tilt-verdict');
-
-      if (deg >= 14 && deg <= 16) {
-        dot.setAttribute('fill', '#30D158');
-        badge.innerText = `${deg}° Optimal`;
-        badge.className = 'px-3 py-1 rounded-full bg-[#30D158]/15 text-[#30D158] font-mono text-xs font-bold';
-        verdict.innerText = 'Recommended baseline (Part 5): 98.2% fingertip contact patch coverage while preserving 28 mm clearance over flat worktables.';
-      } else if (deg < 10) {
-        dot.setAttribute('fill', '#f43f5e');
-        badge.innerText = `${deg}° Occluded`;
-        badge.className = 'px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 font-mono text-xs font-bold';
-        verdict.innerText = 'Too shallow: robotic palm & proximal phalanges block fingertip grasp zones during precision pinch.';
-      } else if (deg > 18) {
-        dot.setAttribute('fill', '#F59E0B');
-        badge.innerText = `${deg}° Low Clearance`;
-        badge.className = 'px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 font-mono text-xs font-bold';
-        verdict.innerText = 'Steep interference risk: lower shroud dips below wrist envelope during low-altitude tabletop grasps.';
-      } else {
-        dot.setAttribute('fill', '#38BDF8');
-        badge.innerText = `${deg}° Transition`;
-        badge.className = 'px-3 py-1 rounded-full bg-[#38BDF8]/15 text-[#38BDF8] font-mono text-xs font-bold';
-        verdict.innerText = 'Balanced field of view; 15° maximizes unobstructed fingertip observation with safe worktable clearance.';
-      }
-    }
-
-    // 4. Interactive Principle Widget B: Shoulder Span
-    function setSpanValue(mm) {
-      document.getElementById('span-slider').value = mm;
-      updateSpanWidget(mm);
-    }
-    function updateSpanWidget(mm) {
-      mm = Number(mm);
-      document.getElementById('span-val').innerText = `${mm} mm`;
-      const halfPx = (mm - 200) * 0.14;
-      const lx = 200 - halfPx, rx = 260 + halfPx;
-
-      document.getElementById('svg-l-tube').setAttribute('x2', lx);
-      document.getElementById('svg-l-flange').setAttribute('cx', lx);
-      document.getElementById('svg-l-reach').setAttribute('cx', lx);
-
-      document.getElementById('svg-r-tube').setAttribute('x2', rx);
-      document.getElementById('svg-r-flange').setAttribute('cx', rx);
-      document.getElementById('svg-r-reach').setAttribute('cx', rx);
-
-      const overlap = Math.max(48, Math.min(98, Math.round(98 - Math.abs(mm - 560) * 0.12)));
-      const elbow = Math.max(40, Math.round((mm - 340) * 0.56));
-      document.getElementById('ovl-pct').innerText = `${overlap}%`;
-      document.getElementById('ovl-bar').style.width = `${overlap}%`;
-      document.getElementById('elb-val').innerText = elbow < 90 ? `Tight (${elbow} mm)` : `Safe (${elbow} mm)`;
-      document.getElementById('elb-bar').style.width = `${Math.min(100, elbow * 0.45)}%`;
-
-      const badge = document.getElementById('span-badge');
-      badge.innerText = mm === 600 ? '600 mm Design' : `${mm} mm Custom`;
-    }
-
-    // 5. Real SolidWorks STL 5-Step Assembly Stepper (with procedural fallback)
+    // =========================================================
+    // UNIFIED 1:1 RATIO SOLIDWORKS STL ASSEMBLY STEPPER
+    // Shared SolidWorks Origin (~[1610, 950, 1020] mm) & Uniform Scale
+    // =========================================================
     const assemblySteps = [
-      { title: '1. UR5e Tool Flange Reference', desc: 'Baseline ISO 9409-1-50-4-M6 mechanical tool flange featuring four M6 tapped holes on a Ø 50 mm circle and a Ø 6 mm locating bore.' },
-      { title: '2. Mount Flange Adapter (L_adapter_2.1)', desc: 'Press-fit the Ø 6.0 mm H7 hardened steel dowel pin, mate the adapter boss, and torque 4× M6×12 Class 12.9 screws to 8.0 N·m.' },
-      { title: '3. Install 15° D405 Camera Cradle (Part 5)', desc: 'PA12-CF 100%-infill printed cradle angled at 15.0° downward, fitted with M3×4 mm brass heat-set inserts (>1,200 N pull-out retention).' },
-      { title: '4. Seat Intel RealSense D405 Optics', desc: 'Insert the D405 macro camera inside the 2 mm recessed protective shroud and secure with M3×8 screws and strain-relieved USB-C.' },
-      { title: '5. Mate DG-5F-S 20-DoF Hand', desc: 'Seat the Tesollo DG-5F-S circular boss into the adapter pocket, route XT30 + Fast Ethernet internally, and torque 4× M3×10 bolts to 1.2 N·m.' }
+      { title: '1. UR5e Arm & ISO Tool Flange', desc: 'SolidWorks UR5e forearm & wrist mesh in millimeter assembly coordinates ending at the ISO 9409-1-50-4-M6 flange.' },
+      { title: '2. Mount Tool Flange Adapter (L_adapter_2.1)', desc: 'Machined 6061-T6 / PA12-CF adapter aligned with Ø 6.0 mm H7 dowel pin and 4× M6×12 bolts torqued to 8.0 N·m.' },
+      { title: '3. Install 15° Camera Cradle', desc: 'Compact PA12-CF camera cradle seated cleanly on the adapter top shelf with M3×4 mm brass heat-set inserts.' },
+      { title: '4. Seat RealSense D405 Macro Camera', desc: 'Actual 42×42×23 mm D405 module recessed 2 mm inside the protective cradle shroud — rendered at exact 1:1 scale.' },
+      { title: '5. Mate Tesollo DG-5F-S 20-DoF Hand', desc: '191×218×58 mm 5-finger anthropomorphic hand mated flush to the adapter pocket with internal cable passthrough.' }
     ];
     let currentStep = 4;
-    let explodeFactor = 0.35;
-    let stepperParts = [];
+    let explodeFactor = 0.0;
+    let stepperEntries = [];
 
     (function initStlStepper() {
       const container = document.getElementById('stl-stepper-canvas');
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, 0.1, 1000);
-      camera.position.set(170, 120, 195);
+      camera.position.set(130, 85, 165);
 
       const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
       renderer.setSize(container.clientWidth, container.clientHeight);
-      renderer.setPixelRatio(window.devicePixelRatio);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       container.appendChild(renderer.domElement);
 
       const controls = new THREE.OrbitControls(camera, renderer.domElement);
       controls.enableDamping = true;
-      controls.target.set(0, 15, 0);
+      controls.target.set(0, 12, 0);
 
-      scene.add(new THREE.AmbientLight(0xffffff, 0.55));
-      const keyLight = new THREE.DirectionalLight(0xfff0d4, 1.15);
-      keyLight.position.set(150, 200, 150);
-      scene.add(keyLight);
-      const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.7);
-      rimLight.position.set(-150, 80, -120);
-      scene.add(rimLight);
-
-      const grid = new THREE.GridHelper(280, 14, 0x33333a, 0x1a1a1f);
-      grid.position.y = -75;
+      scene.add(new THREE.AmbientLight(0xffffff, 0.58));
+      const k = new THREE.DirectionalLight(0xfff0d4, 1.15); k.position.set(160, 220, 160); scene.add(k);
+      const r = new THREE.DirectionalLight(0x38bdf8, 0.7); r.position.set(-160, 80, -140); scene.add(r);
+      const grid = new THREE.GridHelper(280, 16, 0x33333a, 0x1a1a1f);
+      grid.position.y = -70;
       scene.add(grid);
 
-      const rootGroup = new THREE.Group();
-      scene.add(rootGroup);
+      const root = new THREE.Group();
+      scene.add(root);
 
+      // All 5 STL files share SolidWorks world origin (~[1610, 960, 1020] mm).
+      // Applying ONE uniform global scale (0.16) keeps 100% authentic 1:1 proportions!
+      const UNIFORM_SCALE = 0.16;
+      const ORIGIN = [1610, 960, 1020];
       const stlDefs = [
-        { url: encodeURI('../CAMERA ADAPTER/Camera_adapter_assembly_c01 - Camera_adapter_assembly-1 ur5-1.STL'), color: 0x64748b, baseOffset: -55, stepIdx: 0 },
-        { url: encodeURI('../CAMERA ADAPTER/Camera_adapter_assembly_c01 - L_adapter_2.1-1.STL'), color: 0xcfb991, baseOffset: -20, stepIdx: 1 },
-        { url: encodeURI('../CAMERA ADAPTER/Camera_adapter_assembly_c01 - L_adapter_2.1_camera_cradle-1.STL'), color: 0x38bdf8, baseOffset: 10, stepIdx: 2 },
-        { url: encodeURI('../CAMERA ADAPTER/Camera_adapter_assembly_c01 - RealSense_D405-1.STL'), color: 0x30d158, baseOffset: 38, stepIdx: 3 },
-        { url: encodeURI('../CAMERA ADAPTER/Camera_adapter_assembly_c01 - Camera_adapter_assembly-1 dg5fs_right-1.STL'), color: 0xe2e8f0, baseOffset: 68, stepIdx: 4 }
+        { url: encodeURI('../CAMERA ADAPTER/Camera_adapter_assembly_c01 - Camera_adapter_assembly-1 ur5-1.STL'), color: 0x64748b, expVec: [0, -1, 0], stepIdx: 0 },
+        { url: encodeURI('../CAMERA ADAPTER/Camera_adapter_assembly_c01 - L_adapter_2.1-1.STL'), color: 0xcfb991, expVec: [0, 0.1, 0], stepIdx: 1 },
+        { url: encodeURI('../CAMERA ADAPTER/Camera_adapter_assembly_c01 - L_adapter_2.1_camera_cradle-1.STL'), color: 0x38bdf8, expVec: [0, -0.35, -1], stepIdx: 2 },
+        { url: encodeURI('../CAMERA ADAPTER/Camera_adapter_assembly_c01 - RealSense_D405-1.STL'), color: 0x30d158, expVec: [0, -0.45, -1.7], stepIdx: 3 },
+        { url: encodeURI('../CAMERA ADAPTER/Camera_adapter_assembly_c01 - Camera_adapter_assembly-1 dg5fs_right-1.STL'), color: 0xe2e8f0, expVec: [0, 1.1, 0], stepIdx: 4 }
       ];
 
-      // Build clean procedural fallback components immediately so it's never blank
-      function createFallbackPart(def) {
-        let geom;
-        if (def.stepIdx === 0) geom = new THREE.CylinderGeometry(31, 34, 24, 32);
-        else if (def.stepIdx === 1) geom = new THREE.CylinderGeometry(30, 30, 14, 32);
-        else if (def.stepIdx === 2) geom = new THREE.BoxGeometry(46, 30, 32);
-        else if (def.stepIdx === 3) geom = new THREE.BoxGeometry(40, 22, 20);
-        else geom = new THREE.BoxGeometry(44, 72, 26);
-
-        const mesh = new THREE.Mesh(geom, new THREE.MeshStandardMaterial({ color: def.color, metalness: 0.45, roughness: 0.35 }));
-        mesh.userData = { def, isFallback: true };
-        return mesh;
-      }
-
       const loader = new THREE.STLLoader();
-      let loadedStlCount = 0;
+      let loaded = 0;
 
       stlDefs.forEach(def => {
-        const fb = createFallbackPart(def);
-        fb.position.y = def.baseOffset;
-        rootGroup.add(fb);
-        stepperParts.push(fb);
-
         loader.load(def.url, geometry => {
-          geometry.center();
-          const box = new THREE.Box3().setFromBufferAttribute(geometry.attributes.position);
-          const size = new THREE.Vector3();
-          box.getSize(size);
-          const maxDim = Math.max(size.x, size.y, size.z) || 1;
-          const scale = (def.stepIdx === 4 ? 95 : def.stepIdx === 0 ? 75 : 52) / maxDim;
-
+          // Shift vertices around unified SolidWorks origin WITHOUT calling geometry.center()
+          geometry.translate(-ORIGIN[0], -ORIGIN[1], -ORIGIN[2]);
           const mesh = new THREE.Mesh(
             geometry,
-            new THREE.MeshStandardMaterial({ color: def.color, metalness: 0.55, roughness: 0.32 })
+            new THREE.MeshStandardMaterial({ color: def.color, metalness: 0.55, roughness: 0.34 })
           );
-          mesh.scale.set(scale, scale, scale);
-          mesh.userData = { def, isFallback: false };
-          rootGroup.remove(fb);
-          const idx = stepperParts.indexOf(fb);
-          if (idx !== -1) stepperParts[idx] = mesh;
-          rootGroup.add(mesh);
-          loadedStlCount++;
-          document.getElementById('stl-source-note').innerText = `SolidWorks CAD Loaded (${loadedStlCount}/5 STL meshes) • Drag to rotate`;
+          mesh.scale.set(UNIFORM_SCALE, UNIFORM_SCALE, UNIFORM_SCALE);
+          root.add(mesh);
+          stepperEntries.push({ mesh, def });
+          loaded++;
+          document.getElementById('stl-source-note').innerText = `1:1 SolidWorks Assembly (${loaded}/5 STL meshes) • Drag to rotate`;
           refreshStepperPositions();
         }, undefined, () => {
-          if (loadedStlCount === 0) {
-            document.getElementById('stl-source-note').innerText = 'Interactive CAD Stack (Full .STL meshes load over HTTP / GitHub Pages)';
-          }
+          document.getElementById('stl-source-note').innerText = 'STL CAD loads automatically on GitHub Pages / HTTP server';
         });
       });
 
       window.refreshStepperPositions = function() {
-        stepperParts.forEach(p => {
-          const d = p.userData.def;
-          p.visible = d.stepIdx <= currentStep;
-          p.position.y = d.baseOffset * (0.45 + explodeFactor * 1.15);
-          if (d.stepIdx === 2 || d.stepIdx === 3) {
-            p.position.z = 26 + explodeFactor * 28;
-          } else {
-            p.position.z = 0;
-          }
+        const dist = explodeFactor * 35;
+        stepperEntries.forEach(({ mesh, def }) => {
+          mesh.visible = def.stepIdx <= currentStep;
+          mesh.position.set(def.expVec[0] * dist, def.expVec[1] * dist, def.expVec[2] * dist);
         });
       };
 
-      refreshStepperPositions();
-
-      function animate() {
-        requestAnimationFrame(animate);
-        rootGroup.rotation.y += 0.0025;
+      (function anim() {
+        requestAnimationFrame(anim);
+        root.rotation.y += 0.0022;
         controls.update();
         renderer.render(scene, camera);
-      }
-      animate();
-
+      })();
       window.addEventListener('resize', () => {
         if (!container.clientWidth) return;
         camera.aspect = container.clientWidth / container.clientHeight;
@@ -1336,17 +1185,14 @@
     function setAssemblyStep(idx) {
       currentStep = idx;
       for (let i = 0; i < 5; i++) {
-        const pill = document.getElementById(`step-pill-${i}`);
-        pill.className = i === idx
+        document.getElementById(`step-pill-${i}`).className = i === idx
           ? 'flex-1 py-2 rounded-lg bg-[#CFB991] text-black font-bold'
-          : i < idx
-            ? 'flex-1 py-2 rounded-lg bg-[#CFB991]/20 text-[#CFB991] font-bold'
-            : 'flex-1 py-2 rounded-lg bg-[#25252a] text-[#a8a8ad] hover:text-white font-bold';
+          : i < idx ? 'flex-1 py-2 rounded-lg bg-[#CFB991]/20 text-[#CFB991] font-bold' : 'flex-1 py-2 rounded-lg bg-[#25252a] text-[#a8a8ad] hover:text-white font-bold';
       }
       const s = assemblySteps[idx];
       document.getElementById('stl-step-title').innerText = s.title;
       document.getElementById('stl-step-desc').innerText = s.desc;
-      document.getElementById('stl-step-badge').innerText = `STEP ${idx + 1} / 5 • ${idx === 4 ? 'COMPLETE STACK' : 'ASSEMBLY IN PROGRESS'}`;
+      document.getElementById('stl-step-badge').innerText = `STEP ${idx + 1} / 5 • 1:1 PHYSICAL ASSEMBLY`;
       document.getElementById('btn-step-next').innerText = idx === 4 ? 'Restart ↺' : 'Next →';
       if (window.refreshStepperPositions) window.refreshStepperPositions();
     }
@@ -1358,192 +1204,98 @@
       if (window.refreshStepperPositions) window.refreshStepperPositions();
     }
 
-    // 6. Revision Coverflow
-    const revisions = [
-      { title: 'Part 5 — 15° Downward Wrist Cradle', tag: '98.2% Contact Visibility', desc: 'Production PA12-CF print (100% rectilinear infill, annealed 80°C for 6 h). Maintains 28 mm table clearance during horizontal grasps.', file: 'SIMULATION/PRINTS/Part5^Camera_adapter_assembly_1_c15.STL (279.6 KB)', url: '../SIMULATION/PRINTS/Part5%5ECamera_adapter_assembly_1_c15.STL' },
-      { title: 'Part 1 — 20° Steep Downward Cradle', tag: 'High-Tilt Evaluation', desc: 'Captures 99.5% fingertip area but exhibits low table clearance (9 mm) at steep negative wrist pitches.', file: 'SIMULATION/PRINTS/Part1^Camera_adapter_assembly_1_c20.STL (282.7 KB)', url: '../SIMULATION/PRINTS/Part1%5ECamera_adapter_assembly_1_c20.STL' },
-      { title: 'Part 2 — 10° Moderate Downward Cradle', tag: '22% Distal Occlusion', desc: 'Intermediate revision with ample clearance (33 mm) but slightly clipped distal thumb tip sightlines.', file: 'SIMULATION/PRINTS/Part2^Camera_adapter_assembly_1_c10.STL (276.8 KB)', url: '../SIMULATION/PRINTS/Part2%5ECamera_adapter_assembly_1_c10.STL' },
-      { title: 'Part 3 — 10° Lateral Offset Cradle (Lc10)', tag: 'Asymmetric Handover', desc: 'Laterally canted camera bracket evaluated for side-by-side dual-arm object handovers.', file: 'SIMULATION/PRINTS/Part3^Camera_adapter_assembly_1_Lc10.STL (276.6 KB)', url: '../SIMULATION/PRINTS/Part3%5ECamera_adapter_assembly_1_Lc10.STL' },
-      { title: 'Part 4 — 0° Coplanar Reference (Lc0)', tag: 'Baseline Mount', desc: 'Zero-pitch coplanar reference mount used in ablation studies comparing 15° tilt vs. standard parallel camera mounting.', file: 'SIMULATION/PRINTS/Part4^Camera_adapter_assembly_1_Lc0.STL (276.6 KB)', url: '../SIMULATION/PRINTS/Part4%5ECamera_adapter_assembly_1_Lc0.STL' },
-      { title: 'Head Unit — RealSense D415 Neck Mounter', tag: 'Global Workspace Camera', desc: 'Servo-actuated neck mount positioning the RealSense D415 overhead RGB-D camera inside an aerodynamic protective shroud.', file: 'SIMULATION/Bimanual Platform Final Draft_D415 Camera Mounter.STL (186.2 KB)', url: '../SIMULATION/Bimanual%20Platform%20Final%20Draft_D415%20Camera%20Mounter.STL' }
-    ];
-    let currentRev = 0;
-
-    function selectRevision(idx) {
-      currentRev = idx;
-      for (let i = 0; i < revisions.length; i++) {
-        const el = document.getElementById(`rev-tab-${i}`);
-        el.className = i === idx
-          ? 'p-3 rounded-xl border border-[#CFB991] bg-[#CFB991]/15 text-white font-bold text-left transition'
-          : 'p-3 rounded-xl card-surface hover:border-[#555] text-[#a8a8ad] text-left transition';
-      }
-      const r = revisions[idx];
-      document.getElementById('rev-title').innerText = r.title;
-      document.getElementById('rev-tag').innerText = r.tag;
-      document.getElementById('rev-desc').innerText = r.desc;
-      document.getElementById('rev-file').innerText = `File: ${r.file}`;
-      document.getElementById('rev-download').href = r.url;
-    }
-    function nextRevision() { selectRevision((currentRev + 1) % revisions.length); }
-    function prevRevision() { selectRevision((currentRev + revisions.length - 1) % revisions.length); }
-
-    function openStlModal() {
-      const r = revisions[currentRev];
-      document.getElementById('modal-title').innerText = `${r.title} • Interactive 3D CAD`;
-      const body = document.getElementById('modal-body');
-      body.innerHTML = '<div id="modal-stl-canvas" class="w-full h-full"></div>';
-      document.getElementById('lightbox-modal').classList.remove('hidden');
-
-      setTimeout(() => {
-        const c = document.getElementById('modal-stl-canvas');
-        const scene = new THREE.Scene();
-        const cam = new THREE.PerspectiveCamera(45, c.clientWidth / c.clientHeight, 0.1, 1000);
-        cam.position.set(110, 90, 110);
-        const ren = new THREE.WebGLRenderer({ antialias: true });
-        ren.setSize(c.clientWidth, c.clientHeight);
-        ren.setClearColor(0x0b0b0c);
-        c.appendChild(ren.domElement);
-        const ctrl = new THREE.OrbitControls(cam, ren.domElement);
-        scene.add(new THREE.AmbientLight(0xffffff, 0.65));
-        const d1 = new THREE.DirectionalLight(0xcfb991, 1.1);
-        d1.position.set(80, 120, 80);
-        scene.add(d1);
-
-        new THREE.STLLoader().load(r.url, geom => {
-          geom.center();
-          const b = new THREE.Box3().setFromBufferAttribute(geom.attributes.position);
-          const sz = new THREE.Vector3();
-          b.getSize(sz);
-          const sc = 75 / (Math.max(sz.x, sz.y, sz.z) || 1);
-          const m = new THREE.Mesh(geom, new THREE.MeshStandardMaterial({ color: 0xcfb991, metalness: 0.45, roughness: 0.35 }));
-          m.scale.set(sc, sc, sc);
-          scene.add(m);
-        }, undefined, () => {
-          const fb = new THREE.Mesh(new THREE.BoxGeometry(50, 34, 28), new THREE.MeshStandardMaterial({ color: 0xcfb991, wireframe: true }));
-          scene.add(fb);
-        });
-
-        (function loop() {
-          if (document.getElementById('lightbox-modal').classList.contains('hidden')) return;
-          requestAnimationFrame(loop);
-          ctrl.update();
-          ren.render(scene, cam);
-        })();
-      }, 40);
-    }
-
     function openMediaModal(type, src, title) {
       document.getElementById('modal-title').innerText = title;
       const body = document.getElementById('modal-body');
-      if (type === 'video') {
-        body.innerHTML = `<video src="${src}" controls autoplay loop class="w-full h-full object-contain"></video>`;
-      } else {
-        body.innerHTML = `<img src="${src}" class="w-full h-full object-contain p-2" />`;
-      }
+      body.innerHTML = type === 'video'
+        ? `<video src="${src}" controls autoplay loop class="w-full h-full object-contain"></video>`
+        : `<img src="${src}" class="w-full h-full object-contain p-2" />`;
       document.getElementById('lightbox-modal').classList.remove('hidden');
     }
-
     function closeLightbox() {
       document.getElementById('lightbox-modal').classList.add('hidden');
       document.getElementById('modal-body').innerHTML = '';
     }
 
-    // 7. Interactive Clickable Full-Body 3D Workstation Simulator (Raycasting + Explode + STL Bridge)
+    // =========================================================
+    // FULL-BODY 3D PROPORTIONAL CLICKABLE ROBOT + INSPECTOR
+    // Scale: 1 unit = 1.00 m
+    // =========================================================
     let fullRobotRefs = {};
     let fullCam, fullControls, fullSceneMaterials = [];
     let partMeshMap = { base: [], column: [], torso: [], head: [], arms: [], wrist: [], hands: [], power: [] };
-    let selectedPartId = 'wrist';
+    let selectedPartId = 'head';
     let hoveredPartId = null;
     let camLerpActive = false;
-    let desiredCamPos = new THREE.Vector3(1.55, 1.65, 1.95);
-    let desiredTgtPos = new THREE.Vector3(0, 0.95, 0);
+    let desiredCamPos = new THREE.Vector3(1.65, 1.65, 2.05);
+    let desiredTgtPos = new THREE.Vector3(0, 0.92, 0);
     let robotExploded = false;
 
     const partCatalog = {
       full: {
-        badge: 'COMPLETE PLATFORM • 52-DoF',
-        cadTag: '8 SUBSYSTEMS',
+        badge: 'COMPLETE HUMANOID • 54-DoF', cadTag: 'FULL PLATFORM',
         title: 'DexBimanual Full Workstation',
-        desc: 'Integrated dual-arm humanoid testbed standing 1,650 mm tall on a 800×800 mm Mic-6 ground chassis. Click any component directly on the 3D robot to inspect specs and CAD.',
-        specs: [['FOOTPRINT', '800 × 800 mm'], ['TOTAL HEIGHT', '1,650 mm'], ['SHOULDER SPAN', '600 mm'], ['CONTROL BUS', '500 Hz Ethernet']],
-        cam: [[1.65, 1.68, 2.05], [0, 0.92, 0]],
-        stlUrl: null
+        desc: 'Proportional 1,650 mm humanoid workstation combining mobile Mic-6 chassis, 900 mm column, 600 mm torso shoulders, 2-DoF head, dual UR5e arms, and 20-DoF hands.',
+        specs: [['FOOTPRINT', '800 × 800 mm'], ['TOTAL HEIGHT', '1,650 mm'], ['SHOULDER SPAN', '600 mm'], ['TELEOP / SIM', '90 Hz → 500 Hz']],
+        cam: [[1.65, 1.65, 2.05], [0, 0.92, 0]]
       },
       base: {
-        badge: 'SUBSYSTEM 01 • CHASSIS',
-        cadTag: 'CNC MIC-6 PLATE',
+        badge: 'SUBSYSTEM 01 • CHASSIS', cadTag: 'MIC-6 ALUMINUM',
         title: 'Mobile Optical Ground Baseplate',
-        desc: 'Precision-ground Mic-6 cast aluminum plate with an M6 optical grid (25 mm pitch), four carry handles, and four Footmaster GD-80F leveling casters rated for 2,000 kg total static load.',
-        specs: [['DIMENSIONS', '800 × 800 × 25.4 mm'], ['FLATNESS', '±0.10 mm'], ['CASTERS', '4× Footmaster GD-80F'], ['TORQUE', '45 N·m Lock Nut']],
-        cam: [[1.15, 0.72, 1.25], [0, 0.12, 0]],
-        stlUrl: null
+        desc: '800×800×25.4 mm precision cast aluminum plate with M6 optical grid (25 mm pitch), four carry handles, and four Footmaster GD-80F leveling casters.',
+        specs: [['DIMENSIONS', '800 × 800 × 25.4 mm'], ['FLATNESS', '±0.10 mm'], ['CASTERS', '4× GD-80F (2000 kg)'], ['GRID', 'M6 @ 25 mm']],
+        cam: [[1.15, 0.72, 1.25], [0, 0.12, 0]]
       },
       column: {
-        badge: 'SUBSYSTEM 02 • MAST',
-        cadTag: '6005-T5 EXTRUSION',
+        badge: 'SUBSYSTEM 02 • TORSO MAST', cadTag: '6005-T5 EXTRUSION',
         title: 'Vertical Torso Column &amp; Grab Rails',
-        desc: 'Heavy-wall 160×160×900 mm structural mast bolted through a 300×300 mm base flange with eight triangular gussets and dual Ø 25 mm stainless safety grab rails.',
-        specs: [['MAST PROFILE', '160 × 160 × 900 mm'], ['GUSSETS', '8× 6061-T6 Brackets'], ['SAFETY RAILS', 'Dual Ø 25 mm Steel'], ['FASTENERS', '8× M8 @ 24.5 N·m']],
-        cam: [[1.05, 0.92, 1.15], [0, 0.56, -0.04]],
-        stlUrl: null
+        desc: '160×160×900 mm structural mast secured by 8× gussets on a 300×300 mm base flange, with dual Ø 25 mm stainless steel safety grab rails.',
+        specs: [['MAST PROFILE', '160 × 160 × 900 mm'], ['GUSSETS', '8× 6061-T6'], ['GRAB RAILS', 'Dual Ø 25 mm'], ['BOLT TORQUE', '24.5 N·m']],
+        cam: [[1.05, 0.92, 1.15], [0, 0.56, -0.04]]
       },
       torso: {
-        badge: 'SUBSYSTEM 03 • GANTRY',
-        cadTag: '6061-T6 WELDMENT',
-        title: 'Upper Chest Box &amp; 600 mm Shoulders',
-        desc: 'Welded 240×240×280 mm upper torso enclosure with dual Ø 120 mm lateral cantilever tubes angled 15° forward yaw, spacing left/right UR5e bases at an anthropomorphic 600 mm span.',
-        specs: [['CHEST BOX', '240 × 240 × 280 mm'], ['SHOULDER SPAN', '600 mm Centerline'], ['FORWARD YAW', '15.0° Symmetrical'], ['FLANGE BOLTS', '8× M8 @ 28.0 N·m']],
-        cam: [[0.92, 1.38, 1.05], [0, 1.12, 0]],
-        stlUrl: null
+        badge: 'SUBSYSTEM 03 • CHEST &amp; SHOULDERS', cadTag: '600 mm GANTRY',
+        title: 'Upper Chest Box &amp; Shoulder Tubes',
+        desc: '240×240×280 mm upper torso box with Ø 120 mm lateral cantilever tubes angled 15° forward yaw, spacing dual UR5e bases at 600 mm.',
+        specs: [['CHEST BOX', '240 × 240 × 280 mm'], ['SHOULDER SPAN', '600 mm'], ['FORWARD YAW', '15.0°'], ['FLANGE BOLTS', '8× M8 @ 28 N·m']],
+        cam: [[0.92, 1.38, 1.05], [0, 1.12, 0]]
       },
       head: {
-        badge: 'SUBSYSTEM 04 • VISION HEAD',
-        cadTag: 'D415 STL AVAILABLE',
+        badge: 'SUBSYSTEM 04 • ACTIVE HEAD', cadTag: '2-DoF PAN / TILT',
         title: 'Active 2-DoF Head &amp; RealSense D415',
-        desc: 'Dual smart-servo pan/tilt neck holding an Intel RealSense D415 global workspace RGB-D camera inside an aerodynamic PA12-CF protective head cover.',
-        specs: [['PAN / TILT', '±60° Yaw / −45° Pitch'], ['CAMERA', 'Intel RealSense D415'], ['COLOR / DEPTH', '1080p / 720p RGB-D'], ['COWL MATERIAL', 'PA12-CF Printed']],
-        cam: [[0.48, 1.48, 0.58], [0, 1.32, 0.04]],
+        desc: 'Smart-servo 2-DoF pan/tilt neck (±60° pan, −45°/+10° tilt) holding an Intel RealSense D415 global workspace camera inside a PA12-CF head cowl.',
+        specs: [['NECK DOF', '2-DoF Pan/Tilt'], ['CAMERA', 'RealSense D415'], ['WORKSPACE', '1280×720 RGB-D'], ['NOMINAL PITCH', '−35.0° Downward']],
+        cam: [[0.52, 1.50, 0.62], [0, 1.33, 0.04]],
         stlUrl: '../SIMULATION/Bimanual%20Platform%20Final%20Draft_D415%20Camera%20Mounter.STL',
         stlLabel: 'D415 Camera Mounter (.STL)'
       },
       arms: {
-        badge: 'SUBSYSTEM 05 • MANIPULATORS',
-        cadTag: 'UR5E STL AVAILABLE',
+        badge: 'SUBSYSTEM 05 • MANIPULATORS', cadTag: '850 mm REACH',
         title: 'Dual 6-DoF Universal Robots UR5e',
-        desc: 'Symmetric pair of industrial collaborative UR5e manipulators providing 850 mm reach, 5 kg payload per arm, ISO 9409-1-50-4-M6 tool flanges, and 500 Hz RTDE control.',
-        specs: [['DEGREES OF FREEDOM', '6-DoF × 2 Arms'], ['REACH / PAYLOAD', '850 mm / 5.0 kg'], ['CONTROL RATE', '500 Hz RTDE Socket'], ['TOOL FLANGE', 'ISO 9409-1-50-4-M6']],
-        cam: [[1.15, 1.35, 1.45], [0, 1.05, 0.28]],
-        stlUrl: '../CAMERA%20ADAPTER/Camera_adapter_assembly_c01%20-%20Camera_adapter_assembly-1%20ur5-1.STL',
-        stlLabel: 'UR5e Tool Assembly (.STL)'
+        desc: 'Symmetric pair of 6-DoF UR5e arms with 425 mm upper links, 392 mm forearms, 5 kg payload per arm, and 500 Hz RTDE synchronization with Isaac Sim.',
+        specs: [['ARMS DOF', '6-DoF × 2'], ['REACH / PAYLOAD', '850 mm / 5.0 kg'], ['CONTROL RATE', '500 Hz RTDE'], ['FLANGE', 'ISO 9409-1-50-4-M6']],
+        cam: [[1.15, 1.35, 1.45], [0, 1.05, 0.28]]
       },
       wrist: {
-        badge: 'SUBSYSTEM 06 • CO-DESIGN OPTICS',
-        cadTag: 'PART 5 STL AVAILABLE',
-        title: 'Wrist Adapter &amp; 15° D405 Cradle',
-        desc: 'Precision ISO tool flange adapter (L_adapter_2.1) with Ø 6 mm H7 locating dowel pin and PA12-CF 15° downward RealSense D405 cradle delivering 98.2% contact visibility.',
-        specs: [['PITCH ANGLE', '15.0° Downward'], ['ALIGNMENT', 'Ø 6.0 mm H7 Dowel'], ['FASTENERS', '4× M6 @ 8.0 N·m'], ['CLEARANCE', '28 mm Tabletop']],
-        cam: [[0.72, 1.18, 1.08], [0.28, 0.94, 0.58]],
-        stlUrl: '../SIMULATION/PRINTS/Part5%5ECamera_adapter_assembly_1_c15.STL',
-        stlLabel: '15° D405 Cradle Part 5 (.STL)'
+        badge: 'SUBSYSTEM 06 • WRIST INTERFACE', cadTag: 'L_ADAPTER + D405',
+        title: 'ISO Flange Adapter &amp; Macro D405',
+        desc: 'Rigid wrist coupling (`L_adapter_2.1`) with Ø 6 mm H7 alignment dowel and compact 42 mm RealSense D405 macro camera angled 15° toward the fingertip grasp envelope.',
+        specs: [['FLANGE', 'ISO 50-4-M6'], ['DOWEL PIN', 'Ø 6.0 mm H7'], ['MACRO CAM', 'RealSense D405'], ['CRADLE PITCH', '15° Downward']],
+        cam: [[0.75, 1.18, 1.08], [0.28, 0.94, 0.56]]
       },
       hands: {
-        badge: 'SUBSYSTEM 07 • END EFFECTORS',
-        cadTag: 'DG-5F-S STL AVAILABLE',
+        badge: 'SUBSYSTEM 07 • END EFFECTORS', cadTag: '40-DoF BIMANUAL',
         title: 'Dual 20-DoF Tesollo DG-5F-S Hands',
-        desc: 'Five-finger anthropomorphic hands (4 independent joints/finger), 19.4 N fingertip normal force, 14-bit absolute encoders, and 500 Hz TCP control via proprietary USB-C Ethernet.',
-        specs: [['ACTUATION', '20-DoF Per Hand'], ['FINGERTIP FORCE', '19.4 N Peak Normal'], ['STALL / RATED', '0.65 / 0.11 N·m'], ['MASS / ENCODER', '880 g / 14-bit Mag']],
-        cam: [[0.68, 1.08, 1.15], [0.30, 0.90, 0.70]],
-        stlUrl: '../CAMERA%20ADAPTER/Camera_adapter_assembly_c01%20-%20Camera_adapter_assembly-1%20dg5fs_right-1.STL',
-        stlLabel: 'Tesollo DG-5F-S Hand (.STL)'
+        desc: 'Proportional 191 mm five-finger anthropomorphic hands with 19.4 N fingertip force, 14-bit magnetic encoders, and 500 Hz raw TCP/IP control.',
+        specs: [['ACTUATION', '20-DoF / Hand'], ['FINGERTIP FORCE', '19.4 N Peak'], ['TORQUE (STALL/CONT)', '0.65 / 0.11 N·m'], ['MASS / ENCODER', '880 g / 14-bit']],
+        cam: [[0.68, 1.08, 1.15], [0.30, 0.90, 0.68]]
       },
       power: {
-        badge: 'SUBSYSTEM 08 • ELECTRONICS BAY',
-        cadTag: '24V ISOLATED BUS',
-        title: 'Dual 400 W Power &amp; Gigabit Bay',
-        desc: 'Rear base electronics bay housing dual isolated Mean Well LRS-400-24 SMPS units (16.7 A per hand), XT30U-F harnesses, unmanaged Gigabit switch, and dual-channel E-Stop contactor.',
-        specs: [['HAND SUPPLIES', '2× Mean Well 400W'], ['XT30 POLARITY', 'Pin 1 Wht +24V / Blk GND'], ['NETWORK RATE', '100BASE-TX (500 Hz)'], ['SAFETY STOP', '< 30 ms Cutoff']],
-        cam: [[-0.95, 0.72, -1.05], [0, 0.22, -0.22]],
-        stlUrl: null
+        badge: 'SUBSYSTEM 08 • POWER &amp; BUS', cadTag: 'ISOLATED 24V / 16.7A',
+        title: 'Dual 400 W SMPS &amp; Gigabit Bay',
+        desc: 'Rear chassis bay housing dual isolated Mean Well LRS-400-24 supplies, XT30U-F power buses, unmanaged Gigabit switch, and E-Stop safety loop.',
+        specs: [['POWER BUS', '2× 24 V / 16.7 A'], ['ETHERNET PINOUT', 'USB-C → T568B'], ['WORKSTATION', '192.168.1.100'], ['E-STOP CUTOFF', '< 30 ms']],
+        cam: [[-0.95, 0.72, -1.05], [0, 0.22, -0.22]]
       }
     };
 
@@ -1552,7 +1304,7 @@
       const tooltip = document.getElementById('hover-tooltip');
       const scene = new THREE.Scene();
       fullCam = new THREE.PerspectiveCamera(44, container.clientWidth / container.clientHeight, 0.05, 100);
-      fullCam.position.set(1.65, 1.68, 2.05);
+      fullCam.position.set(1.65, 1.65, 2.05);
 
       const renderer = new THREE.WebGLRenderer({ antialias: true });
       renderer.setSize(container.clientWidth, container.clientHeight);
@@ -1569,17 +1321,10 @@
       scene.add(new THREE.AmbientLight(0xffffff, 0.55));
       const dl1 = new THREE.DirectionalLight(0xfff1d6, 1.2); dl1.position.set(3, 5, 3); scene.add(dl1);
       const dl2 = new THREE.DirectionalLight(0x38bdf8, 0.65); dl2.position.set(-3, 2.5, -2.5); scene.add(dl2);
-      const dl3 = new THREE.DirectionalLight(0xffffff, 0.35); dl3.position.set(0, -2, 2); scene.add(dl3);
       scene.add(new THREE.GridHelper(3.4, 22, 0x2f2f37, 0x16161b));
 
       function makeMesh(geom, color, partId, label, metal = 0.6, rough = 0.35, opacity = 1) {
-        const material = new THREE.MeshStandardMaterial({
-          color,
-          metalness: metal,
-          roughness: rough,
-          transparent: opacity < 1,
-          opacity
-        });
+        const material = new THREE.MeshStandardMaterial({ color, metalness: metal, roughness: rough, transparent: opacity < 1, opacity });
         fullSceneMaterials.push(material);
         const mesh = new THREE.Mesh(geom, material);
         mesh.userData.partId = partId;
@@ -1591,231 +1336,154 @@
       const robot = new THREE.Group();
       scene.add(robot);
 
-      // --- 01 BASEPLATE + CASTERS + HANDLES ---
+      // 01 Baseplate (0.80 x 0.025 x 0.80 m)
       const baseGroup = new THREE.Group();
       robot.add(baseGroup);
-      const basePlate = makeMesh(new THREE.BoxGeometry(0.80, 0.028, 0.80), 0x8b95a5, 'base', '01 • Mic-6 Optical Baseplate', 0.78, 0.25);
+      const basePlate = makeMesh(new THREE.BoxGeometry(0.80, 0.026, 0.80), 0x8b95a5, 'base', '01 • Mic-6 Optical Baseplate', 0.78, 0.25);
       basePlate.position.y = 0.085;
       baseGroup.add(basePlate);
-      const m6Grid = new THREE.GridHelper(0.72, 12, 0x475569, 0x334155);
-      m6Grid.position.y = 0.10;
-      baseGroup.add(m6Grid);
+      const m6Grid = new THREE.GridHelper(0.72, 12, 0x475569, 0x334155); m6Grid.position.y = 0.099; baseGroup.add(m6Grid);
       [[-0.34,-0.34],[0.34,-0.34],[-0.34,0.34],[0.34,0.34]].forEach(([cx, cz]) => {
-        const casterWheel = makeMesh(new THREE.CylinderGeometry(0.038, 0.038, 0.055, 20), 0x27272a, 'base', '01 • Footmaster GD-80F Caster');
-        casterWheel.position.set(cx, 0.042, cz);
-        baseGroup.add(casterWheel);
-        const pad = makeMesh(new THREE.CylinderGeometry(0.044, 0.046, 0.014, 16), 0xd97706, 'base', '01 • Rubber Leveling Pad', 0.2, 0.6);
-        pad.position.set(cx, 0.008, cz);
-        baseGroup.add(pad);
-      });
-      [-0.41, 0.41].forEach(hx => {
-        const handle = makeMesh(new THREE.CylinderGeometry(0.01, 0.01, 0.16, 12), 0xe2e8f0, 'base', '01 • Base Carry Handle');
-        handle.rotation.x = Math.PI / 2;
-        handle.position.set(hx, 0.085, 0);
-        baseGroup.add(handle);
+        const w = makeMesh(new THREE.CylinderGeometry(0.038, 0.038, 0.055, 18), 0x27272a, 'base', '01 • Footmaster GD-80F Caster');
+        w.position.set(cx, 0.042, cz); baseGroup.add(w);
+        const p = makeMesh(new THREE.CylinderGeometry(0.044, 0.046, 0.014, 16), 0xd97706, 'base', '01 • Leveling Pad', 0.2, 0.6);
+        p.position.set(cx, 0.008, cz); baseGroup.add(p);
       });
 
-      // --- 08 POWER & ELECTRONICS BAY (Rear Base Deck) ---
+      // 08 Power Bay
       const powerGroup = new THREE.Group();
       robot.add(powerGroup);
       [-0.14, 0.14].forEach((px, idx) => {
-        const psu = makeMesh(new THREE.BoxGeometry(0.11, 0.055, 0.20), 0xd4d4d8, 'power', `08 • Mean Well LRS-400-24 #${idx+1}`, 0.75, 0.3);
-        psu.position.set(px, 0.128, -0.25);
-        powerGroup.add(psu);
-        const xt = makeMesh(new THREE.BoxGeometry(0.025, 0.018, 0.03), 0xfbbf24, 'power', '08 • XT30U-F 24V Bus');
-        xt.position.set(px, 0.13, -0.14);
-        powerGroup.add(xt);
+        const psu = makeMesh(new THREE.BoxGeometry(0.11, 0.055, 0.20), 0xd4d4d8, 'power', `08 • Mean Well 400W #${idx+1}`, 0.75, 0.3);
+        psu.position.set(px, 0.128, -0.25); powerGroup.add(psu);
       });
-      const swBox = makeMesh(new THREE.BoxGeometry(0.18, 0.035, 0.11), 0x1e293b, 'power', '08 • Isolated Gigabit Switch &amp; E-Stop');
-      swBox.position.set(0, 0.175, -0.26);
-      powerGroup.add(swBox);
-      const estopCap = makeMesh(new THREE.CylinderGeometry(0.022, 0.022, 0.02, 16), 0xef4444, 'power', '08 • Emergency Stop Contactor', 0.2, 0.4);
-      estopCap.position.set(0.06, 0.20, -0.26);
-      powerGroup.add(estopCap);
+      const swBox = makeMesh(new THREE.BoxGeometry(0.18, 0.035, 0.11), 0x1e293b, 'power', '08 • Gigabit Switch &amp; E-Stop');
+      swBox.position.set(0, 0.175, -0.26); powerGroup.add(swBox);
+      const estopCap = makeMesh(new THREE.CylinderGeometry(0.022, 0.022, 0.02, 16), 0xef4444, 'power', '08 • E-Stop Switch', 0.2, 0.4);
+      estopCap.position.set(0.06, 0.20, -0.26); powerGroup.add(estopCap);
 
-      // --- 02 VERTICAL TORSO COLUMN + GUSSETS + GRAB RAILS ---
+      // 02 Column Mast (0.16 x 0.90 x 0.16 m)
       const columnGroup = new THREE.Group();
       robot.add(columnGroup);
-      const baseFlange = makeMesh(new THREE.BoxGeometry(0.30, 0.022, 0.30), 0x64748b, 'column', '02 • Column Base Mounting Flange');
-      baseFlange.position.set(0, 0.11, -0.05);
-      columnGroup.add(baseFlange);
-      const mast = makeMesh(new THREE.BoxGeometry(0.16, 0.88, 0.16), 0x27272a, 'column', '02 • 160×160 mm Extrusion Mast');
-      mast.position.set(0, 0.56, -0.05);
-      columnGroup.add(mast);
+      const baseFlange = makeMesh(new THREE.BoxGeometry(0.30, 0.022, 0.30), 0x64748b, 'column', '02 • Column Flange');
+      baseFlange.position.set(0, 0.11, -0.05); columnGroup.add(baseFlange);
+      const mast = makeMesh(new THREE.BoxGeometry(0.16, 0.90, 0.16), 0x27272a, 'column', '02 • 160×160 mm Extrusion Mast');
+      mast.position.set(0, 0.56, -0.05); columnGroup.add(mast);
       [[0.11,0],[-0.11,0],[0,0.11],[0,-0.11]].forEach(([gx, gz]) => {
-        const g = makeMesh(new THREE.BoxGeometry(gx !== 0 ? 0.06 : 0.015, 0.14, gz !== 0 ? 0.06 : 0.015), 0x71717a, 'column', '02 • Mast Stiffening Gusset');
-        g.position.set(gx, 0.19, -0.05 + gz);
-        columnGroup.add(g);
+        const g = makeMesh(new THREE.BoxGeometry(gx !== 0 ? 0.06 : 0.015, 0.14, gz !== 0 ? 0.06 : 0.015), 0x71717a, 'column', '02 • Gusset');
+        g.position.set(gx, 0.19, -0.05 + gz); columnGroup.add(g);
       });
       [-0.125, 0.125].forEach(rx => {
-        const rail = makeMesh(new THREE.CylinderGeometry(0.012, 0.012, 0.55, 14), 0xe2e8f0, 'column', '02 • Ø 25 mm Safety Grab Rail');
-        rail.position.set(rx, 0.62, -0.05);
-        columnGroup.add(rail);
+        const r = makeMesh(new THREE.CylinderGeometry(0.012, 0.012, 0.55, 14), 0xe2e8f0, 'column', '02 • Ø 25 mm Safety Rail');
+        r.position.set(rx, 0.62, -0.05); columnGroup.add(r);
       });
 
-      // --- 03 UPPER TORSO CHEST + 600mm SHOULDER GANTRY ---
+      // 03 Upper Chest & Shoulders (600 mm Span)
       const torsoGroup = new THREE.Group();
       robot.add(torsoGroup);
-      const chest = makeMesh(new THREE.BoxGeometry(0.24, 0.28, 0.24), 0x1e293b, 'torso', '03 • Upper Torso Chest Box');
-      chest.position.set(0, 1.13, -0.04);
-      torsoGroup.add(chest);
+      const chest = makeMesh(new THREE.BoxGeometry(0.24, 0.28, 0.24), 0x1e293b, 'torso', '03 • Upper Chest Enclosure');
+      chest.position.set(0, 1.13, -0.04); torsoGroup.add(chest);
       [-1, 1].forEach(side => {
-        const shTube = makeMesh(new THREE.CylinderGeometry(0.058, 0.058, 0.22, 22), 0x64748b, 'torso', '03 • Shoulder Cantilever Tube (15° Yaw)');
-        shTube.rotation.z = Math.PI / 2;
-        shTube.rotation.y = side * -0.26;
-        shTube.position.set(side * 0.19, 1.13, -0.01);
-        torsoGroup.add(shTube);
-
-        const flRing = makeMesh(new THREE.CylinderGeometry(0.088, 0.088, 0.02, 24), 0xcfb991, 'torso', '03 • Ø 180 mm UR5e Base Flange');
-        flRing.rotation.z = Math.PI / 2;
-        flRing.rotation.y = side * -0.26;
-        flRing.position.set(side * 0.29, 1.13, 0.015);
-        torsoGroup.add(flRing);
+        const t = makeMesh(new THREE.CylinderGeometry(0.058, 0.058, 0.22, 22), 0x64748b, 'torso', '03 • Shoulder Tube (15° Yaw)');
+        t.rotation.z = Math.PI / 2; t.rotation.y = side * -0.26; t.position.set(side * 0.19, 1.13, -0.01);
+        torsoGroup.add(t);
+        const f = makeMesh(new THREE.CylinderGeometry(0.088, 0.088, 0.02, 24), 0xcfb991, 'torso', '03 • Ø 180 mm UR5e Flange');
+        f.rotation.z = Math.PI / 2; f.rotation.y = side * -0.26; f.position.set(side * 0.29, 1.13, 0.015);
+        torsoGroup.add(f);
       });
 
-      // --- 04 ACTIVE HEAD UNIT (PAN/TILT + D415 + HEAD COVER) ---
+      // 04 Active 2-DoF Head & RealSense D415
       const headPivot = new THREE.Group();
       headPivot.position.set(0, 1.33, -0.01);
       robot.add(headPivot);
-      const neckServo = makeMesh(new THREE.CylinderGeometry(0.04, 0.045, 0.07, 16), 0x334155, 'head', '04 • Active Pan/Tilt Servo Neck');
-      headPivot.add(neckServo);
-      const headCowl = makeMesh(new THREE.BoxGeometry(0.16, 0.08, 0.09), 0x1f2937, 'head', '04 • Aerodynamic Head Cover Cowl');
-      headCowl.position.set(0, 0.055, 0.03);
-      headPivot.add(headCowl);
-      const d415Body = makeMesh(new THREE.BoxGeometry(0.11, 0.03, 0.03), 0xe2e8f0, 'head', '04 • Intel RealSense D415 Camera');
-      d415Body.position.set(0, 0.05, 0.075);
-      headPivot.add(d415Body);
-      const d415Lens = makeMesh(new THREE.BoxGeometry(0.09, 0.016, 0.008), 0x38bdf8, 'head', '04 • RealSense D415 Stereo Lens', 0.2, 0.1);
-      d415Lens.position.set(0, 0.05, 0.092);
-      headPivot.add(d415Lens);
+      headPivot.add(makeMesh(new THREE.CylinderGeometry(0.04, 0.045, 0.07, 16), 0x334155, 'head', '04 • 2-DoF Pan/Tilt Servo Neck'));
+      const headCowl = makeMesh(new THREE.BoxGeometry(0.16, 0.08, 0.095), 0x1f2937, 'head', '04 • Aerodynamic Head Cover Cowl');
+      headCowl.position.set(0, 0.055, 0.03); headPivot.add(headCowl);
+      const d415Body = makeMesh(new THREE.BoxGeometry(0.099, 0.023, 0.020), 0xe2e8f0, 'head', '04 • Intel RealSense D415 (99 mm)');
+      d415Body.position.set(0, 0.05, 0.078); headPivot.add(d415Body);
+      const d415Lens = makeMesh(new THREE.BoxGeometry(0.082, 0.014, 0.006), 0x38bdf8, 'head', '04 • D415 Depth Optics', 0.2, 0.1);
+      d415Lens.position.set(0, 0.05, 0.09); headPivot.add(d415Lens);
+      const d415Cone = makeMesh(new THREE.ConeGeometry(0.28, 0.65, 20, 1, true), 0x38bdf8, 'head', '04 • D415 Global Workspace FOV', 0.1, 0.5, 0.07);
+      d415Cone.rotation.x = -Math.PI / 2; d415Cone.position.set(0, 0.05, 0.42); headPivot.add(d415Cone);
 
-      // --- 05 UR5e ARMS + 06 WRIST/D405 CRADLE + 07 TESOLLO DG-5F-S HANDS ---
+      // 05 UR5e Arms (0.425m Upper + 0.392m Forearm) + 06 Wrist Adapter + 07 DG-5F-S Hands (0.19m total)
       function buildArm(side) {
-        const labelPrefix = side === -1 ? 'Left' : 'Right';
+        const pfx = side === -1 ? 'Left' : 'Right';
         const sh = new THREE.Group();
         sh.position.set(side * 0.30, 1.13, 0.02);
         robot.add(sh);
 
-        const shJoint = makeMesh(new THREE.CylinderGeometry(0.055, 0.055, 0.10, 20), 0x475569, 'arms', `05 • ${labelPrefix} UR5e Shoulder Joint`);
-        shJoint.rotation.z = Math.PI / 2;
-        sh.add(shJoint);
-        const shCap = makeMesh(new THREE.CylinderGeometry(0.048, 0.048, 0.105, 16), 0x0284c7, 'arms', `05 • ${labelPrefix} UR5e Joint Cap`);
-        shCap.rotation.z = Math.PI / 2;
-        sh.add(shCap);
+        const shJoint = makeMesh(new THREE.CylinderGeometry(0.056, 0.056, 0.11, 20), 0x475569, 'arms', `05 • ${pfx} UR5e Shoulder`);
+        shJoint.rotation.z = Math.PI / 2; sh.add(shJoint);
+        const shCap = makeMesh(new THREE.CylinderGeometry(0.048, 0.048, 0.115, 16), 0x0284c7, 'arms', `05 • ${pfx} UR5e Cap`);
+        shCap.rotation.z = Math.PI / 2; sh.add(shCap);
 
-        const upper = makeMesh(new THREE.CylinderGeometry(0.038, 0.042, 0.41, 18), 0xd4d4d8, 'arms', `05 • ${labelPrefix} UR5e Upper Arm`);
-        upper.rotation.x = Math.PI / 2;
-        upper.position.z = 0.205;
-        sh.add(upper);
+        const upper = makeMesh(new THREE.CylinderGeometry(0.038, 0.043, 0.425, 18), 0xd4d4d8, 'arms', `05 • ${pfx} UR5e Upper Arm (425 mm)`);
+        upper.rotation.x = Math.PI / 2; upper.position.z = 0.212; sh.add(upper);
 
-        const el = new THREE.Group();
-        el.position.z = 0.41;
-        sh.add(el);
-        const elJoint = makeMesh(new THREE.CylinderGeometry(0.046, 0.046, 0.09, 18), 0x475569, 'arms', `05 • ${labelPrefix} UR5e Elbow Joint`);
-        elJoint.rotation.z = Math.PI / 2;
-        el.add(elJoint);
-        const elCap = makeMesh(new THREE.CylinderGeometry(0.04, 0.04, 0.096, 16), 0x0284c7, 'arms', `05 • ${labelPrefix} UR5e Elbow Cap`);
-        elCap.rotation.z = Math.PI / 2;
-        el.add(elCap);
+        const el = new THREE.Group(); el.position.z = 0.425; sh.add(el);
+        const elJoint = makeMesh(new THREE.CylinderGeometry(0.046, 0.046, 0.095, 18), 0x475569, 'arms', `05 • ${pfx} UR5e Elbow`);
+        elJoint.rotation.z = Math.PI / 2; el.add(elJoint);
+        const elCap = makeMesh(new THREE.CylinderGeometry(0.039, 0.039, 0.10, 16), 0x0284c7, 'arms', `05 • ${pfx} UR5e Elbow Cap`);
+        elCap.rotation.z = Math.PI / 2; el.add(elCap);
 
-        const fore = makeMesh(new THREE.CylinderGeometry(0.03, 0.035, 0.37, 18), 0x94a3b8, 'arms', `05 • ${labelPrefix} UR5e Forearm`);
-        fore.rotation.x = Math.PI / 2;
-        fore.position.z = 0.185;
-        el.add(fore);
+        const fore = makeMesh(new THREE.CylinderGeometry(0.030, 0.035, 0.392, 18), 0x94a3b8, 'arms', `05 • ${pfx} UR5e Forearm (392 mm)`);
+        fore.rotation.x = Math.PI / 2; fore.position.z = 0.196; el.add(fore);
 
-        // Wrist Adapter & 15° Camera Cradle
-        const wrist = new THREE.Group();
-        wrist.position.z = 0.37;
-        el.add(wrist);
+        // Proportional 06 Wrist Adapter (Ø70mm x 22mm) & Compact RealSense D405 (42x42x23mm)
+        const wrist = new THREE.Group(); wrist.position.z = 0.392; el.add(wrist);
+        const isoFlange = makeMesh(new THREE.CylinderGeometry(0.035, 0.035, 0.022, 20), 0xcfb991, 'wrist', `06 • ${pfx} ISO Adapter`);
+        isoFlange.rotation.x = Math.PI / 2; isoFlange.position.z = 0.011; wrist.add(isoFlange);
 
-        const isoFlange = makeMesh(new THREE.CylinderGeometry(0.035, 0.035, 0.022, 20), 0xcfb991, 'wrist', `06 • ${labelPrefix} Wrist ISO Adapter`);
-        isoFlange.rotation.x = Math.PI / 2;
-        isoFlange.position.z = 0.011;
-        wrist.add(isoFlange);
+        const cradle = makeMesh(new THREE.BoxGeometry(0.046, 0.025, 0.028), 0x334155, 'wrist', `06 • ${pfx} D405 Cradle`);
+        cradle.position.set(0, 0.038, 0.022); cradle.rotation.x = 0.26; wrist.add(cradle);
+        const d405 = makeMesh(new THREE.BoxGeometry(0.042, 0.023, 0.018), 0x30d158, 'wrist', `06 • ${pfx} RealSense D405 (42 mm)`);
+        d405.position.set(0, 0.039, 0.030); d405.rotation.x = 0.26; wrist.add(d405);
 
-        const cradle = makeMesh(new THREE.BoxGeometry(0.048, 0.028, 0.034), 0x334155, 'wrist', `06 • ${labelPrefix} 15° D405 Cradle (Part 5)`);
-        cradle.position.set(0, 0.045, 0.026);
-        cradle.rotation.x = 0.2618; // 15 deg
-        wrist.add(cradle);
-
-        const d405 = makeMesh(new THREE.BoxGeometry(0.042, 0.024, 0.020), 0x30d158, 'wrist', `06 • ${labelPrefix} RealSense D405 Macro Cam`);
-        d405.position.set(0, 0.046, 0.034);
-        d405.rotation.x = 0.2618;
-        wrist.add(d405);
-
-        const fovCone = makeMesh(new THREE.ConeGeometry(0.08, 0.16, 16, 1, true), 0x38bdf8, 'wrist', `06 • D405 15° Optical FOV Cone`, 0.1, 0.5, 0.16);
-        fovCone.rotation.x = -Math.PI / 2 + 0.2618;
-        fovCone.position.set(0, 0.025, 0.115);
-        wrist.add(fovCone);
-
-        // DG-5F-S 20-DoF Hand
-        const handGroup = new THREE.Group();
-        handGroup.position.z = 0.035;
-        wrist.add(handGroup);
-
-        const palm = makeMesh(new THREE.BoxGeometry(0.082, 0.028, 0.095), 0xe2e8f0, 'hands', `07 • ${labelPrefix} DG-5F-S 20-DoF Palm`);
-        palm.position.z = 0.055;
-        handGroup.add(palm);
+        // Proportional 07 Tesollo DG-5F-S Hand (~95mm palm + ~75mm fingers)
+        const handGroup = new THREE.Group(); handGroup.position.z = 0.025; wrist.add(handGroup);
+        const palm = makeMesh(new THREE.BoxGeometry(0.082, 0.026, 0.095), 0xe2e8f0, 'hands', `07 • ${pfx} DG-5F-S 20-DoF Palm`);
+        palm.position.z = 0.052; handGroup.add(palm);
 
         const fingers = [];
         [-0.030, -0.010, 0.010, 0.030].forEach((fx, fi) => {
-          const fg = new THREE.Group();
-          fg.position.set(fx, 0, 0.102);
-          const prox = makeMesh(new THREE.BoxGeometry(0.013, 0.013, 0.042), 0xf8fafc, 'hands', `07 • ${labelPrefix} Finger ${fi+2}`);
-          prox.position.z = 0.021;
-          fg.add(prox);
-          const dist = makeMesh(new THREE.BoxGeometry(0.011, 0.011, 0.030), 0xcfb991, 'hands', `07 • ${labelPrefix} Fingertip Sensor Pad`);
-          dist.position.set(0, -0.004, 0.054);
-          dist.rotation.x = 0.25;
-          fg.add(dist);
-          handGroup.add(fg);
-          fingers.push(fg);
+          const fg = new THREE.Group(); fg.position.set(fx, 0, 0.10);
+          const prox = makeMesh(new THREE.BoxGeometry(0.013, 0.013, 0.042), 0xf8fafc, 'hands', `07 • ${pfx} Finger ${fi+2}`);
+          prox.position.z = 0.021; fg.add(prox);
+          const dist = makeMesh(new THREE.BoxGeometry(0.011, 0.011, 0.030), 0xcfb991, 'hands', `07 • ${pfx} Fingertip`);
+          dist.position.set(0, -0.004, 0.053); dist.rotation.x = 0.25; fg.add(dist);
+          handGroup.add(fg); fingers.push(fg);
         });
-
-        // Opposable Thumb
-        const thumb = new THREE.Group();
-        thumb.position.set(-side * 0.042, -0.008, 0.045);
-        thumb.rotation.y = -side * 0.75;
-        const tMesh = makeMesh(new THREE.BoxGeometry(0.015, 0.015, 0.055), 0xcfb991, 'hands', `07 • ${labelPrefix} Thumb (4-DoF)`);
-        tMesh.position.z = 0.026;
-        thumb.add(tMesh);
-        handGroup.add(thumb);
-        fingers.push(thumb);
+        const thumb = new THREE.Group(); thumb.position.set(-side * 0.042, -0.008, 0.042); thumb.rotation.y = -side * 0.75;
+        const tm = makeMesh(new THREE.BoxGeometry(0.015, 0.015, 0.052), 0xcfb991, 'hands', `07 • ${pfx} Thumb`);
+        tm.position.z = 0.026; thumb.add(tm); handGroup.add(thumb); fingers.push(thumb);
 
         return { sh, el, wrist, handGroup, fingers };
       }
 
-      const leftArm = buildArm(-1);
-      const rightArm = buildArm(1);
-      fullRobotRefs = {
-        baseGroup, powerGroup, columnGroup, torsoGroup,
-        headPivot, left: leftArm, right: rightArm
-      };
+      fullRobotRefs = { baseGroup, powerGroup, columnGroup, torsoGroup, headPivot, left: buildArm(-1), right: buildArm(1) };
       updateFullRobot();
 
-      // Raycasting for Hover & Click
+      // Raycasting
       const raycaster = new THREE.Raycaster();
       const pointer = new THREE.Vector2();
       let downPos = { x: 0, y: 0 };
 
-      function getHitPart(clientX, clientY) {
+      function getHitPart(cx, cy) {
         const rect = renderer.domElement.getBoundingClientRect();
-        pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
-        pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+        pointer.x = ((cx - rect.left) / rect.width) * 2 - 1;
+        pointer.y = -((cy - rect.top) / rect.height) * 2 + 1;
         raycaster.setFromCamera(pointer, fullCam);
         const hits = raycaster.intersectObjects(robot.children, true);
         for (const h of hits) {
           if (h.object.userData && h.object.userData.partId) {
-            return { hit: h, partId: h.object.userData.partId, label: h.object.userData.partLabel };
+            return { partId: h.object.userData.partId, label: h.object.userData.partLabel };
           }
         }
         return null;
       }
 
-      renderer.domElement.addEventListener('pointerdown', e => {
-        downPos = { x: e.clientX, y: e.clientY };
-      });
-
+      renderer.domElement.addEventListener('pointerdown', e => { downPos = { x: e.clientX, y: e.clientY }; });
       renderer.domElement.addEventListener('pointermove', e => {
         const found = getHitPart(e.clientX, e.clientY);
         const rect = container.getBoundingClientRect();
@@ -1833,40 +1501,27 @@
         }
         refreshHighlights();
       });
-
-      renderer.domElement.addEventListener('pointerleave', () => {
-        hoveredPartId = null;
-        tooltip.classList.add('hidden');
-        refreshHighlights();
-      });
-
+      renderer.domElement.addEventListener('pointerleave', () => { hoveredPartId = null; tooltip.classList.add('hidden'); refreshHighlights(); });
       renderer.domElement.addEventListener('pointerup', e => {
-        const moved = Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y);
-        if (moved > 6) return; // user orbited, don't override click
+        if (Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y) > 6) return;
         const found = getHitPart(e.clientX, e.clientY);
-        if (found) {
-          selectRobotPart(found.partId);
-        }
+        if (found) selectRobotPart(found.partId);
       });
 
       window.refreshHighlights = function() {
         Object.keys(partMeshMap).forEach(pid => {
-          const isSel = pid === selectedPartId;
-          const isHov = pid === hoveredPartId;
+          const isSel = pid === selectedPartId, isHov = pid === hoveredPartId;
           partMeshMap[pid].forEach(mesh => {
             if (!mesh.material || !mesh.material.emissive) return;
-            if (isSel) mesh.material.emissive.setHex(0x523c14);
-            else if (isHov) mesh.material.emissive.setHex(0x164e63);
-            else mesh.material.emissive.setHex(0x000000);
+            mesh.material.emissive.setHex(isSel ? 0x523c14 : isHov ? 0x164e63 : 0x000000);
           });
         });
       };
 
-      // Initial selection highlight
-      selectRobotPart('wrist', false);
+      selectRobotPart('head', false);
 
-      (function animate() {
-        requestAnimationFrame(animate);
+      (function anim() {
+        requestAnimationFrame(anim);
         if (camLerpActive) {
           fullCam.position.lerp(desiredCamPos, 0.08);
           fullControls.target.lerp(desiredTgtPos, 0.08);
@@ -1887,8 +1542,6 @@
     function selectRobotPart(partId, moveCamera = true) {
       selectedPartId = partId;
       const data = partCatalog[partId] || partCatalog.full;
-
-      // Update part chips
       Object.keys(partMeshMap).forEach(id => {
         const chip = document.getElementById(`part-chip-${id}`);
         if (!chip) return;
@@ -1896,29 +1549,19 @@
           ? 'py-2 px-2.5 rounded-xl border border-[#CFB991] bg-[#CFB991]/15 text-[#CFB991] font-bold transition truncate'
           : 'py-2 px-2.5 rounded-xl card-surface hover:border-[#CFB991] text-[#a8a8ad] hover:text-white transition truncate';
       });
-
-      // Populate Inspector Card
       document.getElementById('insp-badge').innerText = data.badge;
       document.getElementById('insp-cad-tag').innerText = data.cadTag;
       document.getElementById('insp-title').innerHTML = data.title;
       document.getElementById('insp-desc').innerHTML = data.desc;
       document.getElementById('insp-specs').innerHTML = data.specs
-        .map(([k, v]) => `<div class="p-2.5 rounded-lg bg-[#101013] border border-[#2a2a2e]"><span class="text-[#6e6e73] block text-[9px]">${k}</span>${v}</div>`)
-        .join('');
+        .map(([k, v]) => `<div class="p-2.5 rounded-lg bg-[#101013] border border-[#2a2a2e]"><span class="text-[#6e6e73] block text-[9px]">${k}</span>${v}</div>`).join('');
 
       const actionsEl = document.getElementById('insp-actions');
       if (data.stlUrl) {
-        actionsEl.innerHTML = `
-          <button onclick="openPartStlModal('${partId}')" class="flex-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#F5E6C8] to-[#CFB991] text-black font-bold hover:opacity-95 transition">Inspect Real .STL Mesh</button>
-          <a href="${data.stlUrl}" download class="py-2.5 px-3 rounded-xl bg-[#25252a] hover:bg-[#323238] text-white transition">Download STL ↓</a>
-        `;
+        actionsEl.innerHTML = `<a href="${data.stlUrl}" download class="flex-1 text-center py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#F5E6C8] to-[#CFB991] text-black font-bold hover:opacity-95 transition">Download D415 Mount STL ↓</a><a href="#head-design" class="py-2.5 px-3 rounded-xl bg-[#25252a] hover:bg-[#323238] text-white transition">Head DoF ↓</a>`;
       } else {
-        actionsEl.innerHTML = `
-          <button onclick="selectRobotPart('full')" class="flex-1 py-2.5 px-3 rounded-xl bg-[#25252a] hover:bg-[#323238] text-white font-bold transition">Reset Full View</button>
-          <a href="#subsystems" class="py-2.5 px-3 rounded-xl border border-[#CFB991]/40 text-[#CFB991] hover:bg-[#CFB991]/10 transition">Full BOM Specs ↓</a>
-        `;
+        actionsEl.innerHTML = `<button onclick="selectRobotPart('full')" class="flex-1 py-2.5 px-3 rounded-xl bg-[#25252a] hover:bg-[#323238] text-white font-bold transition">Reset Full View</button><a href="#subsystems" class="py-2.5 px-3 rounded-xl border border-[#CFB991]/40 text-[#CFB991] hover:bg-[#CFB991]/10 transition">Full Matrix ↓</a>`;
       }
-
       if (moveCamera && data.cam) {
         desiredCamPos.set(...data.cam[0]);
         desiredTgtPos.set(...data.cam[1]);
@@ -1927,59 +1570,11 @@
       if (window.refreshHighlights) window.refreshHighlights();
     }
 
-    function openPartStlModal(partId) {
-      const data = partCatalog[partId];
-      if (!data || !data.stlUrl) return;
-      document.getElementById('modal-title').innerText = data.stlLabel || data.title;
-      const body = document.getElementById('modal-body');
-      body.innerHTML = '<div id="modal-stl-canvas" class="w-full h-full"></div>';
-      document.getElementById('lightbox-modal').classList.remove('hidden');
-
-      setTimeout(() => {
-        const c = document.getElementById('modal-stl-canvas');
-        const scene = new THREE.Scene();
-        const cam = new THREE.PerspectiveCamera(45, c.clientWidth / c.clientHeight, 0.1, 1000);
-        cam.position.set(115, 95, 115);
-        const ren = new THREE.WebGLRenderer({ antialias: true });
-        ren.setSize(c.clientWidth, c.clientHeight);
-        ren.setClearColor(0x0b0b0c);
-        c.appendChild(ren.domElement);
-        const ctrl = new THREE.OrbitControls(cam, ren.domElement);
-        scene.add(new THREE.AmbientLight(0xffffff, 0.65));
-        const d1 = new THREE.DirectionalLight(0xcfb991, 1.15);
-        d1.position.set(80, 120, 80);
-        scene.add(d1);
-
-        new THREE.STLLoader().load(data.stlUrl, geom => {
-          geom.center();
-          const b = new THREE.Box3().setFromBufferAttribute(geom.attributes.position);
-          const sz = new THREE.Vector3();
-          b.getSize(sz);
-          const sc = 78 / (Math.max(sz.x, sz.y, sz.z) || 1);
-          const m = new THREE.Mesh(geom, new THREE.MeshStandardMaterial({ color: 0xcfb991, metalness: 0.45, roughness: 0.35 }));
-          m.scale.set(sc, sc, sc);
-          scene.add(m);
-        }, undefined, () => {
-          const fb = new THREE.Mesh(new THREE.BoxGeometry(50, 34, 28), new THREE.MeshStandardMaterial({ color: 0xcfb991, wireframe: true }));
-          scene.add(fb);
-        });
-
-        (function loop() {
-          if (document.getElementById('lightbox-modal').classList.contains('hidden')) return;
-          requestAnimationFrame(loop);
-          ctrl.update();
-          ren.render(scene, cam);
-        })();
-      }, 40);
-    }
-
     function toggleRobotExplode() {
       robotExploded = !robotExploded;
-      const btn = document.getElementById('btn-robot-explode');
-      btn.className = robotExploded
+      document.getElementById('btn-robot-explode').className = robotExploded
         ? 'px-2.5 py-1 rounded bg-[#38BDF8] text-black font-bold'
         : 'px-2.5 py-1 rounded bg-black/80 border border-white/15 text-white hover:border-[#38BDF8]';
-
       if (!fullRobotRefs.headPivot) return;
       const off = robotExploded ? 0.16 : 0;
       fullRobotRefs.torsoGroup.position.y = off * 0.6;
@@ -1987,52 +1582,32 @@
       fullRobotRefs.powerGroup.position.z = -off * 1.2;
       fullRobotRefs.left.sh.position.x = -0.30 - off;
       fullRobotRefs.right.sh.position.x = 0.30 + off;
-      fullRobotRefs.left.handGroup.position.z = 0.035 + off * 0.7;
-      fullRobotRefs.right.handGroup.position.z = 0.035 + off * 0.7;
+      fullRobotRefs.left.handGroup.position.z = 0.025 + off * 0.7;
+      fullRobotRefs.right.handGroup.position.z = 0.025 + off * 0.7;
     }
 
     function updateFullRobot() {
-      const ht = Number(document.getElementById('sl-ht').value);
-      const hp = Number(document.getElementById('sl-hp').value);
-      const ls = Number(document.getElementById('sl-ls').value);
-      const le = Number(document.getElementById('sl-le').value);
-      const rs = Number(document.getElementById('sl-rs').value);
-      const re = Number(document.getElementById('sl-re').value);
+      const ht = Number(document.getElementById('sl-ht').value), hp = Number(document.getElementById('sl-hp').value);
+      const ls = Number(document.getElementById('sl-ls').value), le = Number(document.getElementById('sl-le').value);
+      const rs = Number(document.getElementById('sl-rs').value), re = Number(document.getElementById('sl-re').value);
       const hg = Number(document.getElementById('sl-hg').value);
-
-      document.getElementById('val-ht').innerText = `${ht}°`;
-      document.getElementById('val-hp').innerText = `${hp}°`;
-      document.getElementById('val-ls').innerText = `${ls}°`;
-      document.getElementById('val-le').innerText = `${le}°`;
-      document.getElementById('val-rs').innerText = `${rs}°`;
-      document.getElementById('val-re').innerText = `${re}°`;
+      document.getElementById('val-ht').innerText = `${ht}°`; document.getElementById('val-hp').innerText = `${hp}°`;
+      document.getElementById('val-ls').innerText = `${ls}°`; document.getElementById('val-le').innerText = `${le}°`;
+      document.getElementById('val-rs').innerText = `${rs}°`; document.getElementById('val-re').innerText = `${re}°`;
       document.getElementById('val-hg').innerText = `${hg}%`;
-
       if (!fullRobotRefs.headPivot) return;
       fullRobotRefs.headPivot.rotation.set((-ht * Math.PI) / 180, (hp * Math.PI) / 180, 0);
       fullRobotRefs.left.sh.rotation.x = (ls * Math.PI) / 180;
       fullRobotRefs.left.el.rotation.x = (-le * Math.PI) / 180;
       fullRobotRefs.right.sh.rotation.x = (rs * Math.PI) / 180;
       fullRobotRefs.right.el.rotation.x = (-re * Math.PI) / 180;
-
-      const gripRad = (hg / 100) * 1.15;
-      fullRobotRefs.left.fingers.forEach((f, idx) => {
-        if (idx === 4) f.rotation.x = gripRad * 0.7;
-        else f.rotation.x = gripRad;
-      });
-      fullRobotRefs.right.fingers.forEach((f, idx) => {
-        if (idx === 4) f.rotation.x = gripRad * 0.7;
-        else f.rotation.x = gripRad;
-      });
+      const gRad = (hg / 100) * 1.15;
+      fullRobotRefs.left.fingers.forEach((f, i) => f.rotation.x = i === 4 ? gRad * 0.7 : gRad);
+      fullRobotRefs.right.fingers.forEach((f, i) => f.rotation.x = i === 4 ? gRad * 0.7 : gRad);
     }
 
     function setRobotPreset(p) {
-      const presets = {
-        ready: [-35, 0, -25, 70, -25, 70, 20],
-        packaging: [-45, 0, -40, 88, -38, 86, 75],
-        wave: [-15, -20, -15, 35, -75, 45, 5],
-        zero: [0, 0, 40, 20, 40, 20, 0]
-      };
+      const presets = { ready: [-35, 0, -25, 70, -25, 70, 20], packaging: [-45, 0, -40, 88, -38, 86, 75], wave: [-15, -20, -15, 35, -75, 45, 5], zero: [0, 0, 40, 20, 40, 20, 0] };
       const v = presets[p];
       ['sl-ht','sl-hp','sl-ls','sl-le','sl-rs','sl-re','sl-hg'].forEach((id, i) => document.getElementById(id).value = v[i]);
       updateFullRobot();
@@ -2047,38 +1622,25 @@
         : 'px-3 py-1.5 rounded-lg bg-black/80 border border-white/15 text-[#a8a8ad] hover:text-white';
     }
 
-    // 8. DIP Switch, Web Audio Pedals & Live 500 Hz Scope
+    // DIP Switch, Web Audio Pedals & Live 500 Hz Scope
     const dips = { 1: false, 2: true, 3: false, 4: false };
     function toggleDip(n) {
       dips[n] = !dips[n];
       const el = document.getElementById(`dip-${n}`);
-      if (dips[n]) {
-        el.className = 'p-3 rounded-xl bg-[#CFB991]/20 border border-[#CFB991] text-[#CFB991] font-bold';
-        el.innerHTML = `<span class="block text-[10px]">SW${n}</span>ON`;
-      } else {
-        el.className = 'p-3 rounded-xl bg-[#25252a] border border-[#35353b]';
-        el.innerHTML = `<span class="block text-[10px] text-[#a8a8ad]">SW${n}</span>OFF`;
-      }
-      const wht = document.getElementById('led-wht');
-      const grn = document.getElementById('led-grn');
-      const msg = document.getElementById('dip-msg');
-      if (dips[2]) {
-        wht.className = 'w-4 h-4 rounded-full bg-white mx-auto mb-1 shadow-lg shadow-white/70';
-        grn.className = 'w-4 h-4 rounded-full bg-[#30D158] mx-auto mb-1 shadow-lg shadow-emerald-500/50';
-        msg.innerText = 'Developer Mode Active (DIP 2 ON): 2 white startup flashes → direct 500 Hz raw TCP/IP socket control.';
-      } else {
-        wht.className = 'w-4 h-4 rounded-full bg-white/15 mx-auto mb-1';
-        grn.className = 'w-4 h-4 rounded-full bg-amber-400/50 mx-auto mb-1';
-        msg.innerText = 'Default Mode (DIP 2 OFF): Internal trajectory preset mode active; high-speed Developer socket disabled.';
-      }
+      el.className = dips[n] ? 'p-3 rounded-xl bg-[#CFB991]/20 border border-[#CFB991] text-[#CFB991] font-bold' : 'p-3 rounded-xl bg-[#25252a] border border-[#35353b]';
+      el.innerHTML = `<span class="block text-[10px]">SW${n}</span>${dips[n] ? 'ON' : 'OFF'}`;
+      document.getElementById('led-wht').className = dips[2] ? 'w-4 h-4 rounded-full bg-white mx-auto mb-1 shadow-lg shadow-white/70' : 'w-4 h-4 rounded-full bg-white/15 mx-auto mb-1';
+      document.getElementById('led-grn').className = dips[2] ? 'w-4 h-4 rounded-full bg-[#30D158] mx-auto mb-1 shadow-lg shadow-emerald-500/50' : 'w-4 h-4 rounded-full bg-amber-400/50 mx-auto mb-1';
+      document.getElementById('dip-msg').innerText = dips[2]
+        ? 'Developer Mode Active (DIP 2 ON): 2 white startup flashes → direct 500 Hz raw TCP/IP socket control.'
+        : 'Default Mode (DIP 2 OFF): Internal trajectory preset mode active; high-speed Developer socket disabled.';
     }
 
     let audioCtx;
     function beep(freq) {
       try {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
+        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
         osc.frequency.value = freq;
         gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.14);
@@ -2090,47 +1652,33 @@
     function pressPedal(action) {
       const box = document.getElementById('pedal-status');
       if (action === 'discard') {
-        beep(240);
-        box.innerText = 'PEDAL 1 • Episode discarded — Zarr buffer cleared.';
+        beep(240); box.innerText = 'PEDAL 1 • Episode aborted — retreat trajectory to home & clear Zarr buffer.';
         box.className = 'p-3 rounded-xl bg-rose-950/30 border border-rose-500/40 font-mono text-xs text-rose-300';
       } else if (action === 'clutch') {
-        beep(520);
-        box.innerText = 'PEDAL 2 • Teleoperation gate active — Vision Pro streaming to UR5e + DG-5F-S.';
+        beep(520); box.innerText = 'PEDAL 2 • Start Gate passed — Vision Pro streaming to UR5e + DG-5F-S.';
         box.className = 'p-3 rounded-xl bg-[#CFB991]/15 border border-[#CFB991]/50 font-mono text-xs text-[#CFB991]';
       } else {
-        beep(880);
-        box.innerText = 'PEDAL 3 • Episode committed to synchronized Zarr store (880 Hz audio confirmation).';
+        beep(880); box.innerText = 'PEDAL 3 • Episode committed to synchronized Zarr dataset (880 Hz audio confirmation).';
         box.className = 'p-3 rounded-xl bg-emerald-950/30 border border-emerald-500/40 font-mono text-xs text-emerald-300';
       }
     }
 
     (function initScope() {
-      const c = document.getElementById('scope-canvas');
-      const ctx = c.getContext('2d');
+      const c = document.getElementById('scope-canvas'), ctx = c.getContext('2d');
       let phase = 0;
       function draw() {
         ctx.clearRect(0, 0, c.width, c.height);
-        ctx.strokeStyle = 'rgba(255,255,255,0.05)';
-        ctx.lineWidth = 1;
-        for (let y = 25; y < c.height; y += 25) {
-          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(c.width, y); ctx.stroke();
-        }
-        [
-          { color: '#CFB991', amp: 24, freq: 0.04, shift: 0 },
-          { color: '#38BDF8', amp: 18, freq: 0.055, shift: 1.4 },
-          { color: '#30D158', amp: 14, freq: 0.03, shift: 2.8 }
-        ].forEach(ch => {
-          ctx.strokeStyle = ch.color;
-          ctx.lineWidth = 1.8;
-          ctx.beginPath();
+        ctx.strokeStyle = 'rgba(255,255,255,0.05)'; ctx.lineWidth = 1;
+        for (let y = 25; y < c.height; y += 25) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(c.width, y); ctx.stroke(); }
+        [{ color: '#CFB991', amp: 24, freq: 0.04, shift: 0 }, { color: '#38BDF8', amp: 18, freq: 0.055, shift: 1.4 }, { color: '#30D158', amp: 14, freq: 0.03, shift: 2.8 }].forEach(ch => {
+          ctx.strokeStyle = ch.color; ctx.lineWidth = 1.8; ctx.beginPath();
           for (let x = 0; x < c.width; x++) {
             const y = c.height / 2 + Math.sin(x * ch.freq + phase + ch.shift) * ch.amp;
             x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
           }
           ctx.stroke();
         });
-        phase += 0.08;
-        requestAnimationFrame(draw);
+        phase += 0.08; requestAnimationFrame(draw);
       }
       draw();
     })();
