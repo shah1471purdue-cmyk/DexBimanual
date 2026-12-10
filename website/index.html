@@ -172,11 +172,11 @@
       <div class="hidden md:flex items-center gap-5 text-[13px] font-semibold text-[#a8a8ad]">
         <a href="#workstation" class="hover:text-white transition">3D Robot</a>
         <a href="#head-design" class="hover:text-white transition">Head &amp; DoF</a>
+        <a href="#cad-explorer" class="hover:text-white transition">1:1 CAD</a>
+        <a href="#subsystems" class="hover:text-white transition">BOM Specs</a>
+        <a href="#electrical" class="hover:text-white transition">Electrical</a>
         <a href="#vision-pro" class="hover:text-white transition">Vision Pro</a>
         <a href="#sim2real" class="hover:text-white transition">Sim-to-Real</a>
-        <a href="#cad-explorer" class="hover:text-white transition">1:1 CAD</a>
-        <a href="#subsystems" class="hover:text-white transition">Specs</a>
-        <a href="#electrical" class="hover:text-white transition">Electrical</a>
         <a href="../project.html" class="text-[#38BDF8] hover:text-white transition">Full Project ↗</a>
       </div>
     </div>
@@ -475,172 +475,6 @@
   </section>
 
   <!-- ========================================================= -->
-  <!-- SECTION 3: APPLE VISION PRO INTERACTION & RETARGETING     -->
-  <!-- ========================================================= -->
-  <section id="vision-pro" class="section-band alt">
-    <div class="container-main">
-      <div class="text-center max-w-3xl mx-auto mb-12 reveal">
-        <div class="eyebrow mb-2">Human-to-Robot Teleoperation</div>
-        <h2 class="section-h2 text-white">Apple Vision Pro Spatial Interaction &amp; Retargeting</h2>
-        <p class="text-sm text-[#a8a8ad] mt-2">
-          How natural human hand and head motion streams at 90 Hz from visionOS through our Pinocchio + NLopt SLSQP solver into smooth 500 Hz dual-arm and finger targets.
-        </p>
-        <div class="spectrum-bar"></div>
-      </div>
-
-      <!-- 4-Step Interactive Signal Flow Bar -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8 reveal">
-        <div class="highlight-card p-5">
-          <span class="font-mono text-xs text-[#38BDF8] font-bold">01 • VISIONOS STREAM (90 Hz)</span>
-          <h3 class="font-bold text-white mt-1 mb-1.5">Wrist Pose + 21 Keypoints</h3>
-          <p class="text-xs text-[#a8a8ad]">Captures both human wrists in SE(3) plus 21 skeletal landmarks per hand via WebSocket/WebRTC in egocentric space.</p>
-        </div>
-        <div class="highlight-card p-5">
-          <span class="font-mono text-xs text-[#CFB991] font-bold">02 • START GATE CALIBRATION</span>
-          <h3 class="font-bold text-white mt-1 mb-1.5">Origin Lock &amp; Safety Check</h3>
-          <p class="text-xs text-[#a8a8ad]">Middle foot pedal latches neutral chest-level hands (spacing 0.25–0.55 m, velocity &lt; 0.05 m/s) to normalize frame offsets.</p>
-        </div>
-        <div class="highlight-card p-5">
-          <span class="font-mono text-xs text-[#30D158] font-bold">03 • PINOCCHIO + NLOPT SLSQP</span>
-          <h3 class="font-bold text-white mt-1 mb-1.5">Nonlinear IK Solver</h3>
-          <p class="text-xs text-[#a8a8ad]">Minimizes wrist pose + 5 fingertip error subject to hard joint angle and velocity bounds with rest-pose null-space bias.</p>
-        </div>
-        <div class="highlight-card p-5">
-          <span class="font-mono text-xs text-[#F59E0B] font-bold">04 • EMA JITTER FILTERING</span>
-          <h3 class="font-bold text-white mt-1 mb-1.5">α = 0.75 Arm / 0.85 Hand</h3>
-          <p class="text-xs text-[#a8a8ad]">Exponential moving average suppresses camera tracking noise under 0.4 mm before streaming 500 Hz targets to robot &amp; sim.</p>
-        </div>
-      </div>
-
-      <!-- Interactive EMA Filter & Teleop Video Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch reveal">
-        <div class="lg:col-span-7 card-surface p-6 space-y-4">
-          <div class="flex items-center justify-between">
-            <div>
-              <span class="font-mono text-xs text-[#F59E0B] font-bold">LIVE RETARGETING SIGNAL PLAYGROUND</span>
-              <h3 class="text-lg font-bold text-white">EMA Temporal Filtering vs. Raw Tracking Noise</h3>
-            </div>
-            <span id="ema-badge" class="px-3 py-1 rounded-full bg-[#30D158]/15 text-[#30D158] font-mono text-xs font-bold">α = 0.85 (Hand Spec)</span>
-          </div>
-
-          <canvas id="ema-canvas" width="600" height="190" class="w-full h-48 rounded-xl bg-[#0e0e11] border border-[#2a2a2e]"></canvas>
-
-          <div class="space-y-2 font-mono text-xs">
-            <div class="flex justify-between">
-              <span class="text-[#a8a8ad]">EMA Smoothing Factor (α): <strong id="ema-val" class="text-white">0.85</strong></span>
-              <div class="flex gap-2">
-                <button onclick="setEmaAlpha(0.75)" class="px-2 py-0.5 rounded bg-[#25252a] text-[#38BDF8] hover:bg-[#323238]">Arm (0.75)</button>
-                <button onclick="setEmaAlpha(0.85)" class="px-2 py-0.5 rounded bg-[#CFB991] text-black font-bold">Hand (0.85)</button>
-              </div>
-            </div>
-            <input id="ema-slider" type="range" min="0.20" max="0.98" step="0.01" value="0.85" oninput="updateEmaAlpha(this.value)" class="w-full" />
-            <div class="grid grid-cols-2 gap-4 pt-1">
-              <div class="p-2.5 rounded-lg bg-[#101013] border border-[#2a2a2e] flex justify-between"><span class="text-[#a8a8ad]">Tracking Jitter</span><span id="ema-jitter" class="text-[#30D158] font-bold">0.35 mm</span></div>
-              <div class="p-2.5 rounded-lg bg-[#101013] border border-[#2a2a2e] flex justify-between"><span class="text-[#a8a8ad]">Filter Phase Lag</span><span id="ema-lag" class="text-[#38BDF8] font-bold">2.9 ms</span></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="lg:col-span-5 corona-frame">
-          <div class="corona-inner p-4 flex flex-col justify-between h-full space-y-3">
-            <div class="flex justify-between items-center">
-              <span class="font-mono text-xs text-[#38BDF8] font-bold">PHYSICAL TELEOP DEMO (50 Hz ZARR)</span>
-              <button onclick="openMediaModal('video', 'assets/videos/teleop_session_ep0.mp4', 'Vision Pro Bimanual Teleoperation')" class="font-mono text-[11px] px-2 py-0.5 rounded bg-white/10 hover:bg-white hover:text-black">Enlarge</button>
-            </div>
-            <video autoplay muted loop playsinline class="w-full h-56 rounded-xl bg-black object-contain">
-              <source src="assets/videos/teleop_session_ep0.mp4" type="video/mp4" />
-            </video>
-            <p class="text-xs text-[#a8a8ad]">Solo operator controlling both UR5e arms &amp; DG-5F-S hands using Apple Vision Pro + 3-pedal foot switch (Discard / Start Gate / Save).</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================================= -->
-  <!-- SECTION 4: SIM-TO-REAL DIGITAL TWIN (ISAAC SIM / LAB)     -->
-  <!-- ========================================================= -->
-  <section id="sim2real" class="section-band">
-    <div class="container-main">
-      <div class="text-center max-w-3xl mx-auto mb-12 reveal">
-        <div class="eyebrow mb-2">NVIDIA Isaac Sim &amp; Isaac Lab</div>
-        <h2 class="section-h2 text-white">Sim-to-Real Digital Twin Architecture</h2>
-        <p class="text-sm text-[#a8a8ad] mt-2">
-          GPU-accelerated PhysX 5 simulation at 200 Hz (dt = 5 ms) bridges synthetic pre-training and physical robot deployment using matched implicit PD dynamics and optical sensor intrinsics.
-        </p>
-        <div class="spectrum-bar"></div>
-      </div>
-
-      <!-- Side-by-Side Digital Twin vs Convex Decomposition -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8 reveal">
-        <div class="corona-frame">
-          <div class="corona-inner p-5 space-y-3">
-            <div class="flex justify-between items-center font-mono text-xs">
-              <span class="text-[#30D158] font-bold">ISAAC SIM FULL ARTICULATION (200 Hz)</span>
-              <button onclick="openMediaModal('img', 'assets/images/isaacsim_articulation.png', 'Isaac Sim Full-Body Articulation')" class="px-2 py-0.5 rounded bg-white/10 hover:bg-white hover:text-black">Enlarge</button>
-            </div>
-            <img src="assets/images/isaacsim_articulation.png" alt="Isaac Sim Articulation" class="w-full h-60 rounded-xl bg-black object-contain p-2" />
-            <p class="text-xs text-[#a8a8ad]">Matched URDF/USD assembly mirroring physical shoulder offsets, wrist transforms, and synthetic RealSense D415 / D405 optical frustums.</p>
-          </div>
-        </div>
-
-        <div class="corona-frame">
-          <div class="corona-inner p-5 space-y-3">
-            <div class="flex justify-between items-center font-mono text-xs">
-              <span class="text-[#CFB991] font-bold">V-HACD CONVEX COLLISION DECOMPOSITION</span>
-              <button onclick="openMediaModal('img', 'assets/images/cad_collision_mesh.png', 'V-HACD Convex Collision Hulls')" class="px-2 py-0.5 rounded bg-white/10 hover:bg-white hover:text-black">Enlarge</button>
-            </div>
-            <img src="assets/images/cad_collision_mesh.png" alt="V-HACD Collision Mesh" class="w-full h-60 rounded-xl bg-black object-contain p-2" />
-            <p class="text-xs text-[#a8a8ad]">High-poly SolidWorks CAD is decomposed into 2–4 convex hulls per finger phalanx via V-HACD to prevent PhysX penetration artifacts during grasping.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Tuned PD Gains + Sensor Parity Table -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 reveal">
-        <div class="card-surface p-6 space-y-3">
-          <h3 class="font-bold text-white">Joint-Space Implicit PD Gains (200 Hz)</h3>
-          <table class="w-full text-left text-xs font-mono">
-            <thead>
-              <tr class="border-b border-[#2a2a2e] text-[#CFB991]">
-                <th class="py-2">Joint Group</th>
-                <th class="py-2">Kp</th>
-                <th class="py-2">Kd</th>
-                <th class="py-2">Max Effort</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-[#252529] text-[#d4d4d8]">
-              <tr><td class="py-2 font-sans">UR5e Base / Shoulder / Elbow</td><td>800.0</td><td>40.0</td><td>150.0 N·m</td></tr>
-              <tr><td class="py-2 font-sans">UR5e Wrist 1, 2, 3</td><td>300.0</td><td>15.0</td><td>28.0 N·m</td></tr>
-              <tr><td class="py-2 font-sans">DG-5F-S Base MCP (Yaw/Pitch)</td><td>12.0</td><td>0.6</td><td>0.65 N·m</td></tr>
-              <tr><td class="py-2 font-sans">DG-5F-S Distal (PIP / DIP)</td><td>6.0</td><td>0.3</td><td>0.65 N·m</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="card-surface p-6 space-y-3">
-          <h3 class="font-bold text-white">Synthetic-to-Real Camera Optical Parity</h3>
-          <table class="w-full text-left text-xs font-mono">
-            <thead>
-              <tr class="border-b border-[#2a2a2e] text-[#38BDF8]">
-                <th class="py-2">Parameter</th>
-                <th class="py-2">Overhead D415</th>
-                <th class="py-2">Wrist D405 (×2)</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-[#252529] text-[#d4d4d8]">
-              <tr><td class="py-2 font-sans">Resolution</td><td>1280 × 720 px</td><td>848 × 480 px</td></tr>
-              <tr><td class="py-2 font-sans">Horizontal / Vertical FOV</td><td>65° × 40°</td><td>87° × 58°</td></tr>
-              <tr><td class="py-2 font-sans">Depth Clipping Range</td><td>0.20 – 3.00 m</td><td>0.05 – 1.50 m</td></tr>
-              <tr><td class="py-2 font-sans">Gymnasium Benchmark Tasks</td><td colspan="2" class="text-[#30D158]">Shape Insert • Packaging • Bottle Cap Twist</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================================= -->
   <!-- SECTION 5: TRUE 1:1 SOLIDWORKS STL CAD ASSEMBLY VIEWER    -->
   <!-- ========================================================= -->
   <section id="cad-explorer" class="section-band alt">
@@ -871,6 +705,172 @@
           </div>
           <canvas id="scope-canvas" width="320" height="125" class="w-full h-32 rounded-xl bg-[#0e0e11] border border-[#2a2a2e]"></canvas>
           <p class="text-[11px] font-mono text-[#6e6e73]">192.168.1.10 (Right) &amp; 192.168.1.11 (Left) • &lt;0.4 ms RTT</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SECTION 3: APPLE VISION PRO INTERACTION & RETARGETING     -->
+  <!-- ========================================================= -->
+  <section id="vision-pro" class="section-band">
+    <div class="container-main">
+      <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+        <div class="eyebrow mb-2">Human-to-Robot Teleoperation</div>
+        <h2 class="section-h2 text-white">Apple Vision Pro Spatial Interaction &amp; Retargeting</h2>
+        <p class="text-sm text-[#a8a8ad] mt-2">
+          How natural human hand and head motion streams at 90 Hz from visionOS through our Pinocchio + NLopt SLSQP solver into smooth 500 Hz dual-arm and finger targets.
+        </p>
+        <div class="spectrum-bar"></div>
+      </div>
+
+      <!-- 4-Step Interactive Signal Flow Bar -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8 reveal">
+        <div class="highlight-card p-5">
+          <span class="font-mono text-xs text-[#38BDF8] font-bold">01 • VISIONOS STREAM (90 Hz)</span>
+          <h3 class="font-bold text-white mt-1 mb-1.5">Wrist Pose + 21 Keypoints</h3>
+          <p class="text-xs text-[#a8a8ad]">Captures both human wrists in SE(3) plus 21 skeletal landmarks per hand via WebSocket/WebRTC in egocentric space.</p>
+        </div>
+        <div class="highlight-card p-5">
+          <span class="font-mono text-xs text-[#CFB991] font-bold">02 • START GATE CALIBRATION</span>
+          <h3 class="font-bold text-white mt-1 mb-1.5">Origin Lock &amp; Safety Check</h3>
+          <p class="text-xs text-[#a8a8ad]">Middle foot pedal latches neutral chest-level hands (spacing 0.25–0.55 m, velocity &lt; 0.05 m/s) to normalize frame offsets.</p>
+        </div>
+        <div class="highlight-card p-5">
+          <span class="font-mono text-xs text-[#30D158] font-bold">03 • PINOCCHIO + NLOPT SLSQP</span>
+          <h3 class="font-bold text-white mt-1 mb-1.5">Nonlinear IK Solver</h3>
+          <p class="text-xs text-[#a8a8ad]">Minimizes wrist pose + 5 fingertip error subject to hard joint angle and velocity bounds with rest-pose null-space bias.</p>
+        </div>
+        <div class="highlight-card p-5">
+          <span class="font-mono text-xs text-[#F59E0B] font-bold">04 • EMA JITTER FILTERING</span>
+          <h3 class="font-bold text-white mt-1 mb-1.5">α = 0.75 Arm / 0.85 Hand</h3>
+          <p class="text-xs text-[#a8a8ad]">Exponential moving average suppresses camera tracking noise under 0.4 mm before streaming 500 Hz targets to robot &amp; sim.</p>
+        </div>
+      </div>
+
+      <!-- Interactive EMA Filter & Teleop Video Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch reveal">
+        <div class="lg:col-span-7 card-surface p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="font-mono text-xs text-[#F59E0B] font-bold">LIVE RETARGETING SIGNAL PLAYGROUND</span>
+              <h3 class="text-lg font-bold text-white">EMA Temporal Filtering vs. Raw Tracking Noise</h3>
+            </div>
+            <span id="ema-badge" class="px-3 py-1 rounded-full bg-[#30D158]/15 text-[#30D158] font-mono text-xs font-bold">α = 0.85 (Hand Spec)</span>
+          </div>
+
+          <canvas id="ema-canvas" width="600" height="190" class="w-full h-48 rounded-xl bg-[#0e0e11] border border-[#2a2a2e]"></canvas>
+
+          <div class="space-y-2 font-mono text-xs">
+            <div class="flex justify-between">
+              <span class="text-[#a8a8ad]">EMA Smoothing Factor (α): <strong id="ema-val" class="text-white">0.85</strong></span>
+              <div class="flex gap-2">
+                <button onclick="setEmaAlpha(0.75)" class="px-2 py-0.5 rounded bg-[#25252a] text-[#38BDF8] hover:bg-[#323238]">Arm (0.75)</button>
+                <button onclick="setEmaAlpha(0.85)" class="px-2 py-0.5 rounded bg-[#CFB991] text-black font-bold">Hand (0.85)</button>
+              </div>
+            </div>
+            <input id="ema-slider" type="range" min="0.20" max="0.98" step="0.01" value="0.85" oninput="updateEmaAlpha(this.value)" class="w-full" />
+            <div class="grid grid-cols-2 gap-4 pt-1">
+              <div class="p-2.5 rounded-lg bg-[#101013] border border-[#2a2a2e] flex justify-between"><span class="text-[#a8a8ad]">Tracking Jitter</span><span id="ema-jitter" class="text-[#30D158] font-bold">0.35 mm</span></div>
+              <div class="p-2.5 rounded-lg bg-[#101013] border border-[#2a2a2e] flex justify-between"><span class="text-[#a8a8ad]">Filter Phase Lag</span><span id="ema-lag" class="text-[#38BDF8] font-bold">2.9 ms</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 corona-frame">
+          <div class="corona-inner p-4 flex flex-col justify-between h-full space-y-3">
+            <div class="flex justify-between items-center">
+              <span class="font-mono text-xs text-[#38BDF8] font-bold">PHYSICAL TELEOP DEMO (50 Hz ZARR)</span>
+              <button onclick="openMediaModal('video', 'assets/videos/teleop_session_ep0.mp4', 'Vision Pro Bimanual Teleoperation')" class="font-mono text-[11px] px-2 py-0.5 rounded bg-white/10 hover:bg-white hover:text-black">Enlarge</button>
+            </div>
+            <video autoplay muted loop playsinline class="w-full h-56 rounded-xl bg-black object-contain">
+              <source src="assets/videos/teleop_session_ep0.mp4" type="video/mp4" />
+            </video>
+            <p class="text-xs text-[#a8a8ad]">Solo operator controlling both UR5e arms &amp; DG-5F-S hands using Apple Vision Pro + 3-pedal foot switch (Discard / Start Gate / Save).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SECTION 4: SIM-TO-REAL DIGITAL TWIN (ISAAC SIM / LAB)     -->
+  <!-- ========================================================= -->
+  <section id="sim2real" class="section-band alt">
+    <div class="container-main">
+      <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+        <div class="eyebrow mb-2">NVIDIA Isaac Sim &amp; Isaac Lab</div>
+        <h2 class="section-h2 text-white">Sim-to-Real Digital Twin Architecture</h2>
+        <p class="text-sm text-[#a8a8ad] mt-2">
+          GPU-accelerated PhysX 5 simulation at 200 Hz (dt = 5 ms) bridges synthetic pre-training and physical robot deployment using matched implicit PD dynamics and optical sensor intrinsics.
+        </p>
+        <div class="spectrum-bar"></div>
+      </div>
+
+      <!-- Side-by-Side Digital Twin vs Convex Decomposition -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8 reveal">
+        <div class="corona-frame">
+          <div class="corona-inner p-5 space-y-3">
+            <div class="flex justify-between items-center font-mono text-xs">
+              <span class="text-[#30D158] font-bold">ISAAC SIM FULL ARTICULATION (200 Hz)</span>
+              <button onclick="openMediaModal('img', 'assets/images/isaacsim_articulation.png', 'Isaac Sim Full-Body Articulation')" class="px-2 py-0.5 rounded bg-white/10 hover:bg-white hover:text-black">Enlarge</button>
+            </div>
+            <img src="assets/images/isaacsim_articulation.png" alt="Isaac Sim Articulation" class="w-full h-60 rounded-xl bg-black object-contain p-2" />
+            <p class="text-xs text-[#a8a8ad]">Matched URDF/USD assembly mirroring physical shoulder offsets, wrist transforms, and synthetic RealSense D415 / D405 optical frustums.</p>
+          </div>
+        </div>
+
+        <div class="corona-frame">
+          <div class="corona-inner p-5 space-y-3">
+            <div class="flex justify-between items-center font-mono text-xs">
+              <span class="text-[#CFB991] font-bold">V-HACD CONVEX COLLISION DECOMPOSITION</span>
+              <button onclick="openMediaModal('img', 'assets/images/cad_collision_mesh.png', 'V-HACD Convex Collision Hulls')" class="px-2 py-0.5 rounded bg-white/10 hover:bg-white hover:text-black">Enlarge</button>
+            </div>
+            <img src="assets/images/cad_collision_mesh.png" alt="V-HACD Collision Mesh" class="w-full h-60 rounded-xl bg-black object-contain p-2" />
+            <p class="text-xs text-[#a8a8ad]">High-poly SolidWorks CAD is decomposed into 2–4 convex hulls per finger phalanx via V-HACD to prevent PhysX penetration artifacts during grasping.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tuned PD Gains + Sensor Parity Table -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 reveal">
+        <div class="card-surface p-6 space-y-3">
+          <h3 class="font-bold text-white">Joint-Space Implicit PD Gains (200 Hz)</h3>
+          <table class="w-full text-left text-xs font-mono">
+            <thead>
+              <tr class="border-b border-[#2a2a2e] text-[#CFB991]">
+                <th class="py-2">Joint Group</th>
+                <th class="py-2">Kp</th>
+                <th class="py-2">Kd</th>
+                <th class="py-2">Max Effort</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#252529] text-[#d4d4d8]">
+              <tr><td class="py-2 font-sans">UR5e Base / Shoulder / Elbow</td><td>800.0</td><td>40.0</td><td>150.0 N·m</td></tr>
+              <tr><td class="py-2 font-sans">UR5e Wrist 1, 2, 3</td><td>300.0</td><td>15.0</td><td>28.0 N·m</td></tr>
+              <tr><td class="py-2 font-sans">DG-5F-S Base MCP (Yaw/Pitch)</td><td>12.0</td><td>0.6</td><td>0.65 N·m</td></tr>
+              <tr><td class="py-2 font-sans">DG-5F-S Distal (PIP / DIP)</td><td>6.0</td><td>0.3</td><td>0.65 N·m</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card-surface p-6 space-y-3">
+          <h3 class="font-bold text-white">Synthetic-to-Real Camera Optical Parity</h3>
+          <table class="w-full text-left text-xs font-mono">
+            <thead>
+              <tr class="border-b border-[#2a2a2e] text-[#38BDF8]">
+                <th class="py-2">Parameter</th>
+                <th class="py-2">Overhead D415</th>
+                <th class="py-2">Wrist D405 (×2)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#252529] text-[#d4d4d8]">
+              <tr><td class="py-2 font-sans">Resolution</td><td>1280 × 720 px</td><td>848 × 480 px</td></tr>
+              <tr><td class="py-2 font-sans">Horizontal / Vertical FOV</td><td>65° × 40°</td><td>87° × 58°</td></tr>
+              <tr><td class="py-2 font-sans">Depth Clipping Range</td><td>0.20 – 3.00 m</td><td>0.05 – 1.50 m</td></tr>
+              <tr><td class="py-2 font-sans">Gymnasium Benchmark Tasks</td><td colspan="2" class="text-[#30D158]">Shape Insert • Packaging • Bottle Cap Twist</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </div>

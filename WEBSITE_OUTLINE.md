@@ -43,18 +43,18 @@ Per lab direction, the web presence is split into **two complementary sites** sh
 
 **Target Audience:** Lab members, mechanical machinists, hardware replicators (synced with **Duc's** hardware directives).
 
-1. **Full-Body Overview & 3D Interactive Workstation (`#simulator`):**
-   - Procedural **Three.js 3D Robot Simulator** covering all 8 subsystems: Mic-6 Optical Baseplate, 160 × 160 mm Torso Column, 600 mm Shoulder Gantry, Active Pan/Tilt D415 Head, Dual UR5e arms, 15° D405 Cradles, and 20-DoF DG-5F-S Hands.
-   - Interactive joint sliders & full-body presets (*Bimanual Ready*, *Packaging*, *Wave*, *Zero*).
-2. **8-Subsystem Architecture Explorer (`#subsystems`):**
-   - Clean subsystem overview with dimensions, fasteners, and specs for Base, Column, Chest, Head, Arms, Wrist Adapters, Hands, and Power Bay.
-3. **Wrist Camera Tilt Co-Design Study (`#cameratilt`):**
-   - Interactive trade-off selector comparing `c0` (0°), `c10` (10°), **`c15` (15° — `Part 5`)**, and `c20` (20°) with visibility vs. tabletop clearance metrics.
-4. **Electrical Architecture & Safety Simulators (`#specs`):**
-   - Isolated dual 24 V / 16.7 A Mean Well SMPS bus + **USB-C to 100BASE-TX Fast Ethernet (T568B)** diagnostic map.
-   - Interactive **DIP Switch & Boot LED Simulator** + **3-Pedal Foot Switch Audio Station** + **500 Hz Telemetry Scope**.
-5. **Open-Source CAD & Post-Finals Expansion (`#cad-release`):**
-   - SolidWorks/Fusion/STL CAD assets staged in the repository (`SOLIDWORKS/`, `FUSION/`, `CAMERA ADAPTER/`), ready to upgrade into an interactive exploded STL viewer after finals.
+1. **Overview Hero & Clickable Full-Body 3D Robot (`#workstation`):**
+   - Full-body 54-DoF humanoid robot explorer (800 × 800 mm Mic-6 Baseplate, 900 mm Column Mast, 600 mm Shoulder Gantry, 2-DoF Active Head, Dual UR5e Arms, Wrist Optics, 20-DoF DG-5F-S Hands, Rear Power Bay) with click-to-zoom part inspection, Explode View, and whole-body joint sliders.
+2. **Mechanical Design & Real SolidWorks CAD (`#head-design`, `#cad-explorer`, `#subsystems`):**
+   - **Active 2-DoF Head & Neck Unit (`#head-design`):** Interactive pan/tilt RealSense D415 workspace gaze projection + real `D415 Camera Mounter.STL` CAD viewer.
+   - **1:1 SolidWorks Arm-to-Hand CAD Stepper (`#cad-explorer`):** 5-step unified millimeter-scale `.STL` assembly (`UR5e Flange → Adapter → 15° D405 Cradle → RealSense D405 → DG-5F-S Hand`).
+   - **8-Subsystem BOM & Torque Matrix (`#subsystems`):** Complete physical materials, geometry, and fastener torque specifications.
+3. **Electrical Isolation & Hardware Diagnostics (`#electrical`):**
+   - Isolated dual 24 V / 16.7 A Mean Well SMPS bus + Critical **USB-C to 100BASE-TX Fast Ethernet (T568B)** pinout guide.
+   - Interactive **DIP Switch 2 / Boot LED Simulator**, **3-Pedal Foot Switch Station**, and **500 Hz Joint Telemetry Scope**.
+4. **Teleoperation & Sim-to-Real Digital Twin (`#vision-pro`, `#sim2real`):**
+   - **Apple Vision Pro Interaction (`#vision-pro`):** 90 Hz hand tracking → Start Gate → Pinocchio/SLSQP retargeting + live interactive EMA smoothing playground (`α = 0.75` Arm / `0.85` Hand) + teleoperation demo clip.
+   - **NVIDIA Isaac Sim Twin (`#sim2real`):** 200 Hz PhysX articulation + V-HACD convex decomposition + Implicit PD Gains and D415/D405 optical parity tables.
 
 ---
 
